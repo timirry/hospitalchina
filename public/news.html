@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Tourism China News & International Patient Stories</title>
+  <meta name="description" content="Real news and reports about international patients traveling to China for treatment, Chinese hospital rankings, medical visa policy and China's world-class healthcare advantages.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:44px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.news">News & Insights</span></div>
+      <h1 id="newsTitle"></h1>
+      <p class="en" id="newsSubtitle"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="search-box" style="margin-bottom:24px">
+      <input type="text" id="newsSearch" data-i18n-ph="search.placeholder" placeholder="Search news, keywords..." oninput="applyFilter()">
+      <select id="newsCategory" onchange="applyFilter()">
+        <option value="" data-i18n="news.all">All categories</option>
+      </select>
+      <button class="btn btn-primary" onclick="applyFilter()" data-i18n="search.button">Search</button>
+    </div>
+    <div class="section-head"><h3 class="text-muted" id="newsCount" style="font-size:15px"></h3></div>
+    <div class="grid grid-3" id="newsList"></div>
+    <div class="pagination" id="newsPagination"></div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let allNews = [], filtered = [];
+    const PER = 12;
+    let page = 1;
+
+    function L(zh, en) { return currentLang === 'zh' ? (zh || '') : (en || zh || ''); }
+
+    function catLabel(c) {
+      const map = {
+        '政策便利': 'Visa & Policy', '医疗服务': 'Medical Services', '技术实力': 'Technology',
+        '费用优势': 'Affordability', '国际患者案例': 'Patient Stories', '行业趋势': 'Industry Trends',
+        '排名榜单': 'Rankings'
+      };
+      return currentLang === 'zh' ? c : (map[c] || c);
+    }
+
+    function newsCard(n) {
+      return `<a href="news-detail.html?id=${n.id}" class="card">
+        <div class="card-body">
+          <div class="card-meta"><span class="tag tag-outline">${catLabel(n.category)}</span><span class="text-muted" style="font-size:12px">${n.source} · ${n.date}</span></div>
+          <h3 style="font-size:16px;line-height:1.5;margin:10px 0;color:var(--primary)">${L(n.title, n.titleEn)}</h3>
+          <p class="card-desc">${L(n.summary, n.summaryEn).slice(0, 130)}...</p>
+          <div class="card-foot"><span class="text-muted">${(n.tags||[]).slice(0,3).map(t => '#'+t).join(' ')}</span><span class="text-muted">${currentLang === 'zh' ? '阅读 →' : 'Read →'}</span></div>
+        </div>
+      </a>`;
+    }
+
+    function renderPage() {
+      const pages = Math.max(1, Math.ceil(filtered.length / PER));
+      if (page > pages) page = pages;
+      const items = filtered.slice((page-1)*PER, page*PER);
+      document.getElementById('newsList').innerHTML = items.length ? items.map(newsCard).join('') :
+        `<div class="empty" style="grid-column:1/-1">${t('common.noResults')}</div>`;
+      document.getElementById('newsCount').textContent = filtered.length + ' ' + (currentLang === 'zh' ? '条新闻' : 'articles');
+      const btn = (l,p,a,d) => `<button ${d?'disabled':''} class="${a?'active':''}" onclick="gotoPage(${p})">${l}</button>`;
+      let html = btn('‹', page-1, false, page<=1);
+      for (let i=1;i<=pages;i++) {
+        if (pages>9 && i>2 && i<pages-1 && Math.abs(i-page)>1) { if(i===3||i===pages-2) html+='<span class="page-info">…</span>'; continue; }
+        html += btn(i,i,i===page,false);
+      }
+      html += btn('›',page+1,false,page>=pages) + `<span class="page-info">${page} / ${pages}</span>`;
+      document.getElementById('newsPagination').innerHTML = pages>1 ? html : '';
+    }
+
+    function gotoPage(p) { page = p; renderPage(); window.scrollTo({top:260,behavior:'smooth'}); }
+
+    let urlQueryApplied = false;
+    function applyFilter() {
+      // Honor keyword from URL once on first load; later typing must not be overridden.
+      if (!urlQueryApplied) {
+        const urlQ = new URLSearchParams(location.search).get('q');
+        if (urlQ) { document.getElementById('newsSearch').value = urlQ; }
+        urlQueryApplied = true;
+      }
+      const q = document.getElementById('newsSearch').value.toLowerCase().trim();
+      const cat = document.getElementById('newsCategory').value;
+      filtered = allNews.filter(n => {
+        if (cat && n.category !== cat) return false;
+        if (!q) return true;
+        return JSON.stringify(n).toLowerCase().includes(q);
+      });
+      page = 1;
+      renderPage();
+    }
+
+    function renderContent() {
+      document.getElementById('newsTitle').textContent = currentLang === 'zh' ? '来华就医新闻与洞见' : 'Medical Tourism China — News & Insights';
+      document.getElementById('newsSubtitle').textContent = currentLang === 'zh'
+        ? '来自权威媒体的真实报道：外国患者来华就医、中国医疗技术突破、政策便利与医院排名。'
+        : 'Real reports from authoritative media: international patients, Chinese medical breakthroughs, visa policy and hospital rankings.';
+      if (!allNews.length) return;
+      const cats = [...new Set(allNews.map(n => n.category))];
+      const sel = document.getElementById('newsCategory');
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">${currentLang === 'zh' ? '全部分类' : 'All categories'}</option>` + cats.map(c => `<option value="${c}">${catLabel(c)}</option>`).join('');
+      sel.value = cats.includes(cur) ? cur : '';
+      renderPage();
+    }
+
+    window.onLangChange = renderContent;
+    mountLayout('news');
+    renderContent();
+    api('/api/news?status=published').then(data => {
+      allNews = Array.isArray(data) ? data : (data.items || []);
+      renderContent();
+      applyFilter();
+    });
+  </script>
+</body>
+</html>

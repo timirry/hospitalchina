@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+  <style>
+    .fullchat { max-width: 860px; margin: 0 auto; background:#fff; border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow); overflow:hidden; }
+    .fullchat .chat-messages { height: 460px; padding: 24px; }
+    .fullchat .msg .bubble { max-width: 78%; font-size:14px; }
+    .fullchat .chat-input { padding: 16px; }
+    .fullchat .chat-input input { padding: 14px 18px; font-size:14px; }
+    .suggest { display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 16px; }
+    .suggest button { background:var(--primary-light); color:var(--primary); border:1px solid var(--border); border-radius:18px; padding:7px 14px; font-size:12.5px; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / AI Assistant</div>
+      <h1 data-i18n="chat.title">AI Medical Assistant</h1>
+      <p class="en" data-i18n="chat.online">Online · Answers general questions</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="fullchat">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot"><div class="mini-avatar">🤖</div><div class="bubble" data-i18n="chat.hello"></div></div>
+      </div>
+      <div class="suggest" id="suggest">
+        <button onclick="quickAsk('chat.quick1')" data-i18n="chat.quick1">How to book an appointment?</button>
+        <button onclick="quickAsk('chat.quick2')" data-i18n="chat.quick2">Do I need a visa?</button>
+        <button onclick="quickAsk('chat.quick3')" data-i18n="chat.quick3">Which hospital is best for cancer?</button>
+        <button onclick="quickAsk('chat.quick4')" data-i18n="chat.quick4">Can I use my insurance?</button>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" data-i18n-ph="chat.placeholder" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()">➤</button>
+      </div>
+      <div class="chat-disclaimer" style="padding:12px" data-i18n="chat.disclaimer">AI answers are for reference only and are not medical advice.</div>
+    </div>
+    <div class="text-center mt-20">
+      <a href="guide.html#consult" class="btn btn-outline" id="humanLink">Talk to a Coordinator</a>
+    </div>
+  </section>
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    window.onLangChange = () => {
+      const hello = document.querySelector('#chatMessages .bubble');
+      if (hello) hello.textContent = t('chat.hello');
+      document.getElementById('humanLink').textContent = currentLang === 'zh' ? '转人工咨询' : 'Talk to a Coordinator';
+    };
+    mountLayout('guide');
+  </script>
+</body>
+</html>

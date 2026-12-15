@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospitals - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.hospitals">Hospitals</span></div>
+      <h1 data-i18n="hospitals.title">International Hospitals in China</h1>
+      <p class="en" data-i18n="hospitals.sub">Browse hospitals providing international medical services across China</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <form class="search-box" style="margin-bottom:28px;box-shadow:var(--shadow-sm)" onsubmit="applyFilter(event)">
+      <input type="text" id="fKeyword" data-i18n-ph="search.placeholder" placeholder="Search hospital, specialty, city..." >
+      <select id="fCity"><option value="" data-i18n="search.city">All cities</option></select>
+      <select id="fType">
+        <option value="" data-i18n="search.type">All types</option>
+        <option value="public">Public Tertiary</option>
+        <option value="international">International Hospital</option>
+      </select>
+      <button class="btn btn-primary" data-i18n="search.button">Search</button>
+    </form>
+    <div class="section-head"><h3 class="text-muted" id="resultCount" style="font-size:15px"></h3></div>
+    <div class="grid grid-3" id="hospitalList"></div>
+    <div class="pagination" id="hospitalPagination"></div>
+  </section>
+
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    function card(h) {
+      const photo = (h.photos && h.photos[0]) ? `<img src="${h.photos[0]}" alt="${localField(h,'name')}" style="width:100%;height:100%;object-fit:cover">` : `${h.emoji || '🏥'}`;
+      return `<a href="hospital-detail.html?id=${h.id}" class="card">
+        <div class="card-banner" style="background:linear-gradient(135deg,${h.color},${h.color}bb);padding:0">${photo}
+          <span class="rank-badge" style="background:${h.color}">★</span></div>
+        <div class="card-body">
+          <div class="card-title">${localField(h,'name')}</div>
+          <div class="card-title-en">${h.nameEn || ''}</div>
+          <div class="card-meta">
+            <span class="tag">${typeLabel(h.type)}</span>
+            <span class="tag tag-green">${currentLang === 'zh' ? h.city : (h.cityEn || h.city)}</span>
+            <span class="tag tag-outline">${h.level || ''}</span>
+          </div>
+          <p class="card-desc">${localField(h,'intro')}</p>
+          <div class="card-foot"><span class="rating">★ ${h.rating} <span>(${h.reviewCount})</span></span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
+        </div></a>`;
+    }
+
+    async function load() {
+      const all = await api('/api/hospitals?status=published');
+      const cities = [...new Set(all.map(h => currentLang === 'zh' ? h.city : h.cityEn))].sort();
+      const fCity = document.getElementById('fCity');
+      fCity.querySelectorAll('option:not([data-i18n])').forEach(o => o.remove());
+      fCity.innerHTML += cities.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      const params = new URLSearchParams(location.search);
+      const k = params.get('keyword') || '';
+      const city = params.get('city') || '';
+      const type = params.get('type') || '';
+      document.getElementById('fKeyword').value = k;
+      document.getElementById('fCity').value = city;
+      document.getElementById('fType').value = type;
+
+      let list = all;
+      if (k) list = list.filter(h => JSON.stringify(h).toLowerCase().includes(k.toLowerCase()));
+      if (city) list = list.filter(h => (currentLang === 'zh' ? h.city : h.cityEn) === city || h.city === city);
+      if (type) list = list.filter(h => h.type === type);
+
+      document.getElementById('resultCount').textContent = list.length + ' ' + t('hospitals.count');
+      window._hospitalList = list;
+      window._hospitalPage = 1;
+      renderHospitalPage();
+    }
+
+    function renderHospitalPage() {
+      const list = window._hospitalList || [];
+      const per = 12;
+      const pages = Math.max(1, Math.ceil(list.length / per));
+      if (window._hospitalPage > pages) window._hospitalPage = pages;
+      const start = (window._hospitalPage - 1) * per;
+      const pageItems = list.slice(start, start + per);
+      document.getElementById('hospitalList').innerHTML = pageItems.length ? pageItems.map(card).join('') :
+        `<div class="empty" style="grid-column:1/-1" data-i18n="common.noResults">${t('common.noResults')}</div>`;
+      const pager = document.getElementById('hospitalPagination');
+      const btn = (label, p, active, disabled) => `<button ${disabled?'disabled':''} class="${active?'active':''}" onclick="gotoHospitalPage(${p})">${label}</button>`;
+      let html = btn('‹', window._hospitalPage - 1, false, window._hospitalPage <= 1);
+      for (let i = 1; i <= pages; i++) {
+        if (pages > 9 && i > 2 && i < pages - 1 && Math.abs(i - window._hospitalPage) > 1) {
+          if (i === 3 || i === pages - 2) html += '<span class="page-info">…</span>';
+          continue;
+        }
+        html += btn(i, i, i === window._hospitalPage, false);
+      }
+      html += btn('›', window._hospitalPage + 1, false, window._hospitalPage >= pages);
+      html += `<span class="page-info">${window._hospitalPage} / ${pages}</span>`;
+      pager.innerHTML = pages > 1 ? html : '';
+    }
+
+    function gotoHospitalPage(p) { window._hospitalPage = p; renderHospitalPage(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
+
+    function applyFilter(e) {
+      e.preventDefault();
+      const p = new URLSearchParams();
+      const k = document.getElementById('fKeyword').value.trim();
+      const city = document.getElementById('fCity').value;
+      const type = document.getElementById('fType').value;
+      if (k) p.set('keyword', k); if (city) p.set('city', city); if (type) p.set('type', type);
+      location.href = 'hospitals.html?' + p.toString();
+    }
+
+    window.onLangChange = () => load();
+    mountLayout('hospitals');
+    load();
+  </script>
+</body>
+</html>

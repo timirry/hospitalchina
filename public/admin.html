@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <div class="form-card">
+      <h1>hospitalchina.org Admin</h1>
+      <div id="loginAlert"></div>
+      <div class="form-group"><label>Username</label><input id="loginUser" value="admin"></div>
+      <div class="form-group"><label>Password</label><input id="loginPass" type="password" value="admin123"></div>
+      <button class="btn btn-primary btn-lg" style="width:100%" onclick="login()">Sign In</button>
+      <p class="text-muted text-center mt-20" style="font-size:12px">Demo credentials are pre-filled</p>
+    </div>
+  </div>
+
+  <div id="adminView" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <div class="brand"><img src="assets/logo.svg" alt="hospitalchina.org"></div>
+      <nav id="adminNav">
+        <a href="#" class="active" data-section="dashboard">📊 Dashboard</a>
+        <a href="#" data-section="hospitals">🏥 Hospitals</a>
+        <a href="#" data-section="departments">🩺 Specialties</a>
+        <a href="#" data-section="doctors">👨‍⚕️ Doctors</a>
+        <a href="#" data-section="reviews">⭐ Reviews & Inquiries</a>
+      </nav>
+      <div style="padding:20px;margin-top:30px;border-top:1px solid rgba(255,255,255,0.15)">
+        <a href="index.html" style="color:#b9cde6;font-size:13px">← View Website</a>
+        <button onclick="logout()" style="display:block;margin-top:10px;background:none;border:0;color:#b9cde6;font-size:13px">Sign Out</button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-top"><h1 id="sectionTitle">Dashboard</h1><span class="text-muted" id="today"></span></div>
+      <div id="sectionContent"></div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2 id="modalTitle">Edit</h2>
+      <div id="modalForm"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveModal()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script>
+    let TOKEN = sessionStorage.getItem('ch-admin-token') || '';
+    let currentSection = 'dashboard';
+    let currentData = [];
+    let editing = null;
+
+    const SCHEMAS = {
+      hospitals: [
+        ['name','Name (中文)','text'],['nameEn','Name (English)','text'],['city','City (中文)','text'],['cityEn','City (English)','text'],
+        ['address','Address (中文)','text'],['addressEn','Address (English)','text'],['phone','Phone','text'],['email','Email','email'],
+        ['website','Website','url'],['type','Type (public/international/private)','text'],['level','Hospital Level','text'],
+        ['emoji','Icon Emoji','text'],['color','Theme Color','text'],['intro','Introduction (中文)','textarea'],['introEn','Introduction (English)','textarea'],
+        ['specialties','Specialties (comma separated)','text'],['services','Services (comma separated)','text'],
+        ['languages','Languages (comma separated)','text'],['insurance','Insurance (comma separated)','text'],
+        ['ranking','Ranking Note','text'],['rating','Rating','number'],['reviewCount','Review Count','number'],
+        ['established','Established','number'],['featured','Featured (true/false)','text'],['status','Status (published/draft)','text']
+      ],
+      departments: [
+        ['hospitalId','Hospital ID','text'],['name','Name (中文)','text'],['nameEn','Name (English)','text'],['category','Category','text'],
+        ['rank','Rank','number'],['intro','Introduction (中文)','textarea'],['introEn','Introduction (English)','textarea'],
+        ['services','Services (comma separated)','text'],['status','Status (published/draft)','text']
+      ],
+      doctors: [
+        ['hospitalId','Hospital ID','text'],['departmentId','Department ID','text'],['name','Name','text'],['nameEn','Name (English)','text'],
+        ['title','Title (中文)','text'],['titleEn','Title (English)','text'],['specialty','Specialty (中文)','text'],['specialtyEn','Specialty (English)','text'],
+        ['rank','Rank','number'],['score','Composite Score','number'],['rating','Patient Rating','number'],['reviewCount','Review Count','number'],
+        ['languages','Languages (comma separated)','text'],['experience','Experience','text'],['bio','Bio (中文)','textarea'],['bioEn','Bio (English)','textarea'],
+        ['featured','Featured (true/false)','text'],['status','Status (published/draft)','text']
+      ],
+      reviews: [
+        ['hospitalId','Hospital ID','text'],['author','Author','text'],['country','Country','text'],['rating','Rating','number'],
+        ['content','Content','textarea'],['status','Status (approved/pending)','text']
+      ]
+    };
+
+    const TITLES = { dashboard:'Dashboard', hospitals:'Hospitals', departments:'Specialty Departments', doctors:'Doctors', reviews:'Reviews & Inquiries' };
+
+    function headers() { return { 'Content-Type':'application/json', 'Authorization':'Bearer ' + TOKEN }; }
+
+    async function login() {
+      const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ username:document.getElementById('loginUser').value, password:document.getElementById('loginPass').value }) });
+      const data = await res.json();
+      if (data.token) {
+        TOKEN = data.token; sessionStorage.setItem('ch-admin-token', TOKEN);
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('today').textContent = new Date().toLocaleDateString();
+        loadSection('dashboard');
+      } else {
+        document.getElementById('loginAlert').innerHTML = '<div class="alert alert-error">Invalid credentials</div>';
+      }
+    }
+    function logout() { sessionStorage.removeItem('ch-admin-token'); location.reload(); }
+
+    function showSection(name) {
+      currentSection = name;
+      document.getElementById('sectionTitle').textContent = TITLES[name];
+      document.querySelectorAll('#adminNav a').forEach(a => a.classList.toggle('active', a.dataset.section === name));
+      loadSection(name);
+    }
+
+    async function loadSection(name) {
+      const box = document.getElementById('sectionContent');
+      if (name === 'dashboard') {
+        const s = await api('/api/stats');
+        box.innerHTML = `<div class="stat-grid">
+          <div class="stat-card"><div class="n">${s.hospitals}</div><div class="l">Published Hospitals</div></div>
+          <div class="stat-card"><div class="n">${s.departments}</div><div class="l">Specialty Departments</div></div>
+          <div class="stat-card"><div class="n">${s.doctors}</div><div class="l">Doctors</div></div>
+          <div class="stat-card"><div class="n">${s.reviews}</div><div class="l">Approved Reviews</div></div>
+        </div>
+        <div class="panel"><h2>Quick Actions</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="showSection('hospitals');setTimeout(()=>openModal(),100)">+ Add Hospital</button>
+            <button class="btn btn-outline" onclick="showSection('doctors');setTimeout(()=>openModal(),100)">+ Add Doctor</button>
+            <button class="btn btn-outline" onclick="showSection('reviews')">Review Submissions</button>
+            <a class="btn btn-outline" href="index.html" target="_blank">View Website</a>
+          </div>
+        </div>
+        <div class="panel"><h2>Data Update Policy</h2><p class="text-muted">Data is maintained manually by administrators (not real-time). Changes take effect immediately on the website after saving. New hospital/doctor entries default to "draft" until published.</p></div>`;
+        return;
+      }
+
+      currentData = await api('/api/' + name);
+      const schema = SCHEMAS[name];
+      const cols = name === 'reviews' ? ['Author','Country','Rating','Content','Status','Actions'] : ['Name','ID','City / Hospital','Status','Actions'];
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <p class="text-muted">${currentData.length} records</p>
+          <button class="btn btn-primary btn-sm" onclick="openModal()">+ Add New</button>
+        </div>
+        <table class="data-table"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${currentData.map(item => {
+          if (name === 'reviews') return `<tr><td>${escapeHtml(item.author||'')}</td><td>${escapeHtml(item.country||'')}</td><td>${'★'.repeat(item.rating||0)}</td>
+            <td style="max-width:300px">${escapeHtml((item.content||'').slice(0,80))}</td><td><span class="tag ${item.status==='approved'?'tag-green':'tag-warn'}">${item.status}</span></td>
+            <td class="actions"><button onclick="openModal('${item.id}')">Edit</button><button class="danger" onclick="del('${item.id}')">Delete</button></td></tr>`;
+          return `<tr><td><strong>${escapeHtml(item.name||'')}</strong><br><span class="text-muted" style="font-size:11px">${escapeHtml(item.nameEn||'')}</span></td>
+            <td>${item.id}</td><td>${escapeHtml(item.city||item.hospitalId||'')}</td>
+            <td><span class="tag ${item.status==='published'?'tag-green':'tag-warn'}">${item.status||'published'}</span></td>
+            <td class="actions"><button onclick="openModal('${item.id}')">Edit</button><button class="danger" onclick="del('${item.id}')">Delete</button></td></tr>`;
+        }).join('')}</tbody></table>`;
+    }
+
+    function openModal(id) {
+      const schema = SCHEMAS[currentSection];
+      const item = id ? currentData.find(x => x.id === id) : {};
+      editing = id;
+      document.getElementById('modalTitle').textContent = (id ? 'Edit ' : 'Add ') + TITLES[currentSection].slice(0,-1);
+      document.getElementById('modalForm').innerHTML = schema.map(([field,label,type]) => {
+        let val = item[field] !== undefined ? item[field] : '';
+        if (Array.isArray(val)) val = val.join(', ');
+        const esc = String(val).replace(/"/g,'&quot;');
+        if (type === 'textarea') return `<div class="form-group"><label>${label}</label><textarea id="f_${field}">${esc}</textarea></div>`;
+        return `<div class="form-group"><label>${label}</label><input id="f_${field}" type="${type}" value="${esc}" ${type==='number'?'step="any"':''}></div>`;
+      }).join('');
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); editing = null; }
+
+    async function saveModal() {
+      const schema = SCHEMAS[currentSection];
+      const payload = {};
+      schema.forEach(([field,label,type]) => {
+        let v = document.getElementById('f_' + field).value.trim();
+        if (['specialties','services','languages','insurance'].includes(field)) v = v.split(',').map(s=>s.trim()).filter(Boolean);
+        if (type === 'number') v = v === '' ? 0 : Number(v);
+        if (field === 'featured') v = v.toLowerCase() === 'true';
+        payload[field] = v;
+      });
+      const url = editing ? '/api/' + currentSection + '/' + editing : '/api/' + currentSection;
+      await api(url, { method: editing ? 'PUT' : 'POST', headers: headers(), body: JSON.stringify(payload) });
+      closeModal();
+      loadSection(currentSection);
+    }
+
+    async function del(id) {
+      if (!confirm('Delete this record?')) return;
+      await api('/api/' + currentSection + '/' + id, { method:'DELETE', headers: headers() });
+      loadSection(currentSection);
+    }
+
+    document.getElementById('adminNav').addEventListener('click', e => {
+      const a = e.target.closest('a[data-section]');
+      if (a) { e.preventDefault(); showSection(a.dataset.section); }
+    });
+
+    if (TOKEN) {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      document.getElementById('today').textContent = new Date().toLocaleDateString();
+      loadSection('dashboard');
+    }
+  </script>
+</body>
+</html>

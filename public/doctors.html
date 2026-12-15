@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Doctors - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+  <style>
+    .doc-photo { width:88px; height:88px; border-radius:12px; object-fit:cover; flex-shrink:0; border:2px solid var(--primary-light); }
+    .doc-photo-ph { width:88px; height:88px; border-radius:12px; background:linear-gradient(135deg,var(--primary-light),#c5dcf5); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:800; flex-shrink:0; }
+    .doc-detail-list { display:grid; gap:6px; font-size:12px; color:var(--text-muted); margin-top:8px; }
+    .doc-detail-list div { padding-left:14px; position:relative; }
+    .doc-detail-list div::before { content:'•'; position:absolute; left:2px; color:var(--primary); }
+    .doctor-full { cursor:pointer; }
+    .modal-doc { max-width:760px; }
+  </style>
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.doctors">Top Doctors</span></div>
+      <h1 data-i18n="doctors.title">Top Doctor Rankings</h1>
+      <p class="en" data-i18n="doctors.sub">Composite ranking based on specialty reputation, clinical experience and patient ratings</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="alert alert-error" style="max-width:900px;margin:0 auto 24px" data-i18n="doctors.disclaimer"></div>
+    <div class="search-box" style="margin-bottom:28px;box-shadow:var(--shadow-sm)">
+      <input type="text" id="docSearch" data-i18n-ph="search.placeholder" placeholder="Search doctor or specialty..." oninput="render()">
+      <select id="sortBy" onchange="render()">
+        <option value="score">By composite score</option>
+        <option value="rating">By patient rating</option>
+        <option value="reviews">By review count</option>
+      </select>
+    </div>
+    <div class="grid grid-2" id="doctorList"></div>
+    <div class="pagination" id="doctorPagination"></div>
+  </section>
+
+  <div class="modal-overlay" id="docModal">
+    <div class="modal modal-doc" id="docModalContent"></div>
+  </div>
+
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    let docs = [], hospitals = [], deps = [];
+    function L(zh, en) { return currentLang === 'zh' ? (zh || '') : (en || zh || ''); }
+
+    function doctorCardHtml(d, i) {
+      const h = hospitals.find(x => x.id === d.hospitalId);
+      const dep = deps.find(x => x.id === d.departmentId);
+      const photo = d.photo ? `<img class="doc-photo" src="${d.photo}" alt="${d.name}" loading="lazy">` : `<div class="doc-photo-ph">${d.name.charAt(0)}</div>`;
+      return `<div class="card doctor-full" onclick="openDoc('${d.id}')" style="position:relative">
+        <span class="rank-badge">#${i+1}</span>
+        <div class="doctor-card" style="padding-top:26px">
+          ${photo}
+          <div class="doctor-info">
+            <div class="card-title">${d.name}</div>
+            <div class="card-title-en">${d.titleEn || d.title}</div>
+            <div class="card-meta">
+              <span class="tag tag-green">${h ? localField(h,'name') : ''}</span>
+              <span class="tag tag-outline">${dep ? localField(dep,'name') : ''}</span>
+            </div>
+            <p style="font-size:13px;color:var(--text);margin-bottom:4px">${L(d.specialty, d.specialtyEn)}</p>
+            <div class="text-muted" style="font-size:12px">${L('从业经验','Experience')}: ${d.experience} · ${(d.languages||[]).join(', ')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <span class="rating">★ ${d.rating} <span>(${d.reviewCount})</span></span>
+              <span class="tag tag-warn">${currentLang === 'zh' ? '综合' : 'Score'} ${d.score}</span>
+            </div>
+            <div class="score-bar"><div class="score-fill" style="width:${d.score}%"></div></div>
+          </div>
+        </div></div>`;
+    }
+
+    function render() {
+      const q = document.getElementById('docSearch').value.toLowerCase();
+      const sort = document.getElementById('sortBy').value;
+      let list = docs.filter(d => JSON.stringify(d).toLowerCase().includes(q));
+      list.sort((a,b) => sort === 'rating' ? b.rating - a.rating : sort === 'reviews' ? b.reviewCount - a.reviewCount : b.score - a.score);
+      window._doctorList = list;
+      window._doctorPage = 1;
+      renderDoctorPage();
+    }
+
+    function renderDoctorPage() {
+      const list = window._doctorList || [];
+      const per = 16;
+      const pages = Math.max(1, Math.ceil(list.length / per));
+      if (window._doctorPage > pages) window._doctorPage = pages;
+      const start = (window._doctorPage - 1) * per;
+      const pageItems = list.slice(start, start + per);
+      document.getElementById('doctorList').innerHTML = pageItems.length ? pageItems.map((d, i) => doctorCardHtml(d, start + i)).join('') :
+        `<div class="empty" style="grid-column:1/-1">${t('common.noResults')}</div>`;
+      const pager = document.getElementById('doctorPagination');
+      const btn = (label, p, active, disabled) => `<button ${disabled?'disabled':''} class="${active?'active':''}" onclick="gotoDoctorPage(${p})">${label}</button>`;
+      let html = btn('‹', window._doctorPage - 1, false, window._doctorPage <= 1);
+      for (let i = 1; i <= pages; i++) {
+        if (pages > 9 && i > 2 && i < pages - 1 && Math.abs(i - window._doctorPage) > 1) {
+          if (i === 3 || i === pages - 2) html += '<span class="page-info">…</span>';
+          continue;
+        }
+        html += btn(i, i, i === window._doctorPage, false);
+      }
+      html += btn('›', window._doctorPage + 1, false, window._doctorPage >= pages);
+      html += `<span class="page-info">${window._doctorPage} / ${pages}</span>`;
+      pager.innerHTML = pages > 1 ? html : '';
+    }
+
+    function gotoDoctorPage(p) { window._doctorPage = p; renderDoctorPage(); window.scrollTo({ top: 260, behavior: 'smooth' }); }
+
+    function openDoc(id) {
+      const d = docs.find(x => x.id === id);
+      const h = hospitals.find(x => x.id === d.hospitalId);
+      const dep = deps.find(x => x.id === d.departmentId);
+      const photo = d.photo ? `<img src="${d.photo}" style="width:120px;height:120px;border-radius:14px;object-fit:cover;float:left;margin:0 20px 12px 0">` : `<div style="width:120px;height:120px;border-radius:14px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800;float:left;margin:0 20px 12px 0">${d.name.charAt(0)}</div>`;
+      document.getElementById('docModalContent').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+          <h2 style="margin:0">${d.name} <span class="text-muted" style="font-size:14px">${d.titleEn || d.title}</span></h2>
+          <button onclick="document.getElementById('docModal').classList.remove('open')" style="border:0;background:none;font-size:24px">×</button>
+        </div>
+        <div style="clear:both"></div>
+        ${photo}
+        <div>
+          <div class="card-meta" style="margin-bottom:10px">
+            <span class="tag tag-green">${h ? localField(h,'name') : ''}</span>
+            <span class="tag tag-outline">${dep ? localField(dep,'name') : ''}</span>
+            <span class="tag tag-warn">${currentLang === 'zh' ? '综合评分' : 'Score'} ${d.score}</span>
+          </div>
+          <p style="font-size:14px">${L(d.specialtyDetail, d.specialtyDetailEn)}</p>
+          <div class="photo-note">${d.photoNote || ''}</div>
+        </div>
+        <div style="clear:both"></div>
+        <div class="detail-section mt-20"><h3>${currentLang === 'zh' ? '详细简介' : 'Biography'}</h3><p style="color:var(--text-muted);line-height:1.9;font-size:13.5px">${L(d.bio, d.bioEn)}</p></div>
+        <div class="grid grid-2">
+          <div class="detail-section"><h3>${currentLang === 'zh' ? '教育背景' : 'Education'}</h3><p style="font-size:13px">${L(d.education, d.educationEn)}</p></div>
+          <div class="detail-section"><h3>${currentLang === 'zh' ? '从业经验' : 'Experience'}</h3><p style="font-size:13px">${d.experience} · ${(d.languages||[]).join(', ')}</p></div>
+        </div>
+        <div class="detail-section"><h3>${currentLang === 'zh' ? '学术任职' : 'Positions'}</h3><div class="doc-detail-list">${(d.positions||[]).map(p => `<div>${escapeHtml(p)}</div>`).join('')}${(d.positionsEn||[]).map(p => `<div>${escapeHtml(p)}</div>`).join('')}</div></div>
+        <div class="detail-section"><h3>${currentLang === 'zh' ? '学术成就' : 'Achievements'}</h3><p style="font-size:13px;color:var(--text-muted)">${L(d.achievements, d.achievementsEn)}</p></div>
+        <div class="alert alert-success" style="font-size:13px">${currentLang === 'zh' ? '预约提示：' : 'Booking: '}${L(d.consultation, d.consultationEn)}</div>
+        <div class="modal-actions">
+          <a href="hospital-detail.html?id=${h?.id}" class="btn btn-outline btn-sm">${currentLang === 'zh' ? '查看医院' : 'View Hospital'}</a>
+          <a href="guide.html#consult" class="btn btn-primary btn-sm">${currentLang === 'zh' ? '咨询预约' : 'Request Consultation'}</a>
+        </div>`;
+      document.getElementById('docModal').classList.add('open');
+    }
+
+    document.getElementById('docModal').addEventListener('click', e => { if (e.target.id === 'docModal') e.target.classList.remove('open'); });
+
+    async function load() {
+      [docs, hospitals, deps] = await Promise.all([
+        api('/api/doctors?status=published'), api('/api/hospitals?status=published'), api('/api/departments?status=published')
+      ]);
+      render();
+    }
+    window.onLangChange = () => { if (docs.length) load(); };
+    mountLayout('doctors');
+    load();
+  </script>
+</body>
+</html>

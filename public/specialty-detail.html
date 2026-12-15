@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specialty Ranking - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="specialty-rankings.html" data-i18n="nav.specialtyRankings">Specialty Rankings</a> / <span id="crumbSpecialty"></span></div>
+      <h1 id="specialtyTitle" style="font-size:28px;line-height:1.4"></h1>
+      <p class="en" id="specialtyMeta" style="margin-top:12px"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="alert alert-error" style="max-width:900px;margin:0 auto 24px" id="spDisclaimer"></div>
+    <div style="max-width:900px;margin:0 auto">
+      <div class="panel" id="spIntro"></div>
+      <div class="section-head" style="margin-top:28px"><h3 id="spListTitle"></h3></div>
+      <div class="rank-list" id="spRankList"></div>
+      <div class="panel mt-20" id="spSource"></div>
+      <div class="mt-20"><a href="specialty-rankings.html" class="btn btn-outline">← <span data-i18n="nav.specialtyRankings">Back to Specialty Rankings</span></a></div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section">
+      <h2 class="section-title" id="moreTitle"></h2>
+      <div class="grid grid-3" id="moreSpecialties"></div>
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let sp = null, allSp = [];
+    const ZH = () => currentLang === 'zh';
+    function L(zh,en){ return ZH() ? (zh||'') : (en||zh||''); }
+
+    function renderSP(){
+      if(!sp) return;
+      document.getElementById('crumbSpecialty').textContent = L(sp.name, sp.nameEn);
+      document.getElementById('specialtyTitle').textContent = L(sp.name+'排名', (sp.nameEn||sp.name)+' Ranking');
+      document.getElementById('specialtyMeta').textContent = `${L(sp.category, sp.categoryEn)} · ${sp.year} · ${(sp.hospitals||[]).length} ${ZH()?'家医院上榜':'hospitals ranked'}`;
+      document.getElementById('spDisclaimer').textContent = ZH()
+        ? '本榜单整理自复旦版《2023年度中国医院专科声誉排行榜》等权威公开来源，依据全国同行专家声誉投票形成，仅供参考，不构成医疗建议。具体排名请以榜单发布方原文为准。'
+        : 'This ranking is compiled from authoritative public sources such as the Fudan 2023 China Hospital Specialty Reputation Ranking, based on national peer-review reputation. For reference only — not medical advice. Please refer to the publisher\'s original list.';
+      document.getElementById('spIntro').innerHTML = `<p style="font-size:15px;line-height:2;margin:0">${L(sp.intro, sp.introEn)}</p>`;
+      document.getElementById('spListTitle').textContent = ZH() ? '全国医院排名（前10）' : 'Top 10 Hospitals (National Ranking)';
+      document.getElementById('spRankList').innerHTML = (sp.hospitals||[]).map(h=>{
+        const inner = `
+          <span class="rank-num ${h.rank<=3?'top':''}">${h.rank}</span>
+          <div class="rank-info">
+            <strong>${L(h.name, h.nameEn)}</strong>
+            <span class="text-muted" style="font-size:12px">${h.hospitalId ? L(h.nameEn||h.name, h.name) : (h.nameEn||'')}</span>
+            <div class="card-meta" style="margin-top:6px"><span class="tag tag-green">${L(h.city, h.cityEn)}</span>${h.level?`<span class="tag tag-outline">${h.level}</span>`:''}${h.score?`<span class="tag tag-outline">${ZH()?'声誉值':'Reputation'} ${h.score}</span>`:''}</div>
+          </div>
+          <span class="rating">${h.hospitalId?'★ '+Number(h.rating||0).toFixed(1):''}</span>`;
+        return h.hospitalId
+          ? `<a href="hospital-detail.html?id=${h.hospitalId}" class="rank-item">${inner}</a>`
+          : `<div class="rank-item">${inner}</div>`;
+      }).join('');
+      document.getElementById('spSource').innerHTML = `<h3 style="font-size:14px;margin:0 0 10px">${ZH()?'榜单来源':'Ranking Source'}</h3><p style="font-size:13px;color:var(--text-muted);margin:0">${sp.source}<br><a href="${sp.sourceUrl}" target="_blank" rel="noopener" style="color:var(--primary);word-break:break-all">${sp.sourceUrl}</a></p>`;
+      document.getElementById('moreTitle').textContent = ZH() ? '更多科室排名' : 'More Specialty Rankings';
+      const rel = allSp.filter(x=>x.id!==sp.id && (x.category===sp.category)).slice(0,3);
+      const fallback = rel.length?rel:allSp.filter(x=>x.id!==sp.id).slice(0,3);
+      document.getElementById('moreSpecialties').innerHTML = fallback.map(x=>`<a href="specialty-detail.html?id=${x.id}" class="card"><div class="card-body"><span class="tag tag-outline" style="font-size:11px">${L(x.category,x.categoryEn)}</span><h3 style="font-size:15px;line-height:1.5;margin:8px 0;color:var(--primary)">${L(x.name,x.nameEn)}</h3></div></a>`).join('');
+    }
+
+    window.onLangChange = () => { renderSP(); };
+    mountLayout('specialty-rankings');
+    const id = new URLSearchParams(location.search).get('id');
+    Promise.all([api('/api/specialty-rankings?status=published'), id ? api('/api/specialty-rankings/'+id) : Promise.resolve(null)]).then(([list, a])=>{
+      allSp = Array.isArray(list)?list:(list.items||[]);
+      sp = a;
+      renderSP();
+    });
+  </script>
+</body>
+</html>

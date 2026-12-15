@@ -1,0 +1,11 @@
+{
+  "name": "chinahospital-net",
+  "version": "1.0.0",
+  "description": "hospitalchina.org - International Medical Information Platform for Foreign Patients",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "license": "MIT"
+}

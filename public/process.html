@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treatment Journey to China - hospitalchina.org</title>
+  <meta name="description" content="A professional 8-step one-stop journey for international patients: case review, expert matching, on-site pre-consultation, visa, pickup, companion care and follow-up.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:44px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.process">Treatment Journey</span></div>
+      <h1 id="journeyTitle"></h1>
+      <p class="en" id="journeySubtitle"></p>
+    </div>
+  </section>
+
+  <!-- 8-step journey timeline -->
+  <section class="section">
+    <div class="journey-timeline" id="journeyTimeline"></div>
+  </section>
+
+  <!-- Why China -->
+  <section class="section-sm" style="background:#eef4fb" id="whyChina">
+    <div class="section">
+      <h2 class="section-title" id="advTitle"></h2>
+      <p class="section-subtitle" id="advSubtitle"></p>
+      <div class="grid grid-3" id="advGrid"></div>
+    </div>
+  </section>
+
+  <!-- Alliance intro -->
+  <section class="section">
+    <div class="alliance-band">
+      <div class="alliance-icon">🤝</div>
+      <div>
+        <h2 id="allianceName"></h2>
+        <p id="allianceIntro"></p>
+        <div class="alliance-cta">
+          <a href="mailto:timirry@foxmail.com" class="btn btn-accent">✉ <span data-i18n="contact.email">Email</span></a>
+          <a href="https://wa.me/timirry" target="_blank" rel="noopener" class="btn btn-light">💬 <span data-i18n="contact.whatsapp">WhatsApp</span></a>
+          <a href="guide.html#consult" class="btn btn-outline" data-i18n="consult.submit">Send Request</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    function renderContent() {
+      const c = siteContent();
+      document.getElementById('journeyTitle').textContent = c.journey.title;
+      document.getElementById('journeySubtitle').textContent = c.journey.subtitle;
+
+      document.getElementById('journeyTimeline').innerHTML = c.journey.steps.map((s, i) => `
+        <div class="journey-step">
+          <div class="journey-node"><span>${i + 1}</span></div>
+          <div class="journey-card panel">
+            <div class="journey-card-head">
+              <span class="journey-icon">${s.icon}</span>
+              <div>
+                <h3>${s.title}</h3>
+                <p class="journey-lead">${s.lead}</p>
+              </div>
+            </div>
+            <ul class="journey-points">${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+          </div>
+        </div>`).join('');
+
+      document.getElementById('advTitle').textContent = c.advantages.title;
+      document.getElementById('advSubtitle').textContent = c.advantages.subtitle;
+      document.getElementById('advGrid').innerHTML = c.advantages.items.map(a => `
+        <div class="feature">
+          <div class="feature-icon">${a.icon}</div>
+          <h3>${a.title}</h3>
+          <p>${a.desc}</p>
+        </div>`).join('');
+
+      document.getElementById('allianceName').textContent = c.alliance.name;
+      document.getElementById('allianceIntro').textContent = c.alliance.intro;
+    }
+
+    window.onLangChange = renderContent;
+    mountLayout('process');
+    renderContent();
+  </script>
+</body>
+</html>

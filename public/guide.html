@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Guide - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.guide">Medical Guide</span></div>
+      <h1 data-i18n="guide.title">International Patient Guide</h1>
+      <p class="en" data-i18n="guide.sub">Everything you need to know before travelling to China for treatment</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid grid-2" id="guideCards"></div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section" id="consult">
+      <h2 class="section-title" data-i18n="consult.title">Consultation Request</h2>
+      <p class="section-subtitle" data-i18n="consult.sub">Our international patient coordinators will reply within 1–2 business days.</p>
+      <div class="direct-contact-bar">
+        <span data-i18n="contact.free">Free · No registration required</span>
+        <a href="mailto:timirry@foxmail.com">✉ <span data-i18n="contact.email">Consultation Email</span>: timirry@foxmail.com</a>
+        <a href="https://wa.me/timirry" target="_blank" rel="noopener">💬 <span data-i18n="contact.whatsapp">WhatsApp</span>: timirry</a>
+      </div>
+      <div style="max-width:700px;margin:0 auto">
+        <form class="form-card" onsubmit="submitConsult(event)">
+          <div id="consultAlert"></div>
+          <div class="form-row">
+            <div class="form-group"><label data-i18n="consult.name">Full Name</label><input id="cName" required></div>
+            <div class="form-group"><label data-i18n="consult.email">Email</label><input id="cEmail" type="email" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label data-i18n="consult.country">Country / Region</label><input id="cCountry" required></div>
+            <div class="form-group"><label data-i18n="consult.topic">Topic</label>
+              <select id="cTopic">
+                <option>Finding a hospital / specialist</option>
+                <option>Appointment assistance</option>
+                <option>Visa & travel</option>
+                <option>Cost & insurance</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label data-i18n="consult.message">How can we help?</label><textarea id="cMessage" required></textarea></div>
+          <button class="btn btn-primary btn-lg" type="submit" data-i18n="consult.submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    const GUIDE = [
+      { icon: '🛂', en: ['Visa & Entry', 'Most foreign nationals need a visa. For treatment over 30 days, apply for an S2 medical visa with a hospital invitation letter and translated medical records. Many nationalities enjoy visa-free entry up to 30 days; 240-hour transit visa-free entry applies to eligible countries.'], zh: ['签证与入境', '大多数外籍人士需要签证。治疗超过30天需申请S2医疗签证，需医院邀请函和翻译病历。许多国家公民可免签停留30天，部分国家享240小时过境免签。'] },
+      { icon: '🔍', en: ['Choose a Hospital', 'Select by specialty rather than name alone. Look for JCI certification, international medical departments, specialty reputation and experience with international patients. Rankings are one signal, not a guarantee.'], zh: ['选择医院', '按专科而非仅按名气筛选。关注JCI认证、国际医疗部、专科声誉和国际患者经验。排名只是参考信号，并非保证。'] },
+      { icon: '📅', en: ['Book an Appointment', 'Book via hospital English websites, International Patient Offices (phone/email), WeChat official accounts, or on-site. Request an interpreter at the same time.'], zh: ['预约挂号', '通过医院英文网站、国际患者办公室（电话/邮件）、微信公众号或现场挂号。预约时请一并申请翻译。'] },
+      { icon: '📁', en: ['Prepare Documents', 'Bring your passport, visa, recent medical records, digital imaging (X-ray/CT/MRI), lab results and a current medication list with dosages. Translate key documents into English or Chinese.'], zh: ['准备资料', '携带护照、签证、近期病历、影像资料（X光/CT/MRI）电子版、化验结果及用药清单（含剂量）。将关键文件翻译为英文或中文。'] },
+      { icon: '💳', en: ['Payment & Insurance', 'Costs are generally lower than in Western countries. Many international hospitals and public international departments offer direct billing with Aetna, Cigna, Bupa, Allianz and AXA. Pre-verify coverage before travel.'], zh: ['费用与保险', '费用通常低于西方国家。许多国际医院和公立医院国际部支持Aetna、Cigna、Bupa、Allianz、AXA直付。出行前请预先核保。'] },
+      { icon: '🏨', en: ['Arrival & Treatment', 'Many hospitals offer airport pickup, patient coordinators and multilingual support. Join a medical tourism package if you need accommodation and rehabilitation arrangements.'], zh: ['抵达与治疗', '许多医院提供接机、患者协调员和多语种支持。如需住宿和康复安排，可选择医疗旅游套餐。'] }
+    ];
+
+    function renderGuide() {
+      document.getElementById('guideCards').innerHTML = GUIDE.map((g, i) => `
+        <div class="panel" style="margin:0;display:flex;gap:18px">
+          <div style="font-size:32px">${g.icon}</div>
+          <div><h2 style="border:0;padding:0;font-size:19px">${i+1}. ${currentLang === 'zh' ? g.zh[0] : g.en[0]}</h2>
+          <p style="color:var(--text-muted);font-size:14px">${currentLang === 'zh' ? g.zh[1] : g.en[1]}</p></div>
+        </div>`).join('');
+    }
+
+    async function submitConsult(e) {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('cName').value,
+        email: document.getElementById('cEmail').value,
+        country: document.getElementById('cCountry').value,
+        topic: document.getElementById('cTopic').value,
+        content: document.getElementById('cMessage').value,
+        type: 'consultation'
+      };
+      await api('/api/reviews', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      document.getElementById('consultAlert').innerHTML = `<div class="alert alert-success">${currentLang === 'zh' ? '提交成功！我们将在 1–2 个工作日内回复您。' : 'Request submitted! We will reply within 1–2 business days.'}</div>`;
+      e.target.reset();
+    }
+
+    window.onLangChange = renderGuide;
+    mountLayout('guide');
+    renderGuide();
+  </script>
+</body>
+</html>

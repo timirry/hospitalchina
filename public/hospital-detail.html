@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Details - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero-photos { display:grid; grid-template-columns:2fr 1fr; gap:10px; margin-top:24px; border-radius:14px; overflow:hidden; }
+    .hero-photos img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hero-photos .main { height:300px; }
+    .hero-photos .side { display:grid; grid-template-rows:1fr 1fr; gap:10px; }
+    .hero-photos .side img { height:145px; }
+    .photo-placeholder { height:300px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); display:flex; align-items:center; justify-content:center; font-size:90px; color:rgba(255,255,255,.7); }
+    .intro-text { white-space:pre-line; line-height:1.9; color:var(--text-muted); font-size:14px; }
+    .detail-section { margin-bottom:28px; }
+    .detail-section h3 { font-size:16px; color:var(--primary); margin-bottom:10px; }
+    .doctor-mini { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); align-items:center; }
+    .doctor-mini:last-child { border-bottom:0; }
+    .doctor-photo { width:56px; height:56px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid var(--primary-light); }
+    .doctor-photo-ph { width:56px; height:56px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800; flex-shrink:0; }
+    .photo-note { font-size:10px; color:var(--text-muted); font-style:italic; }
+  </style>
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <a href="hospitals.html" data-i18n="nav.hospitals">Hospitals</a> / <span id="crumbName"></span></div>
+      <h1 id="hName"></h1>
+      <p class="en" id="hNameEn"></p>
+      <div class="tags" id="hTags"></div>
+      <div class="hero-photos" id="hPhotos"></div>
+    </div>
+  </section>
+
+  <div class="detail-grid">
+    <div>
+      <div class="panel"><h2 data-i18n="detail.about">About the Hospital</h2><p class="intro-text" id="hIntro"></p></div>
+      <div class="panel" id="historyPanel"><h2 id="historyTitle">History</h2><p class="intro-text" id="hHistory"></p></div>
+      <div class="panel" id="scalePanel"><h2 id="scaleTitle">Scale & Capacity</h2><p id="hScale"></p></div>
+      <div class="panel"><h2 data-i18n="detail.specialties">Specialty Departments</h2><div id="hSpecialties"></div></div>
+      <div class="panel"><h2 data-i18n="detail.services">International Services</h2><div id="hServices"></div>
+        <div class="detail-section mt-20" id="intlDetailPanel"><h3 id="intlDetailTitle">International Patient Services</h3><p id="hIntlDetail" class="intro-text"></p></div>
+      </div>
+      <div class="panel" id="highlightPanel"><h2 id="highlightsTitle">Key Highlights</h2><ul id="hHighlights" style="padding-left:20px;line-height:2"></ul></div>
+      <div class="panel"><h2 data-i18n="detail.doctors">Featured Doctors</h2><div id="hDoctors"></div></div>
+      <div class="panel"><h2 data-i18n="detail.reviews">Patient Reviews</h2><div id="hReviews"></div></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2 data-i18n="detail.contact">Contact & Location</h2>
+        <div class="info-list" id="hContact"></div>
+        <div id="tipsPanel" class="alert alert-success mt-20" style="font-size:12.5px;line-height:1.7"></div>
+        <div style="margin-top:20px;display:grid;gap:10px">
+          <button class="btn btn-primary" onclick="toggleChat()" data-i18n="hero.ai">Ask AI Assistant</button>
+          <a href="guide.html#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="detail.info">Hospital Information</h2>
+        <div class="info-list" id="hInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    let current = null;
+
+    function chip(text) { return `<span class="chip">${escapeHtml(text)}</span>`; }
+    function localText(zh, en) { return currentLang === 'zh' ? (zh || '') : (en || zh || ''); }
+
+    async function load() {
+      const id = new URLSearchParams(location.search).get('id');
+      const [h, docs, reviews] = await Promise.all([
+        api('/api/hospitals/' + id), api('/api/doctors'), api('/api/reviews')
+      ]);
+      current = h;
+      if (!h || !h.id) { document.body.innerHTML = '<div class="empty" style="margin:80px">Hospital not found</div>'; return; }
+
+      document.getElementById('crumbName').textContent = localField(h, 'name');
+      document.getElementById('hName').textContent = localField(h, 'name');
+      document.getElementById('hNameEn').textContent = h.nameEn || '';
+      document.title = localField(h, 'name') + ' - hospitalchina.org';
+      document.getElementById('hTags').innerHTML = `
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">${typeLabel(h.type)}</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">${currentLang === 'zh' ? h.city : h.cityEn}</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">★ ${h.rating}</span>
+        ${(h.certifications || []).map(c => `<span class="tag" style="background:rgba(56,161,105,0.3);color:#fff">${escapeHtml(c)}</span>`).join('')}`;
+
+      const photos = h.photos || [];
+      document.getElementById('hPhotos').innerHTML = photos.length
+        ? `<div class="main"><img src="${photos[0]}" alt="${localField(h,'name')}"></div>
+           <div class="side">${photos[1] ? `<img src="${photos[1]}" alt="${localField(h,'name')} 2">` : `<img src="${photos[0]}" alt="${localField(h,'name')}">`}
+           <div style="background:linear-gradient(135deg,${h.color},${h.color}bb);display:flex;align-items:center;justify-content:center;color:#fff;font-size:48px">${h.emoji || '🏥'}</div></div>`
+        : `<div class="photo-placeholder" style="grid-column:1/-1">${h.emoji || '🏥'}</div>`;
+      if (h.photoCredit) {
+        const note = document.createElement('div');
+        note.className = 'photo-note';
+        note.style.cssText = 'position:absolute;bottom:8px;right:8px;color:#fff;background:rgba(0,0,0,.4);padding:2px 8px;border-radius:8px;';
+        note.textContent = 'Photos: ' + h.photoCredit;
+        document.getElementById('hPhotos').style.position = 'relative';
+        document.getElementById('hPhotos').appendChild(note);
+      }
+
+      document.getElementById('hIntro').textContent = localText(h.intro, h.introEn);
+      document.getElementById('hHistory').textContent = localText(h.history, h.historyEn);
+      document.getElementById('hScale').textContent = localText(h.scale, h.scaleEn);
+      document.getElementById('hIntlDetail').textContent = localText(h.internationalDetail, h.internationalDetailEn);
+      document.getElementById('historyTitle').textContent = currentLang === 'zh' ? '历史沿革' : 'History';
+      document.getElementById('scaleTitle').textContent = currentLang === 'zh' ? '医院规模' : 'Scale & Capacity';
+      document.getElementById('intlDetailTitle').textContent = currentLang === 'zh' ? '国际患者服务详情' : 'International Patient Services';
+      document.getElementById('highlightsTitle').textContent = currentLang === 'zh' ? '核心亮点' : 'Key Highlights';
+      document.getElementById('hHighlights').innerHTML = (h.highlights || []).map(x => `<li>${localText(x.zh, x.en)}</li>`).join('');
+      document.getElementById('tipsPanel').textContent = (currentLang === 'zh' ? '就医提示：' : 'Travel Tip: ') + localText(h.tips?.zh, h.tips?.en);
+
+      document.getElementById('hSpecialties').innerHTML = (h.specialties || []).map(chip).join('') || '-';
+      document.getElementById('hServices').innerHTML = (h.services || []).map(chip).join('') || '-';
+
+      const hdAll = docs.filter(d => d.hospitalId === h.id).sort((a,b) => b.score - a.score);
+      const hd = hdAll.slice(0, 12);
+      document.getElementById('hDoctors').innerHTML = hd.length ? hd.map(d => {
+        const photo = d.photo ? `<img class="doctor-photo" src="${d.photo}" alt="${d.name}">` : `<div class="doctor-photo-ph">${d.name.charAt(0)}</div>`;
+        return `<div class="doctor-mini">${photo}
+          <div style="flex:1;min-width:0">
+            <div><strong>${d.name}</strong> <span class="text-muted" style="font-size:12px">${d.titleEn || d.title}</span></div>
+            <div style="font-size:12.5px;color:var(--text)">${localText(d.specialty, d.specialtyEn)}</div>
+            <div class="photo-note">${d.photoNote || ''}</div>
+          </div>
+          <span class="rating">★ ${d.rating}</span>
+        </div>`;
+      }).join('') : `<div class="empty">${t('common.noResults')}</div>`;
+      if (hdAll.length > 12) {
+        document.getElementById('hDoctors').innerHTML += `<div class="text-center mt-10"><a href="doctors.html" class="btn btn-outline btn-sm">${currentLang === 'zh' ? `查看全部 ${hdAll.length} 位医生 →` : `View all ${hdAll.length} doctors →`}</a></div>`;
+      }
+
+      const rs = reviews.filter(r => r.hospitalId === h.id && r.status === 'approved');
+      document.getElementById('hReviews').innerHTML = rs.length ? rs.map(r => `
+        <div style="border-bottom:1px solid var(--border);padding:12px 0">
+          <div style="display:flex;justify-content:space-between"><strong>${escapeHtml(r.author)}</strong><span class="rating">${stars(r.rating)}</span></div>
+          <div class="text-muted" style="font-size:12px">${escapeHtml(r.country)} · ${r.createdAt}</div>
+          <p style="font-size:13.5px;margin-top:6px">${escapeHtml(r.content)}</p>
+        </div>`).join('') : `<p class="text-muted">${t('common.noResults')}</p>`;
+
+      const contact = [
+        [t('detail.address'), currentLang === 'zh' ? h.address : h.addressEn],
+        [t('detail.phone'), h.phone], [t('detail.email'), h.email],
+        [t('detail.website'), `<a href="${h.website}" target="_blank" style="color:var(--primary)">${h.website}</a>`]
+      ];
+      document.getElementById('hContact').innerHTML = contact.map(([l,v]) =>
+        `<div class="info-row"><div class="info-label">${l}</div><div class="info-value">${v || '-'}</div></div>`).join('');
+
+      const info = [
+        [t('detail.level'), h.level],
+        ['Languages', (h.languages || []).join(', ')],
+        ['Insurance', (h.insurance || []).join(', ')],
+        [t('doctors.title'), h.ranking || '-'],
+        [currentLang === 'zh' ? '成立时间' : 'Established', h.established]
+      ];
+      document.getElementById('hInfo').innerHTML = info.map(([l,v]) =>
+        `<div class="info-row"><div class="info-label">${l}</div><div class="info-value">${v || '-'}</div></div>`).join('');
+    }
+
+    window.onLangChange = () => load();
+    mountLayout('hospitals');
+    load();
+  </script>
+</body>
+</html>

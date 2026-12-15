@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search China Hospitals, Doctors, Specialties & News | hospitalchina.org</title>
+  <meta name="description" content="Search across Chinese hospitals, top doctors, specialty departments, medical news and treatment guides by keyword.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.search">Search</span></div>
+      <h1 id="searchTitle">Search</h1>
+      <p class="en" id="searchSubtitle"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="search-box" style="margin-bottom:24px">
+      <input type="text" id="globalSearch" placeholder="Search hospital, doctor, specialty, city, news..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="btn btn-primary" onclick="doSearch()" data-i18n="search.button">Search</button>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let data = { hospitals:[], doctors:[], departments:[], news:[], specialties:[] };
+    const ZH = () => currentLang === 'zh';
+    function L(zh,en){ return ZH() ? (zh||'') : (en||zh||''); }
+
+    function doSearch(){
+      const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+      if(!q) return;
+      const url = new URL(location.href);
+      url.searchParams.set('q', q);
+      history.replaceState(null,'',url);
+      renderResults(q);
+    }
+
+    function renderResults(q){
+      const box = document.getElementById('searchResults');
+      if(!q){ box.innerHTML = ''; return; }
+      const sections = [];
+      const hit = obj => JSON.stringify(obj).toLowerCase().includes(q);
+
+      const hs = data.hospitals.filter(hit).slice(0,20);
+      if(hs.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'医院':'Hospitals'} (${hs.length})</h2><div class="rank-list">${hs.map(h=>`<a href="hospital-detail.html?id=${h.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${localField(h,'name')}</strong><span class="text-muted" style="font-size:12px">${h.nameEn||''} · ${ZH()?h.city:h.cityEn}</span></div></a>`).join('')}</div></div>`);
+
+      const ds = data.doctors.filter(hit).slice(0,20);
+      if(ds.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'医生':'Doctors'} (${ds.length})</h2><div class="rank-list">${ds.map(d=>`<div class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${d.name}</strong> <span class="text-muted" style="font-size:12px">${d.titleEn||d.title}</span><span class="text-muted" style="font-size:12px">${L(d.specialty,d.specialtyEn)}</span></div></div>`).join('')}</div></div>`);
+
+      const deps = data.departments.filter(hit).slice(0,20);
+      if(deps.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'科室':'Specialties'} (${deps.length})</h2><div class="rank-list">${deps.map(d=>`<div class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${localField(d,'name')}</strong> <span class="text-muted" style="font-size:12px">${d.nameEn||''}</span></div></div>`).join('')}</div></div>`);
+
+      const sps = data.specialties.filter(hit).slice(0,20);
+      if(sps.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'科室排名':'Specialty Rankings'} (${sps.length})</h2><div class="rank-list">${sps.map(s=>`<a href="specialty-detail.html?id=${s.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${ZH()?s.name:(s.nameEn||s.name)}</strong> <span class="text-muted" style="font-size:12px">${(s.hospitals||[]).length} ${ZH()?'家医院排名':'hospitals'} · ${ZH()?s.category:(s.categoryEn||s.category)}</span></div></a>`).join('')}</div></div>`);
+
+      const ns = data.news.filter(hit).slice(0,20);
+      if(ns.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'新闻':'News'} (${ns.length})</h2><div class="rank-list">${ns.map(n=>`<a href="news-detail.html?id=${n.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${L(n.title,n.titleEn)}</strong><span class="text-muted" style="font-size:12px">${n.source} · ${n.date}</span></div></a>`).join('')}</div></div>`);
+
+      const total = hs.length+ds.length+deps.length+sps.length+ns.length;
+      box.innerHTML = total ? `<p class="text-muted" style="margin-bottom:16px">${ZH()?'找到':'Found'} ${total} ${ZH()?'条相关结果':'results'} · "${q}"</p>` + sections.join('') : `<div class="empty">${t('common.noResults')}</div>`;
+    }
+
+    function renderText(){
+      document.getElementById('searchTitle').textContent = ZH()?'全站搜索':'Search hospitalchina.org';
+      document.getElementById('searchSubtitle').textContent = ZH()?'按关键词检索医院、医生、科室与新闻。':'Search hospitals, doctors, specialties and news by keyword.';
+    }
+
+    window.onLangChange = () => { renderText(); const q=new URLSearchParams(location.search).get('q'); if(q) renderResults(q.toLowerCase()); };
+    mountLayout('search');
+    renderText();
+    const q = new URLSearchParams(location.search).get('q');
+    if(q){ document.getElementById('globalSearch').value = q; }
+    Promise.all([
+      api('/api/hospitals?status=published'), api('/api/doctors?status=published'),
+      api('/api/departments?status=published'), api('/api/news?status=published'),
+      api('/api/specialty-rankings?status=published')
+    ]).then(([h,d,dep,n,sp])=>{
+      data.hospitals = Array.isArray(h)?h:(h.items||[]);
+      data.doctors = Array.isArray(d)?d:(d.items||[]);
+      data.departments = Array.isArray(dep)?dep:(dep.items||[]);
+      data.news = Array.isArray(n)?n:(n.items||[]);
+      data.specialties = Array.isArray(sp)?sp:(sp.items||[]);
+      if(q) renderResults(q.toLowerCase());
+    });
+  </script>
+</body>
+</html>

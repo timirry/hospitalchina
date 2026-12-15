@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Specialty Rankings 2026 | Fudan Specialty Reputation List</title>
+  <meta name="description" content="Explore China's top hospitals by specialty. 38 specialties each with a national top-10 hospital ranking based on the authoritative Fudan Specialty Reputation Ranking — cardiology, oncology, neurology, pediatrics and more.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:44px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.specialtyRankings">Specialty Rankings</span></div>
+      <h1 id="spTitle"></h1>
+      <p class="en" id="spSubtitle"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="alert alert-error" style="max-width:900px;margin:0 auto 24px" id="spDisclaimer"></div>
+    <div class="search-box" style="margin-bottom:16px">
+      <input type="text" id="spSearch" data-i18n-ph="search.placeholder" placeholder="Search specialty..." oninput="renderSpecialties()">
+    </div>
+    <p class="text-muted" id="spHint" style="font-size:13px;margin:0 0 16px"></p>
+    <div class="rank-list" id="spList"></div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let specialties = [];
+    let ZH = currentLang === 'zh';
+    function L(zh,en){ return ZH ? (zh||'') : (en||zh||''); }
+
+    function renderText(){
+      document.getElementById('spTitle').textContent = ZH ? '中国科室排名' : 'China Specialty Rankings';
+      document.getElementById('spSubtitle').textContent = ZH
+        ? '基于复旦版《2023年度中国医院专科声誉排行榜》，38个科室、每个科室含全国前10医院榜单。'
+        : 'Based on the Fudan 2023 China Hospital Specialty Reputation Ranking — 38 specialties, each with a national top-10 hospital list.';
+      document.getElementById('spDisclaimer').textContent = ZH
+        ? '排名整理自复旦版《2023年度中国医院专科声誉排行榜》等权威公开来源，仅供参考，不构成医疗建议。点击科室可查看该科全国前10医院榜单及榜单来源。请以执业医师意见为准。'
+        : 'Rankings are compiled from authoritative public sources such as the Fudan 2023 China Hospital Specialty Reputation Ranking, for reference only — not medical advice. Click a specialty to see its national top-10 hospital list and source. Always consult a qualified physician.';
+      document.querySelector('#spSearch').placeholder = ZH ? '搜索科室名称、类别...' : 'Search specialty, category...';
+    }
+
+    function renderSpecialties(){
+      const q = document.getElementById('spSearch').value.toLowerCase().trim();
+      document.getElementById('spHint').textContent = ZH
+        ? `共 ${specialties.length} 个科室，每个科室含全国前10医院排名，点击科室查看详情。`
+        : `${specialties.length} specialties, each with a national top-10 hospital ranking. Click a specialty for details.`;
+      const list = specialties.filter(d=>!q || ((d.name||'')+(d.nameEn||'')+(d.category||'')+(d.categoryEn||'')).toLowerCase().includes(q));
+      const catName = c => ZH ? c.category : (c.categoryEn||c.category);
+      const groups = [];
+      list.forEach(d=>{
+        let g = groups.find(x=>x.cat===catName(d));
+        if(!g){ g={cat:catName(d), items:[]}; groups.push(g); }
+        g.items.push(d);
+      });
+      document.getElementById('spList').innerHTML = list.length ? groups.map(g=>`
+        <div style="margin-bottom:18px">
+          <h4 style="font-size:14px;color:var(--primary);margin:10px 4px 12px">${g.cat}</h4>
+          ${g.items.map(d=>`
+            <a href="specialty-detail.html?id=${d.id}" class="rank-item">
+              <span class="rank-num" style="font-size:13px;width:34px">${(d.hospitals||[]).length}</span>
+              <div class="rank-info">
+                <strong>${ZH?d.name:(d.nameEn||d.name)}</strong>
+                <span class="text-muted" style="font-size:12px">${ZH?(d.nameEn||''):d.name}</span>
+                <p style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0">${L(d.intro,d.introEn).slice(0,110)}</p>
+              </div>
+              <span class="rating" style="font-size:12px;color:var(--primary)">${ZH?'查看榜单 →':'View →'}</span>
+            </a>`).join('')}
+        </div>`).join('') : `<div class="empty">${t('common.noResults')}</div>`;
+    }
+
+    window.onLangChange = () => { ZH = currentLang === 'zh'; renderText(); renderSpecialties(); };
+    mountLayout('specialty-rankings');
+    renderText();
+    api('/api/specialty-rankings?status=published').then(d=>{
+      specialties = Array.isArray(d)?d:(d.items||[]);
+      renderSpecialties();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Secrets / runtime config (contains real API keys) — never commit
+config.json
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# Logs & runtime
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor / tooling
+.vscode/
+.idea/
+.codebuddy/

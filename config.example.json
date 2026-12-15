@@ -1,0 +1,10 @@
+{
+  "deepseekApiKey": "sk-你的DeepSeek密钥在这里",
+  "deepseekModel": "deepseek-chat",
+  "aiMode": "local",
+  "siteOrigin": "https://hospitalchina.org",
+  "gtmId": "GTM-XXXXXXX（可选：Google Tag Manager 容器ID，留空则不注入）",
+  "gaMeasurementId": "G-XXXXXXXXXX（可选：Google Analytics 4 衡量ID）",
+  "gscVerification": "Google Search Console 验证串（可选：站点所有权 meta 标签 content 值）",
+  "orgBusinessRegistration": "可选：组织注册号，用于结构化数据 identifier"
+}

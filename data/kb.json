@@ -1,0 +1,1563 @@
+[
+  {
+    "id": "k001",
+    "keywords": [
+      "visa",
+      "签证",
+      "入境",
+      "医疗签证",
+      "s2",
+      "免签",
+      "transit",
+      "过境",
+      "停留"
+    ],
+    "answerEn": "Most foreign nationals need a visa to enter China. For treatment lasting over 30 days, apply for an S2 medical visa with an invitation letter from the treating hospital and translated medical records. Citizens of many countries can enter visa-free for up to 30 days (policy changes — verify before travel), and 240-hour transit visa-free entry applies to eligible nationalities at 60 ports in 24 provinces. Always check the latest rules with your local Chinese embassy or consulate.",
+    "answerZh": "大多数外籍人士来华需签证。治疗超过30天通常需申请S2医疗签证，需治疗医院出具的邀请函和翻译后的病历。许多国家公民可免签停留最长30天（政策会变动，出行前请核实），部分国家公民可在24省60个口岸享240小时过境免签。请向当地中国使领馆确认最新政策。",
+    "source": "Official policy",
+    "related": [
+      "faq-001"
+    ]
+  },
+  {
+    "id": "k002",
+    "keywords": [
+      "s2",
+      "医疗签证",
+      "medical visa",
+      "邀请函",
+      " invitation letter",
+      "长期治疗"
+    ],
+    "answerEn": "The S2 visa is for foreigners coming to China for medical treatment lasting more than 30 days. Required documents typically include: passport, completed application, recent photo, an invitation letter from the treating Chinese hospital, translated medical records/diagnosis, and proof of funds or insurance. Processing usually takes 3–5 working days but varies by consulate. Your hospital's international office can issue the invitation letter once treatment is confirmed.",
+    "answerZh": "S2签证适用于来华治疗超过30天的外籍人士。通常需要：护照、申请表、近期照片、治疗医院出具的邀请函、翻译后的病历/诊断证明、资金或保险证明。办理一般3–5个工作日，具体视领馆而定。治疗确认后，医院国际办公室可出具邀请函。",
+    "source": "Official policy",
+    "related": [
+      "faq-001"
+    ]
+  },
+  {
+    "id": "k003",
+    "keywords": [
+      "visa free",
+      "免签",
+      "30天",
+      "30 days",
+      "不需要签证",
+      "visa-free"
+    ],
+    "answerEn": "China has unilateral visa-free entry for citizens of many countries (including France, Germany, Italy, Spain, Netherlands, Switzerland, Ireland, Norway, Denmark, Belgium, Austria, Finland, Hungary, Poland, Sweden, Portugal, Greece, Cyprus, Slovenia, Slovakia, Croatia, Bulgaria, Romania, Ukraine, Serbia, Belarus, Russia, UK, Canada, Australia, New Zealand, Japan, South Korea, Singapore, UAE, Qatar, Brazil, Argentina, Chile, Mexico, Malaysia, Thailand, Indonesia, Philippines, Maldives, Kazakhstan, etc.) for stays up to 30 days for business, tourism, visiting or transit. This policy is extended periodically — verify your nationality before booking.",
+    "answerZh": "中国对许多国家公民实行单方面免签（含法、德、意、西、荷、瑞士、爱尔兰、挪威、丹麦、比利时、奥地利、芬兰、匈牙利、波兰、瑞典、葡萄牙、希腊、塞浦路斯、斯洛文尼亚、斯洛伐克、克罗地亚、保加利亚、罗马尼亚、乌克兰、塞尔维亚、白俄罗斯、俄罗斯、英国、加拿大、澳大利亚、新西兰、日本、韩国、新加坡、阿联酋、卡塔尔、巴西、阿根廷、智利、墨西哥、马来西亚、泰国、印尼、菲律宾、马尔代夫、哈萨克斯坦等），可停留最长30天。该政策会延期，请在订票前核实您的国籍是否适用。",
+    "source": "Official policy",
+    "related": []
+  },
+  {
+    "id": "k004",
+    "keywords": [
+      "appointment",
+      "预约",
+      "挂号",
+      "book",
+      "register",
+      "如何预约",
+      "怎么约"
+    ],
+    "answerEn": "You can book via four channels: (1) hospital official English websites — PUMCH, Huashan, Ruijin have English portals; (2) the hospital's International Patient Office by phone or email (fastest for international patients); (3) WeChat official accounts (look for '预约挂号'); (4) on-site registration. When booking, state that you are an international patient, your language needs, and whether you need an interpreter. Popular specialists may require booking 2–4 weeks ahead.",
+    "answerZh": "可通过四种渠道预约：(1) 医院官方英文网站——协和、华山、瑞金有英文预约入口；(2) 医院国际患者办公室电话或邮件（国际患者最快的方式）；(3) 微信公众号（进入\"预约挂号\"板块）；(4) 现场挂号。预约时请说明您是国际患者、语言需求以及是否需要翻译。热门专家建议提前2–4周预约。",
+    "source": "MedChinaGuide",
+    "related": [
+      "faq-002"
+    ]
+  },
+  {
+    "id": "k005",
+    "keywords": [
+      "insurance",
+      "保险",
+      "直接结算",
+      "直付",
+      "aetna",
+      "cigna",
+      "bupa",
+      "allianz",
+      "axa",
+      "msh",
+      "理赔"
+    ],
+    "answerEn": "Direct insurance billing is available at international hospitals (United Family, Jiahui, Parkway) and public hospital international departments (Huashan, PUMCH, Ruijin, West China). Major accepted insurers include Aetna, Cigna, Bupa, Allianz, AXA and MSH. Coverage differs by hospital — e.g., Jishuitan lists Bupa and Aetna; West China lists Bupa, Cigna and Aetna. Always send your policy details to the hospital for pre-verification and confirm with your insurer before travelling. If not directly billed, pay upfront and request an itemized receipt and diagnosis certificate for reimbursement.",
+    "answerZh": "国际医院（和睦家、嘉会、百汇）及公立医院国际部（华山、协和、瑞金、华西）支持国际保险直付。主要保险公司包括Aetna、Cigna、Bupa、Allianz、AXA、MSH。各医院覆盖范围不同——如积水潭支持Bupa和Aetna，华西支持Bupa、Cigna和Aetna。出行前请把保单信息发给医院预核保，并与保险公司确认。如无法直付，需先垫付并索取详细收据和诊断证明用于报销。",
+    "source": "Hospital official information",
+    "related": [
+      "faq-003"
+    ]
+  },
+  {
+    "id": "k006",
+    "keywords": [
+      "cost",
+      "费用",
+      "价格",
+      "多少钱",
+      "price",
+      "expensive",
+      "cheap",
+      "花费",
+      "收费"
+    ],
+    "answerEn": "Treatment in China is generally much less expensive than in Western countries. Reference: specialist consultation at a public hospital international department CNY 300–1,500; at an international hospital CNY 800–2,500. Major surgery and complex treatment typically cost a fraction of US or European prices. Exact costs depend on the procedure, hospital and materials. Ask the hospital for a written itemized estimate before travelling — this website does not provide treatment quotes.",
+    "answerZh": "在中国治疗的费用通常远低于西方国家。参考：公立医院国际部门诊约300–1500元人民币；国际医院约800–2500元。大型手术和复杂治疗费用通常仅为欧美的一小部分。具体费用取决于治疗项目、医院和材料。出行前请向医院索取书面详细报价——本站不提供治疗报价。",
+    "source": "OrientHealthLink",
+    "related": [
+      "faq-005"
+    ]
+  },
+  {
+    "id": "k007",
+    "keywords": [
+      "english",
+      "英语",
+      "语言",
+      "翻译",
+      "interpret",
+      "language",
+      "中文",
+      "口语"
+    ],
+    "answerEn": "English-speaking coordinators and interpreters are standard in international departments in Beijing, Shanghai and Guangzhou. Huashan International Medical Center, PUMCH International Medical Department and United Family all have English-speaking staff. Some hospitals also offer Japanese, French (Ruijin), Russian (Boao Lecheng) or Cantonese (Guangzhou hospitals). Request an interpreter when booking — it is usually free of charge.",
+    "answerZh": "北京、上海、广州的国际医疗部通常配备英文协调员和翻译。华山国际医疗中心、协和医院国际医疗部、和睦家均有英文工作人员。部分医院还提供日语、法语（瑞金）、俄语（博鳌乐城）或粤语（广州医院）服务。预约时请一并申请翻译——通常免费。",
+    "source": "Hospital official information",
+    "related": [
+      "faq-004"
+    ]
+  },
+  {
+    "id": "k008",
+    "keywords": [
+      "ranking",
+      "排名",
+      "最好",
+      "top",
+      "best",
+      "复旦",
+      "排行榜",
+      "权威"
+    ],
+    "answerEn": "China's most authoritative hospital ranking is the Fudan University Hospital Ranking, published every November, based on specialty reputation (votes from 5,000+ specialists) plus research output. The National Health Commission performance assessment is another reference covering quality, efficiency, development and satisfaction. This website's doctor score combines Fudan specialty reputation, clinical experience and verified patient ratings. Rankings are for reference only — they cannot guarantee individual outcomes and are not medical advice.",
+    "answerZh": "中国最权威的医院排名是复旦版中国医院排行榜，每年11月发布，基于专科声誉（5000多名专家投票）和科研学术。国家卫健委绩效考核是另一参考，涵盖医疗质量、运营效率、持续发展和满意度。本站医生综合评分结合复旦专科声誉、临床经验和已审核患者评价。排名仅供参考——不能保证个体疗效，也不构成医疗建议。",
+    "source": "Fudan Ranking",
+    "related": []
+  },
+  {
+    "id": "k009",
+    "keywords": [
+      "cancer",
+      "肿瘤",
+      "癌症",
+      "oncology",
+      "化疗",
+      "放疗",
+      "肺癌",
+      "肝癌",
+      "胃癌",
+      "乳腺癌"
+    ],
+    "answerEn": "For cancer care, top choices: Cancer Hospital CAMS / National Cancer Center in Beijing (ranked No.1 in oncology nationally, +86-10-6778-1355); Fudan University Shanghai Cancer Center; Shanghai Jiahui International Oncology Center (partnership with Massachusetts General Hospital, MDT and second opinions). Bring all pathology reports, imaging (CT/MRI/PET), lab results and genetic testing. Many hospitals offer multidisciplinary team (MDT) consultations for international patients.",
+    "answerZh": "肿瘤治疗首选：中国医学科学院肿瘤医院/国家癌症中心（北京，肿瘤专科全国第一，+86-10-6778-1355）；复旦大学附属肿瘤医院；上海嘉会国际肿瘤中心（与麻省总医院合作，提供MDT和第二诊疗意见）。请携带全部病理报告、影像（CT/MRI/PET）、化验结果和基因检测。许多医院为国际患者提供多学科会诊（MDT）。",
+    "source": "Fudan specialty ranking",
+    "related": [
+      "h-006",
+      "d-015"
+    ]
+  },
+  {
+    "id": "k010",
+    "keywords": [
+      "organ",
+      "移植",
+      "transplant",
+      "kidney",
+      "liver",
+      "器官",
+      "肝移植",
+      "肾移植"
+    ],
+    "answerEn": "Leading transplant centers: The First Affiliated Hospital of Sun Yat-sen University in Guangzhou (Dr. Zheng Shusen, academician; liver and kidney transplantation, +86-20-8778-5577) and PUMCH / West China Hospital for various organ transplants. International patients must contact the hospital's international office well in advance for evaluation, compatibility testing and coordination. Transplant waiting lists and eligibility rules apply — confirm directly with the hospital.",
+    "answerZh": "领先的移植中心：中山大学附属第一医院（广州，郑树森院士，肝肾移植，+86-20-8778-5577）；北京协和医院和四川大学华西医院可开展多种器官移植。国际患者必须提前联系医院国际办公室，进行评估、配型和协调。移植有等待名单和适应症要求——请直接向医院确认。",
+    "source": "Fudan specialty ranking",
+    "related": [
+      "h-005",
+      "d-009"
+    ]
+  },
+  {
+    "id": "k011",
+    "keywords": [
+      "orthopedic",
+      "骨科",
+      "骨折",
+      "关节",
+      "脊柱",
+      "bone",
+      "fracture",
+      "knee",
+      "hip",
+      "关节置换",
+      "膝盖"
+    ],
+    "answerEn": "Beijing Jishuitan Hospital is China's No.1 orthopedic center, ideal for complex fractures, joint replacement (knee/hip), spine surgery and sports injuries. West China Hospital and Huashan Hospital also have strong orthopedic departments. Jishuitan offers international patient fast-track, English service and cost estimates (+86-10-5851-6666). Bring prior X-ray/CT/MRI images (digital copies preferred).",
+    "answerZh": "北京积水潭医院是中国排名第一的骨科中心，适合复杂骨折、关节置换（膝/髋）、脊柱手术和运动损伤。华西医院和华山医院骨科也实力雄厚。积水潭提供国际患者绿色通道、英文服务和费用估算（+86-10-5851-6666）。请携带既往X光/CT/MRI影像（最好电子版）。",
+    "source": "Fudan specialty ranking",
+    "related": [
+      "h-007",
+      "d-012"
+    ]
+  },
+  {
+    "id": "k012",
+    "keywords": [
+      "eye",
+      "眼科",
+      "白内障",
+      "近视",
+      "cataract",
+      "ophthalmic",
+      "视力",
+      "青光眼",
+      "眼底"
+    ],
+    "answerEn": "Zhongshan Ophthalmic Center in Guangzhou is China's No.1 eye hospital (Fudan 2024), renowned for cataract, glaucoma, retinal diseases, corneal disease and refractive surgery. It has an international clinic with English service (+86-20-6661-2333). Cataract surgery can often be arranged as a one-stop service with pre-op checks and surgery. Eye exams may require pupil dilation — allow half a day.",
+    "answerZh": "广州中山大学中山眼科中心是中国排名第一的眼科医院（复旦2024），以白内障、青光眼、眼底病、角膜病和屈光手术闻名。设有英文服务的国际门诊（+86-20-6661-2333）。白内障手术通常可安排术前检查和手术一站式服务。眼科检查可能需要散瞳，建议预留半天时间。",
+    "source": "Fudan specialty ranking",
+    "related": [
+      "h-008",
+      "d-013"
+    ]
+  },
+  {
+    "id": "k013",
+    "keywords": [
+      "traditional chinese medicine",
+      "中医",
+      "针灸",
+      "中药",
+      "tcm",
+      "acupuncture",
+      "康复",
+      "推拿",
+      "艾灸"
+    ],
+    "answerEn": "Many Chinese hospitals offer integrated Western and Traditional Chinese Medicine (TCM), including acupuncture, herbal medicine, tuina massage and rehabilitation. Boao Lecheng in Hainan and TCM hospitals provide wellness programs. TCM should complement — not replace — necessary conventional treatment. For cancer or serious disease, discuss any herbal medicine with your treating doctor to avoid interactions.",
+    "answerZh": "许多中国医院提供中西医结合服务，包括针灸、中药、推拿和康复。海南博鳌乐城及中医院提供特色康养项目。中医应作为必要常规治疗的补充，而非替代。肿瘤或重症患者使用任何中药前请与主治医生讨论，避免药物相互作用。",
+    "source": "General information",
+    "related": [
+      "faq-008",
+      "h-012"
+    ]
+  },
+  {
+    "id": "k014",
+    "keywords": [
+      "emergency",
+      "急诊",
+      "急救",
+      "ambulance",
+      "120",
+      "救护车"
+    ],
+    "answerEn": "Dial 120 for an ambulance in China (English operators may be limited; a Chinese-speaking companion helps). For international-standard emergency care: Shanghai United Family Hospital has 24/7 emergency (+86-21-2216-3999); Huashan International Medical Center also offers emergency services. Call your insurance's 24-hour assistance line as well. For chest pain, difficulty breathing, severe bleeding or stroke symptoms, go to the nearest emergency department immediately — do not wait for an appointment.",
+    "answerZh": "在中国拨打120叫救护车（英文接线员可能有限，有中文陪同者会帮助沟通）。国际标准急诊：上海和睦家医院24小时急诊（+86-21-2216-3999）；华山国际医疗中心也提供急诊服务。同时拨打保险公司24小时援助热线。胸痛、呼吸困难、严重出血或中风症状请立即前往最近的急诊——不要等待预约。",
+    "source": "General information",
+    "related": [
+      "h-009",
+      "h-002"
+    ]
+  },
+  {
+    "id": "k015",
+    "keywords": [
+      "boao",
+      "博鳌",
+      "乐城",
+      "海南",
+      "hainan",
+      "先行区",
+      "新药",
+      "特许药械"
+    ],
+    "answerEn": "Boao Lecheng International Medical Tourism Pilot Zone in Hainan is China's only national-level medical tourism pilot zone. It offers early access to innovative drugs and medical devices not yet widely approved in mainland China, under special policies. Ideal for patients seeking cutting-edge therapies unavailable elsewhere. It combines treatment with coastal rehabilitation and resort facilities. Special-access therapies require advance application with medical records and prescriptions — check procedures via official channels.",
+    "answerZh": "海南博鳌乐城国际医疗旅游先行区是中国唯一的国家级国际医疗旅游先行区，享有特许政策，可提前使用国内尚未广泛上市的创新药械。适合寻求前沿治疗的患者。治疗可与滨海康复和度假结合。特许药械治疗需凭病历和处方提前申请——请通过官方渠道了解流程。",
+    "source": "Official pilot zone",
+    "related": [
+      "h-012",
+      "d-016"
+    ]
+  },
+  {
+    "id": "k016",
+    "keywords": [
+      "records",
+      "病历",
+      "资料",
+      "documents",
+      "影像",
+      "需要带什么",
+      "准备什么",
+      "携带"
+    ],
+    "answerEn": "Bring: passport, valid visa, recent medical records, digital imaging (X-ray/CT/MRI on CD or USB), lab results, pathology reports, and a current medication list with dosages. Have key documents translated into English or Chinese. Email copies to the hospital's international office in advance for pre-review — this speeds up your consultation significantly.",
+    "answerZh": "请携带：护照、有效签证、近期病历、影像资料（X光/CT/MRI光盘或U盘）、化验结果、病理报告及当前用药清单（含剂量）。将关键文件翻译成英文或中文。提前将复印件发给医院国际办公室预审核——可大幅加快就诊流程。",
+    "source": "Medical travel guides",
+    "related": [
+      "faq-007"
+    ]
+  },
+  {
+    "id": "k017",
+    "keywords": [
+      "second opinion",
+      "第二意见",
+      "second",
+      "会诊",
+      "mdt",
+      "多学科"
+    ],
+    "answerEn": "Many top Chinese hospitals offer second-opinion services and multidisciplinary team (MDT) consultations for international patients, especially for cancer and complex diseases. Cancer Hospital CAMS and Shanghai Jiahui International Oncology Center are strong options. Submit complete medical records (translated) in advance. These services are usually provided by the hospital — ask the international office about fees and turnaround time.",
+    "answerZh": "许多中国顶尖医院为国际患者提供第二诊疗意见和多学科会诊（MDT），尤其是肿瘤和复杂疾病。医科院肿瘤医院和上海嘉会国际肿瘤中心是很好的选择。请提前提交完整病历（需翻译）。这些服务通常由医院提供——费用和时间请咨询国际办公室。",
+    "source": "Hospital information",
+    "related": [
+      "faq-006",
+      "h-006"
+    ]
+  },
+  {
+    "id": "k018",
+    "keywords": [
+      "diagnosis",
+      "诊断",
+      "治疗建议",
+      "用药",
+      "medicine",
+      "症状",
+      "我得了",
+      "吃什么药",
+      "怎么治"
+    ],
+    "answerEn": "I cannot provide disease diagnosis, medication advice or treatment plans — that requires a qualified physician who can examine you. I can help you find the right hospital, department, specialist and practical information about appointments, visas, costs and insurance. Tell me your condition and preferred city, and I can suggest relevant departments and hospitals from our data. In an emergency, call 120 in China.",
+    "answerZh": "我不能提供疾病诊断、用药建议或治疗方案——这些需要执业医师面诊。我可以帮您找到合适的医院、科室、专家，以及预约、签证、费用、保险等实用信息。告诉我您的病情和意向城市，我可以根据数据推荐相关科室和医院。紧急情况请在中国拨打120。",
+    "source": "safety-boundary",
+    "related": []
+  },
+  {
+    "id": "k019",
+    "keywords": [
+      "pumch",
+      "协和",
+      "北京协和",
+      "union medical college"
+    ],
+    "answerEn": "Peking Union Medical College Hospital (PUMCH) in Beijing: founded 1921, Class A tertiary, ranked No.1 in China (Fudan 2024). ~2,000 beds, 3 million+ annual visits. Top departments: Cardiology, Endocrinology, Rheumatology, Neurology, Obstetrics/Gynecology, General Surgery. International Medical Department offers English booking, interpreters, direct insurance billing and VIP wards. Address: No.1 Shuaifuyuan, Dongcheng District. Phone: +86-10-6915-1188. Website: pumch.cn.",
+    "answerZh": "北京协和医院：1921年创办，三甲综合，复旦2024综合排名全国第一。约2000张床位，年门急诊300万人次。领先科室：心血管、内分泌、风湿免疫、神经科、妇产科、普外科。国际医疗部提供英文预约、翻译、保险直付和VIP病房。地址：北京市东城区帅府园1号。电话：+86-10-6915-1188。网站：pumch.cn。",
+    "source": "Hospital data",
+    "related": [
+      "h-001"
+    ]
+  },
+  {
+    "id": "k020",
+    "keywords": [
+      "huashan",
+      "华山",
+      "华山医院",
+      "fudan university hospital"
+    ],
+    "answerEn": "Huashan Hospital in Shanghai: founded 1907, ranked among China's top hospitals. No.1 in neurosurgery nationally. JCI-accredited International Medical Center (est. 1989) — designated by 10 foreign consulates in Shanghai. 24/7 international emergency, direct insurance billing, multilingual service. In 2025 it treated patients from 90+ countries. Address: No.12 Wulumuqi Middle Road, Jing'an District. Phone: +86-21-6248-9999.",
+    "answerZh": "上海华山医院：1907年创办，全国顶尖综合医院，神经外科全国第一。国际医疗中心（1989年成立）通过JCI认证，是10国驻沪总领事馆指定机构。提供24小时国际急诊、保险直付和多语种服务。2025年接诊来自90多个国家的患者。地址：上海市静安区乌鲁木齐中路12号。电话：+86-21-6248-9999。",
+    "source": "Hospital data",
+    "related": [
+      "h-002"
+    ]
+  },
+  {
+    "id": "k021",
+    "keywords": [
+      "ruijin",
+      "瑞金",
+      "瑞金医院"
+    ],
+    "answerEn": "Ruijin Hospital in Shanghai: founded 1907 (formerly St. Marie's Hospital), Class A tertiary. No.1 in hematology nationally; also leading in endocrinology, cardiology, gastroenterology and burns. Shanghai international medical tourism pilot institution. International Medical Department offers English booking, direct billing and French-speaking service. Address: No.197 Ruijin 2nd Road, Huangpu District. Phone: +86-21-6437-0045.",
+    "answerZh": "上海瑞金医院：1907年创办（原广慈医院），三甲综合。血液科全国第一，内分泌、心血管、消化、烧伤也领先。上海国际医疗旅游试点单位。国际医疗部提供英文预约、保险直付和法语服务。地址：上海市黄浦区瑞金二路197号。电话：+86-21-6437-0045。",
+    "source": "Hospital data",
+    "related": [
+      "h-003"
+    ]
+  },
+  {
+    "id": "k022",
+    "keywords": [
+      "west china",
+      "华西",
+      "华西医院",
+      "sichuan university hospital"
+    ],
+    "answerEn": "West China Hospital in Chengdu: founded 1892, ranked No.2 nationally (A++++) and one of the world's largest hospitals. 4,000+ beds, 5 million+ annual visits. Leading in respiratory medicine, orthopedics, neurosurgery, oncology and gastroenterology. International Medical Center offers fast-track, multilingual service and teleconsultation. It accepts Bupa, Cigna and Aetna. Address: No.37 Guoxue Lane, Wuhou District. Phone: +86-28-8542-2222.",
+    "answerZh": "四川大学华西医院：1892年创办，复旦2024综合全国第二（A++++），全球规模最大的医院之一。4000多张床位，年门急诊500万人次。呼吸、骨科、神经外科、肿瘤、消化领先。国际医疗中心提供绿色通道、多语种服务和远程会诊，支持Bupa、Cigna、Aetna。地址：成都市武侯区国学巷37号。电话：+86-28-8542-2222。",
+    "source": "Hospital data",
+    "related": [
+      "h-004"
+    ]
+  },
+  {
+    "id": "k023",
+    "keywords": [
+      "jishuitan",
+      "积水潭",
+      "积水潭医院"
+    ],
+    "answerEn": "Beijing Jishuitan Hospital: founded 1956, China's No.1 orthopedic hospital. Specializes in complex fractures, joint replacement, spine surgery, hand surgery and burns. International services include fast-track, English service and cost estimates. Insurance: Bupa and Aetna (check Cigna directly). Address: No.31 Xinjiekou East Street, Xicheng District (Xinjiekou campus); Huilongguan campus in Changping. Phone: +86-10-5851-6666.",
+    "answerZh": "北京积水潭医院：1956年创办，骨科全国第一。擅长复杂骨折、关节置换、脊柱手术、手外科和烧伤。国际服务包括绿色通道、英文服务和费用估算。保险支持Bupa和Aetna（Cigna请直接确认）。地址：北京市西城区新街口东街31号（新街口院区）；昌平区回龙观院区。电话：+86-10-5851-6666。",
+    "source": "Hospital data",
+    "related": [
+      "h-007"
+    ]
+  },
+  {
+    "id": "k024",
+    "keywords": [
+      "cancer hospital",
+      "肿瘤医院",
+      "医科院肿瘤",
+      "cams",
+      "国家癌症中心"
+    ],
+    "answerEn": "Cancer Hospital of the Chinese Academy of Medical Sciences (National Cancer Center) in Beijing: founded 1958, ranked No.1 in oncology in China. ~900 beds, 1 million+ annual visits. Expert in surgical oncology, radiation therapy (including proton/heavy-ion), medical oncology and pathology. Offers MDT and second opinions. Address: No.17 Panjiayuan Nanli, Chaoyang District. Phone: +86-10-6778-1355.",
+    "answerZh": "中国医学科学院肿瘤医院（国家癌症中心）：1958年创办，肿瘤专科全国第一。约900张床位，年门诊100万人次。擅长肿瘤外科、放疗（含质子重离子）、肿瘤内科和病理。提供多学科会诊和第二诊疗意见。地址：北京市朝阳区潘家园南里17号。电话：+86-10-6778-1355。",
+    "source": "Hospital data",
+    "related": [
+      "h-006"
+    ]
+  },
+  {
+    "id": "k025",
+    "keywords": [
+      "united family",
+      "和睦家",
+      "ufh"
+    ],
+    "answerEn": "Shanghai United Family Hospital: foreign-invested international hospital (est. 2004) in Changning District. Western-standard outpatient, inpatient and 24/7 emergency care. Departments: general practice, pediatrics, obstetrics/gynecology, dentistry, dermatology, mental health. Direct billing with Aetna, Cigna, Bupa, Allianz, AXA, MSH. English is the working language; French and Japanese available. Address: No.699 Pingtang Road, Changning District. Phone: +86-21-2216-3999.",
+    "answerZh": "上海和睦家医院：2004年开业的外资国际医院，位于长宁区。提供欧美标准门诊、住院和24小时急诊。科室：全科、儿科、妇产科、牙科、皮肤科、心理健康。支持Aetna、Cigna、Bupa、Allianz、AXA、MSH直付。英文为工作语言，可提供法语、日语。地址：上海市长宁区平塘路699号。电话：+86-21-2216-3999。",
+    "source": "Hospital data",
+    "related": [
+      "h-009"
+    ]
+  },
+  {
+    "id": "k026",
+    "keywords": [
+      "jiahui",
+      "嘉会",
+      "嘉会国际"
+    ],
+    "answerEn": "Shanghai Jiahui International Hospital: opened 2017, the first foreign-invested hospital in China's public medical insurance network. Partnership with Massachusetts General Hospital (Harvard). International Oncology Center offers MDT and second opinions. Departments: general practice, oncology, pediatrics, obstetrics/gynecology, orthopedics, health screening. Direct billing with Aetna, Cigna, Bupa, Allianz, AXA. Address: No.689 Guiping Road, Xuhui District. Phone: +86-21-6027-8999.",
+    "answerZh": "上海嘉会国际医院：2017年开业，中国首家纳入医保定点的外资医院，与哈佛医学院附属麻省总医院合作。国际肿瘤中心提供MDT和第二诊疗意见。科室：全科、肿瘤、儿科、妇产科、骨科、体检。支持Aetna、Cigna、Bupa、Allianz、AXA直付。地址：上海市徐汇区桂平路689号。电话：+86-21-6027-8999。",
+    "source": "Hospital data",
+    "related": [
+      "h-010"
+    ]
+  },
+  {
+    "id": "k027",
+    "keywords": [
+      "parkway",
+      "百汇",
+      "百汇医疗"
+    ],
+    "answerEn": "Parkway Health Shanghai is part of Singapore's Parkway Health group. Premium general practice, pediatrics, dentistry, dermatology and health screening for expatriates. Appointment-based with unhurried consultations and emphasis on preventive medicine. Direct billing with Aetna, Cigna, Bupa, AXA. English is the working language; referrals to other Asian Parkway institutions available. Address: No.1376 Nanjing West Road, Jing'an District. Phone: +86-21-6279-6622.",
+    "answerZh": "上海百汇医院隶属新加坡百汇医疗集团。为外籍人士提供高端全科、儿科、牙科、皮肤科和体检服务。预约制、问诊时间充裕、注重预防医学。支持Aetna、Cigna、Bupa、AXA直付。英文为工作语言，可转诊至亚洲其他百汇机构。地址：上海市静安区南京西路1376号。电话：+86-21-6279-6622。",
+    "source": "Hospital data",
+    "related": [
+      "h-011"
+    ]
+  },
+  {
+    "id": "k028",
+    "keywords": [
+      "guangzhou",
+      "广州",
+      "中山一院",
+      "first affiliated hospital"
+    ],
+    "answerEn": "The First Affiliated Hospital of Sun Yat-sen University in Guangzhou: founded 1910, top-tier Class A tertiary. Leading in organ transplantation (Dr. Zheng Shusen, academician), nephrology, reproductive medicine and gastroenterology. International Medical Department serves foreigners and patients from Hong Kong, Macao and Taiwan. Address: No.58 Zhongshan 2nd Road, Yuexiu District. Phone: +86-20-8778-5577.",
+    "answerZh": "中山大学附属第一医院（广州）：1910年创办，三甲综合顶尖医院。器官移植（郑树森院士）、肾内科、生殖医学、消化内科领先。国际医疗部服务外籍人士及港澳台患者。地址：广州市越秀区中山二路58号。电话：+86-20-8778-5577。",
+    "source": "Hospital data",
+    "related": [
+      "h-005"
+    ]
+  },
+  {
+    "id": "k029",
+    "keywords": [
+      "ophthalmic center",
+      "眼科中心",
+      "中山眼科",
+      "中山眼科中心"
+    ],
+    "answerEn": "Zhongshan Ophthalmic Center of Sun Yat-sen University in Guangzhou: China's No.1 eye hospital. Over 1 million annual visits and 100,000+ surgeries. International clinic with English service. Address: No.54 Xianlie South Road, Yuexiu District. Phone: +86-20-6661-2333. Metro Lines 5/6 Ouzhuang Station.",
+    "answerZh": "中山大学中山眼科中心（广州）：中国排名第一的眼科医院。年门诊逾100万人次，手术逾10万台。国际门诊提供英文服务。地址：广州市越秀区先烈南路54号。电话：+86-20-6661-2333。地铁5/6号线区庄站。",
+    "source": "Hospital data",
+    "related": [
+      "h-008"
+    ]
+  },
+  {
+    "id": "k030",
+    "keywords": [
+      "beijing",
+      "北京",
+      "which hospital beijing",
+      "北京哪家医院",
+      "北京第一",
+      "北京最好",
+      "北京排名"
+    ],
+    "answerEn": "Top hospitals in Beijing from our data: Peking Union Medical College Hospital (overall No.1, cardiology/endocrinology, +86-10-6915-1188); Cancer Hospital CAMS (oncology No.1, +86-10-6778-1355); Beijing Jishuitan Hospital (orthopedics No.1, +86-10-5851-6666). Tell me your condition and I can suggest the most relevant department.",
+    "answerZh": "北京顶尖医院（本站数据）：北京协和医院（综合第一，心血管/内分泌，+86-10-6915-1188）；医科院肿瘤医院（肿瘤第一，+86-10-6778-1355）；北京积水潭医院（骨科第一，+86-10-5851-6666）。告诉我您的病情，我可以推荐最相关的科室。",
+    "source": "Hospital data",
+    "related": [
+      "h-001",
+      "h-006",
+      "h-007"
+    ]
+  },
+  {
+    "id": "k031",
+    "keywords": [
+      "shanghai",
+      "上海",
+      "which hospital shanghai",
+      "上海哪家医院"
+    ],
+    "answerEn": "Top hospitals in Shanghai from our data: Huashan Hospital (neurosurgery No.1, JCI international center, +86-21-6248-9999); Ruijin Hospital (hematology No.1, +86-21-6437-0045); Shanghai United Family Hospital (international, 24/7 emergency, +86-21-2216-3999); Shanghai Jiahui International Hospital (MGH partnership, +86-21-6027-8999). Tell me your condition for a more specific recommendation.",
+    "answerZh": "上海顶尖医院（本站数据）：华山医院（神经外科第一，JCI国际中心，+86-21-6248-9999）；瑞金医院（血液科第一，+86-21-6437-0045）；上海和睦家医院（国际医院，24小时急诊，+86-21-2216-3999）；上海嘉会国际医院（麻省总医院合作，+86-21-6027-8999）。告诉我您的病情可获更具体推荐。",
+    "source": "Hospital data",
+    "related": [
+      "h-002",
+      "h-003",
+      "h-009",
+      "h-010"
+    ]
+  },
+  {
+    "id": "k032",
+    "keywords": [
+      "doctor",
+      "医生",
+      "专家",
+      "best doctor",
+      "名医"
+    ],
+    "answerEn": "This website ranks 12 leading doctors by a composite score (Fudan specialty reputation, experience, verified patient ratings). Top scores: Zhou Liangfu (neurosurgery, Huashan, 98), He Jie (surgical oncology, Cancer Hospital CAMS, 97), Zhang Shuyang (cardiology, PUMCH, 96), Wang Jianxiang (hematology, Ruijin, 96), Zheng Shusen (transplantation, SYSU First Hospital, 96). Click any doctor card on the 'Top Doctors' page for full profiles.",
+    "answerZh": "本站按综合评分（复旦专科声誉、临床经验、已审核患者评价）为顶尖医生排名。最高分：周良辅（神经外科，华山，98）、赫捷（肿瘤外科，医科院肿瘤医院，97）、张抒扬（心血管，协和，96）、王建祥（血液科，瑞金，96）、郑树森（器官移植，中山一院，96）。点击\"医生排名\"页面的医生卡片可查看完整资料。",
+    "source": "Doctor data",
+    "related": []
+  },
+  {
+    "id": "k033",
+    "keywords": [
+      "zhou liangfu",
+      "周良辅",
+      "neurosurgery doctor"
+    ],
+    "answerEn": "Dr. Zhou Liangfu is an academician of the Chinese Academy of Engineering and a neurosurgery professor at Huashan Hospital, Shanghai. Ranked No.1 in our doctor list (score 98). Over 50 years of practice and 10,000+ brain surgeries, specializing in complex brain tumors, cerebrovascular disease and endoscopic neurosurgery. Book via Huashan International Medical Center.",
+    "answerZh": "周良辅院士是中国工程院院士、上海华山医院神经外科教授，本站医生排名第一（98分）。从医50余年，完成颅脑手术逾万例，擅长复杂颅脑肿瘤、脑血管病和神经内镜手术。可通过华山国际医疗中心预约。",
+    "source": "Doctor data",
+    "related": [
+      "h-002",
+      "doc-003"
+    ]
+  },
+  {
+    "id": "k034",
+    "keywords": [
+      "he jie",
+      "赫捷",
+      "cancer surgeon"
+    ],
+    "answerEn": "Dr. He Jie is an academician of the Chinese Academy of Sciences, Director of the National Cancer Center and President of Cancer Hospital CAMS. Score 97. Expert in thoracic surgery (lung cancer, esophageal cancer) and a leader in standardized cancer care in China. International patients may request second opinions or MDT via the hospital's official channels.",
+    "answerZh": "赫捷院士是中国科学院院士、国家癌症中心主任、医科院肿瘤医院院长，综合评分97。擅长胸外科（肺癌、食管癌），是中国肿瘤规范化诊疗的领军人物。国际患者可通过医院官方渠道申请第二诊疗意见或多学科会诊。",
+    "source": "Doctor data",
+    "related": [
+      "h-006",
+      "doc-007"
+    ]
+  },
+  {
+    "id": "k035",
+    "keywords": [
+      "zheng shusen",
+      "郑树森",
+      "transplant doctor"
+    ],
+    "answerEn": "Dr. Zheng Shusen is an academician of the Chinese Academy of Engineering and a transplant expert at the First Affiliated Hospital of Sun Yat-sen University, Guangzhou. Score 96. A pioneer of organ transplantation in China, with extensive experience in liver and kidney transplantation. Complex transplant cases require advance evaluation; contact the hospital's International Medical Department.",
+    "answerZh": "郑树森院士是中国工程院院士、中山大学附属第一医院器官移植专家，综合评分96。中国器官移植先驱，在肝肾移植方面经验丰富。复杂移植病例需提前评估，请联系医院国际医疗部。",
+    "source": "Doctor data",
+    "related": [
+      "h-005",
+      "doc-012"
+    ]
+  },
+  {
+    "id": "k036",
+    "keywords": [
+      "hotel",
+      "酒店",
+      "住宿",
+      "accommodation",
+      "住哪里"
+    ],
+    "answerEn": "Most international hospitals are in central urban areas with nearby business hotels. International departments can often help with hotel recommendations and airport pickup. For longer treatment or rehabilitation, consider serviced apartments. Boao Lecheng offers rehabilitation resort packages combining treatment and accommodation. Ask the hospital's international office about partner hotels — they often have discounted rates.",
+    "answerZh": "大多数国际医院位于市中心，周边有商务酒店。国际医疗部通常可协助推荐酒店和接机。长期治疗或康复可考虑服务式公寓。博鳌乐城提供治疗与住宿结合的康复度假套餐。可向医院国际办公室询问合作酒店——通常有折扣价格。",
+    "source": "General information",
+    "related": [
+      "h-012"
+    ]
+  },
+  {
+    "id": "k037",
+    "keywords": [
+      "airport",
+      "机场",
+      "接机",
+      "pickup",
+      "交通",
+      "地铁",
+      "怎么去"
+    ],
+    "answerEn": "Major gateway cities: Beijing (PEK/PKX), Shanghai (PVG/SHA), Guangzhou (CAN), Chengdu (CTU/TFU), Haikou/Boao for Hainan. Most hospitals are reachable by metro — e.g., PUMCH: Metro Dongdan Station (Lines 1/5); Huashan: Changshu Road (Lines 1/7/10); Zhongshan Ophthalmic: Ouzhuang (Lines 5/6). Many international departments offer airport pickup on request.",
+    "answerZh": "主要门户城市：北京（PEK/PKX）、上海（PVG/SHA）、广州（CAN）、成都（CTU/TFU）、海南（海口/博鳌）。多数医院可地铁到达——如协和：东单站（1/5号线）；华山：常熟路站（1/7/10号线）；中山眼科：区庄站（5/6号线）。许多国际医疗部可按需提供接机服务。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k038",
+    "keywords": [
+      "payment",
+      "付款",
+      "支付",
+      "credit card",
+      "信用卡",
+      "现金",
+      "刷卡",
+      "支付宝",
+      "微信支付"
+    ],
+    "answerEn": "Most hospitals accept cash (CNY), major credit cards (Visa, MasterCard), bank transfer, and Chinese mobile payments (WeChat Pay, Alipay). International hospitals and international departments are experienced with foreign cards. If your insurance does not offer direct billing, you will pay upfront and receive an itemized receipt and diagnosis certificate for reimbursement. Confirm payment methods with the hospital before arrival.",
+    "answerZh": "大多数医院接受现金（人民币）、主要信用卡（Visa、MasterCard）、银行转账以及中国移动支付（微信支付、支付宝）。国际医院和国际部对外国信用卡经验丰富。如保险无法直付，需先垫付并索取详细收据和诊断证明用于报销。抵达前请向医院确认支付方式。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k039",
+    "keywords": [
+      "how long",
+      "多长时间",
+      "多久",
+      "住院",
+      "stay",
+      "治疗周期",
+      "疗程"
+    ],
+    "answerEn": "Treatment length varies greatly. A consultation and initial tests can often be completed in 1–3 days. Outpatient procedures may take a few days to a week. Major surgery with recovery typically requires 2–6 weeks in China, depending on the procedure. Your treatment team will give a specific plan after evaluation. Plan your visa duration accordingly — S2 visas can be extended if treatment takes longer.",
+    "answerZh": "治疗时长差异很大。门诊和初步检查通常1–3天可完成。门诊手术可能需要几天到一周。大型手术加康复通常需在中国停留2–6周，视手术而定。治疗团队评估后会给出具体方案。请据此规划签证时长——S2签证在治疗需要时可延期。",
+    "source": "General information",
+    "related": [
+      "faq-001"
+    ]
+  },
+  {
+    "id": "k040",
+    "keywords": [
+      "children",
+      "儿童",
+      "儿科",
+      "kid",
+      "child",
+      "baby",
+      "小孩"
+    ],
+    "answerEn": "For pediatric care: Shanghai United Family Hospital has a dedicated pediatrics department with international standards. Huashan, Ruijin and West China have strong pediatric services too. Bring your child's vaccination records, growth charts and any prior test results. International hospitals usually have child-friendly facilities and English-speaking pediatricians.",
+    "answerZh": "儿科治疗：上海和睦家医院设有国际标准的儿科科室。华山、瑞金和华西也有强大的儿科服务。请携带孩子的疫苗接种记录、生长曲线和既往检查结果。国际医院通常有儿童友好设施和说英语的儿科医生。",
+    "source": "General information",
+    "related": [
+      "h-009"
+    ]
+  },
+  {
+    "id": "k041",
+    "keywords": [
+      "dental",
+      "牙科",
+      "牙",
+      "dentist",
+      "teeth",
+      "种植牙",
+      "牙齿"
+    ],
+    "answerEn": "For dental care, international hospitals such as Shanghai United Family Hospital and Parkway Health have dental departments with English-speaking dentists, international standards and direct insurance billing. Dental implants, orthodontics and general dentistry are available. Book by appointment. Costs are usually lower than in Western countries — ask for an itemized estimate.",
+    "answerZh": "牙科治疗：上海和睦家医院和百汇医疗设有牙科科室，提供说英语的牙医、国际标准和保险直付。可开展种植牙、正畸和一般牙科。需预约。费用通常低于西方国家——请索取详细报价。",
+    "source": "General information",
+    "related": [
+      "h-009",
+      "h-011"
+    ]
+  },
+  {
+    "id": "k042",
+    "keywords": [
+      "maternity",
+      "产科",
+      "生子",
+      "怀孕",
+      "pregnancy",
+      "分娩",
+      "月子",
+      "妇产"
+    ],
+    "answerEn": "For maternity care, international hospitals (United Family, Jiahui) offer obstetrics with Western-standard prenatal checks, delivery suites and postnatal care, with English-speaking staff and direct insurance billing. PUMCH and Ruijin obstetrics/gynecology departments are also top-ranked in China. Book early — popular hospitals may have limited slots. Confirm your insurance covers maternity before travelling.",
+    "answerZh": "产科服务：和睦家、嘉会等国际医院提供欧美标准产检、分娩套间和产后护理，配备英文工作人员和保险直付。协和和瑞金妇产科也是全国顶尖。请尽早预约——热门医院名额有限。出行前确认您的保险是否覆盖生育。",
+    "source": "General information",
+    "related": [
+      "h-009",
+      "h-010"
+    ]
+  },
+  {
+    "id": "k043",
+    "keywords": [
+      "vaccine",
+      "疫苗",
+      "vaccination",
+      "接种",
+      "hpv",
+      "流感"
+    ],
+    "answerEn": "Vaccinations are available at international hospitals and some public hospital international departments, including HPV, influenza, hepatitis and travel vaccines. Huashan International Medical Center provides consulate-designated vaccinations. Message us the specific vaccine you need and your city, and we can point you to the right clinic. Bring your vaccination record.",
+    "answerZh": "国际医院和部分公立医院国际部可接种疫苗，包括HPV、流感、肝炎和旅行疫苗。华山国际医疗中心提供领事馆指定疫苗接种。告诉我您需要的疫苗和所在城市，我可以推荐合适的诊所。请携带疫苗接种记录。",
+    "source": "General information",
+    "related": [
+      "h-002"
+    ]
+  },
+  {
+    "id": "k044",
+    "keywords": [
+      "health check",
+      "体检",
+      "checkup",
+      "screening",
+      "健康检查"
+    ],
+    "answerEn": "Health screening packages are available at international hospitals (United Family, Jiahui, Parkway) and public hospital international departments. Packages range from basic to comprehensive (including imaging and lab panels). International hospitals can usually provide reports in English. Huashan International Medical Center offers consulate-designated health checks. Book in advance and fast for some tests.",
+    "answerZh": "国际医院（和睦家、嘉会、百汇）和公立医院国际部提供健康体检套餐，从基础到全面（含影像和化验）。国际医院通常可提供英文报告。华山国际医疗中心提供领事馆指定体检。需提前预约，部分项目需空腹。",
+    "source": "General information",
+    "related": [
+      "h-009",
+      "h-002"
+    ]
+  },
+  {
+    "id": "k045",
+    "keywords": [
+      "mental",
+      "心理",
+      "精神",
+      "depression",
+      "抑郁",
+      "anxiety",
+      "焦虑"
+    ],
+    "answerEn": "For mental health support, Shanghai United Family Hospital has a mental health department with English-speaking professionals. International hospitals can provide counseling and psychiatric services in a private setting. If you are in crisis or at risk of harming yourself, seek emergency help immediately — call 120 or go to the nearest emergency department.",
+    "answerZh": "心理健康支持：上海和睦家医院设有心理健康科室，配备英文专业人员。国际医院可在私密环境中提供心理咨询和精神科服务。如您处于危机中或有自伤风险，请立即寻求急救——拨打120或前往最近的急诊。",
+    "source": "General information",
+    "related": [
+      "h-009"
+    ]
+  },
+  {
+    "id": "k046",
+    "keywords": [
+      "rehabilitation",
+      "康复",
+      "rehab",
+      "理疗",
+      "物理治疗",
+      "physical therapy"
+    ],
+    "answerEn": "Rehabilitation services are available at most large hospitals. Huashan Hospital has a leading rehabilitation department; Boao Lecheng combines rehabilitation with a coastal resort environment. International hospitals offer physiotherapy in private settings. TCM rehabilitation (acupuncture, tuina) is also widely available. Ask the treating hospital for a rehab plan — insurance coverage varies.",
+    "answerZh": "大多数大型医院提供康复服务。华山医院康复科领先；博鳌乐城将康复与滨海度假环境结合。国际医院提供私密环境的物理治疗。中医康复（针灸、推拿）也很普遍。请向治疗医院索取康复方案——保险覆盖范围各异。",
+    "source": "General information",
+    "related": [
+      "h-002",
+      "h-012"
+    ]
+  },
+  {
+    "id": "k047",
+    "keywords": [
+      "ai answer",
+      "人工智能",
+      "模型",
+      "deepseek",
+      "这个AI",
+      "谁回答"
+    ],
+    "answerEn": "This assistant runs on our smart knowledge base, integrating all hospital, department, doctor and FAQ data on this website. It gives instant answers about treatment in China — hospitals, departments, appointments, visas, costs, insurance and preparation. It cannot diagnose or prescribe. For medical advice, consult a qualified physician.",
+    "answerZh": "本助手由本站智能知识库驱动，整合了全部医院、科室、医生和FAQ数据，即时解答来华就医的实用问题——医院、科室、预约、签证、费用、保险和行前准备。它不能诊断或开药。医疗建议请咨询执业医师。",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k048",
+    "keywords": [
+      "免费",
+      "收费",
+      "咨询费",
+      "多少钱咨询",
+      "free",
+      "charge",
+      "付费",
+      "加微信",
+      "微信",
+      "要钱",
+      "收费咨询",
+      "客服"
+    ],
+    "answerEn": "This website and its AI assistant are completely free — no registration, no consultation fees, no paid services. All information (hospital profiles, departments, doctor rankings, guides and AI answers) is provided at no charge. You can also reach us for free at timirry@foxmail.com or WhatsApp (timirry). Hospitals themselves charge for actual medical services.",
+    "answerZh": "本网站和AI助手完全免费使用，无需注册、不收咨询费、不引导付费服务。所有信息——医院资料、科室、医生排名、就医指南和AI回答——均免费提供。您也可以通过邮箱 timirry@foxmail.com 或 WhatsApp（timirry）免费咨询。医院本身对实际医疗服务收费。",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k049",
+    "keywords": [
+      "联系方式",
+      "怎么联系",
+      "联系医院",
+      "联系客服",
+      "contact information",
+      "邮箱",
+      "email",
+      "whatsapp",
+      "邮箱地址",
+      "在线咨询"
+    ],
+    "answerEn": "Contact us: consultation email timirry@foxmail.com, WhatsApp timirry (free consultation). Each hospital's contact details (phone, email, website, address) are also shown on its detail page — click any hospital card. International Patient Offices are the fastest channel for booking.",
+    "answerZh": "本站联系方式：咨询邮箱 timirry@foxmail.com，WhatsApp 账号 timirry（免费咨询）。每家医院的联系方式（电话、邮箱、网站、地址）也在本站医院详情页显示，点击医院卡片即可查看。国际患者办公室是预约最快的渠道。",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k050",
+    "keywords": [
+      "延误",
+      "取消",
+      "改期",
+      "reschedule",
+      "cancel",
+      "迟到",
+      "late"
+    ],
+    "answerEn": "If you need to change or cancel an appointment, contact the hospital's International Patient Office as soon as possible by phone or email. Most hospitals allow rescheduling with a few days' notice. For visa or flight delays, inform the hospital so they can adjust your treatment schedule. International departments are generally flexible with international patients.",
+    "answerZh": "如需更改或取消预约，请尽快通过电话或邮件联系医院国际患者办公室。多数医院允许提前几天改期。如因签证或航班延误，请告知医院以便调整治疗安排。国际医疗部对国际患者通常较为灵活。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k051",
+    "keywords": [
+      "翻译软件",
+      "翻译app",
+      "google translate",
+      "微信翻译",
+      "语言障碍"
+    ],
+    "answerEn": "Translation apps (Google Translate, Microsoft Translator, Baidu Translate) can help for basic conversations, but medical terminology requires a professional medical interpreter. International departments can arrange interpreters — request one when booking, usually free. For critical discussions about diagnosis or treatment, always use a qualified interpreter rather than an app.",
+    "answerZh": "翻译软件（谷歌翻译、微软翻译、百度翻译）可帮助日常对话，但医学术语需要专业医学翻译。国际医疗部可安排翻译——预约时申请，通常免费。关于诊断或治疗的重要沟通，务必使用专业翻译而非软件。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k052",
+    "keywords": [
+      "药物",
+      "药品",
+      "带药",
+      "处方药",
+      "medicine import",
+      "携带药物"
+    ],
+    "answerEn": "If you take regular medication, bring an adequate supply for your trip in original packaging with a copy of the prescription and a doctor's letter (translated). Check Chinese customs rules for controlled substances — some medications legal in your country may be restricted in China. Do not ship medication by post. Your treating hospital can advise on obtaining medication locally.",
+    "answerZh": "如需长期服药，请携带足够用量的药品（原包装），并附处方复印件和医生证明信（需翻译）。请查询中国海关对管制药品的规定——某些在您国家合法的药品在中国可能受限。不要邮寄药品。治疗医院可就本地购药提供建议。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k053",
+    "keywords": [
+      "blood",
+      "献血",
+      "输血",
+      "血型",
+      "配型"
+    ],
+    "answerEn": "Hospitals can arrange blood transfusions and compatibility testing when medically necessary. For organ transplantation, matching (HLA typing) is part of the evaluation process at transplant centers such as the First Affiliated Hospital of Sun Yat-sen University.International patients should complete compatibility tests early. Blood donation by international patients is generally not part of treatment — ask the hospital if needed.",
+    "answerZh": "医院可在医疗需要时安排输血和配型检测。器官移植的配型（HLA分型）是中山大学附属第一医院等移植中心评估流程的一部分。国际患者应尽早完成配型检测。国际患者献血通常不属于治疗范围——如有需要请询问医院。",
+    "source": "General information",
+    "related": [
+      "h-005"
+    ]
+  },
+  {
+    "id": "k054",
+    "keywords": [
+      "机器人手术",
+      "robot surgery",
+      "达芬奇",
+      "da vinci",
+      "微创"
+    ],
+    "answerEn": "Robot-assisted surgery is available at several top Chinese hospitals. Beijing Jishuitan Hospital is a leader in orthopedic robot-assisted surgery. Many hospitals offer minimally invasive (laparoscopic/endoscopic) techniques in general surgery, gynecology and urology. Ask the specific hospital about the techniques used for your procedure.",
+    "answerZh": "中国多家顶尖医院可开展机器人辅助手术。北京积水潭医院在骨科机器人手术方面领先。许多医院在普外科、妇科和泌尿外科提供微创（腹腔镜/内镜）技术。请向具体医院询问您所患疾病对应的手术方式。",
+    "source": "Hospital data",
+    "related": [
+      "h-007",
+      "doc-008"
+    ]
+  },
+  {
+    "id": "k055",
+    "keywords": [
+      "质子",
+      "重离子",
+      "proton",
+      "heavy ion",
+      "放疗设备"
+    ],
+    "answerEn": "Proton and heavy-ion therapy are available at selected Chinese centers. Cancer Hospital CAMS (National Cancer Center) in Beijing has advanced radiotherapy equipment including proton/heavy-ion systems. These therapies are used for specific tumor types — discuss eligibility with the radiation oncology team. Availability and costs should be confirmed directly with the hospital.",
+    "answerZh": "中国部分中心可提供质子和重离子治疗。北京医科院肿瘤医院（国家癌症中心）拥有包括质子重离子系统在内的先进放疗设备。这些疗法适用于特定肿瘤类型——请与放疗团队讨论适应症。设备和费用请直接向医院确认。",
+    "source": "Hospital data",
+    "related": [
+      "h-006",
+      "d-011"
+    ]
+  },
+  {
+    "id": "k056",
+    "keywords": [
+      "特需门诊",
+      "vip",
+      "vip门诊",
+      "高级病房",
+      "单间",
+      "private room"
+    ],
+    "answerEn": "International departments and international hospitals offer private consultation rooms and VIP/single rooms for an additional fee. PUMCH International Medical Department has VIP wards. United Family, Jiahui and Parkway provide private rooms and hotel-like settings. Confirm room types and extra costs with the hospital when booking.",
+    "answerZh": "国际医疗部和国际医院提供私密诊室和VIP/单人间（需额外付费）。协和医院国际医疗部设有VIP病房。和睦家、嘉会和百汇提供单间和酒店式环境。预约时请向医院确认房型和额外费用。",
+    "source": "Hospital data",
+    "related": [
+      "h-001",
+      "h-009"
+    ]
+  },
+  {
+    "id": "k057",
+    "keywords": [
+      "病历翻译",
+      "翻译病历",
+      "translate records",
+      "翻译件",
+      "公证"
+    ],
+    "answerEn": "Medical records should be translated into Chinese or English. International hospitals and some translation agencies offer certified medical translation. For visa applications, translated diagnosis and treatment letters are usually required. If your records are in another language (e.g., Russian, Arabic), English translation is a safe intermediate step. Ask the hospital's international office if they accept your documents in English.",
+    "answerZh": "病历需翻译成中文或英文。国际医院和部分翻译机构提供认证医学翻译。申请签证时通常需翻译后的诊断和治疗说明。如您的病历是其他语言（如俄语、阿拉伯语），先译为英文是稳妥的做法。可询问医院国际办公室是否接受英文文件。",
+    "source": "General information",
+    "related": [
+      "faq-007"
+    ]
+  },
+  {
+    "id": "k058",
+    "keywords": [
+      "疗程",
+      "复查",
+      "follow up",
+      "follow-up",
+      "复诊",
+      "术后"
+    ],
+    "answerEn": "Follow-up care is usually arranged by the treating hospital. Many hospitals offer remote follow-up (teleconsultation) so you can return home and still be monitored. West China Hospital and other centers provide teleconsultation services. Ask your treatment team about the follow-up schedule, what tests are needed locally, and whether they can coordinate with a doctor in your home country.",
+    "answerZh": "随访通常由治疗医院安排。许多医院提供远程随访（远程会诊），让您回国后仍可获得监测。华西医院等中心提供远程会诊服务。请向治疗团队询问随访时间表、需要在当地做的检查，以及他们能否与您所在国家的医生协调。",
+    "source": "General information",
+    "related": [
+      "h-004"
+    ]
+  },
+  {
+    "id": "k059",
+    "keywords": [
+      "器官捐献",
+      "活体移植",
+      "亲属移植",
+      "related donor"
+    ],
+    "answerEn": "Living donor transplantation is possible in China under strict legal and ethical regulations, including related donors. The First Affiliated Hospital of Sun Yat-sen University is a leading center. International patients considering living donation must undergo thorough legal, medical and ethical review. Contact the hospital's transplant center and international office well in advance for eligibility requirements.",
+    "answerZh": "在中国，活体捐献移植在严格的法律和伦理规定下可行，包括亲属捐献。中山大学附属第一医院是领先中心。考虑活体捐献的国际患者必须经过全面的法律、医学和伦理审查。请提前联系医院移植中心和国际办公室了解资格要求。",
+    "source": "General information",
+    "related": [
+      "h-005"
+    ]
+  },
+  {
+    "id": "k060",
+    "keywords": [
+      "医疗纠纷",
+      "投诉",
+      "complaint",
+      "维权",
+      "不满意"
+    ],
+    "answerEn": "If you have a complaint about treatment, first speak with the hospital's International Patient Office or patient relations department — they are experienced in resolving issues for international patients. Keep all receipts, medical records and written communications. If unresolved, you may contact the local health authority ( Municipal Health Commission) or consumer association. This website is an information platform and cannot mediate disputes.",
+    "answerZh": "如对治疗有投诉，请先与医院国际患者办公室或医患关系部门沟通——他们有处理国际患者问题的经验。请保留所有收据、病历和书面沟通记录。如无法解决，可向当地卫生健康委员会或消费者协会反映。本站是信息平台，无法调解纠纷。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k061",
+    "keywords": [
+      "医疗保险理赔",
+      "理赔",
+      "报销",
+      "reimbursement",
+      "claim",
+      "发票",
+      "收据"
+    ],
+    "answerEn": "If your insurer does not offer direct billing, pay upfront and keep: the itemized invoice (发票), detailed receipt, diagnosis certificate (诊断证明), prescription and test reports. Most insurers require these documents (translated into English) for reimbursement. Ask the hospital's international office to prepare insurance-standard documentation — they are experienced with this. Submit claims to your insurer promptly.",
+    "answerZh": "如保险公司无法直付，请先垫付并保留：明细发票、详细收据、诊断证明、处方和检查报告。多数保险公司需要这些文件（翻译成英文）用于理赔。请医院国际办公室准备保险标准文件——他们对此很有经验。请及时向保险公司提交理赔。",
+    "source": "General information",
+    "related": [
+      "faq-003"
+    ]
+  },
+  {
+    "id": "k062",
+    "keywords": [
+      "干细胞",
+      "stem cell",
+      "基因治疗",
+      "gene therapy",
+      "细胞治疗",
+      "实验性治疗"
+    ],
+    "answerEn": "China has active research in stem cell and gene therapy, with some therapies available through approved clinical trials, particularly in Boao Lecheng pilot zone under special policies. These treatments may not be standard care and can have significant risks and costs. Discuss thoroughly with the treating team and your home doctor. Ask the hospital about regulatory approval status. I cannot advise on whether a specific experimental therapy is appropriate for you.",
+    "answerZh": "中国在干细胞和基因治疗领域研究活跃，部分疗法通过获批临床试验提供，尤其在博鳌乐城先行区的特殊政策下。这些治疗可能并非标准疗法，存在较大风险和费用。请与治疗团队和您所在国家的医生充分讨论。请向医院询问监管批准状态。我无法就某项实验性治疗是否适合您提供建议。",
+    "source": "General information",
+    "related": [
+      "h-012"
+    ]
+  },
+  {
+    "id": "k063",
+    "keywords": [
+      "医美",
+      "整形",
+      "美容",
+      "cosmetic surgery",
+      "plastic surgery",
+      "双眼皮",
+      "隆鼻"
+    ],
+    "answerEn": "Cosmetic surgery is available at private and international hospitals in major cities. Verify the hospital's license, the surgeon's qualifications and the facility's accreditation before booking. Boao Lecheng offers some approved aesthetic medical devices under special policies. International hospitals can provide English consultations. Ask for before/after documentation and a detailed cost breakdown. I cannot judge which clinic is best for you.",
+    "answerZh": "major城市私立和国际医院可提供整形手术。预约前请核实医院资质、医生资格和机构认证。博鳌乐城在特殊政策下提供部分获批的医美器械。国际医院可提供英文咨询。请索取术前术后资料和详细费用清单。我无法判断哪家诊所最适合您。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k064",
+    "keywords": [
+      "death",
+      "去世",
+      "临终",
+      "palliative",
+      "安宁疗护",
+      "缓和医疗"
+    ],
+    "answerEn": "Palliative and hospice care is available at major hospitals in China. International hospitals can coordinate with families and provide comfortable settings. If a patient is critically ill, contact the hospital's international office immediately to discuss care plans, and notify your embassy/consulate and insurer. This is a sensitive situation — I can help you find the right hospital department but cannot provide medical guidance.",
+    "answerZh": "中国大型医院可提供安宁疗护和临终关怀。国际医院可协调家属并提供舒适的环境。如患者病危，请立即联系医院国际办公室讨论治疗方案，并通知您所在国家使领馆和保险公司。这是敏感情况——我可以帮您找到合适的医院科室，但无法提供医疗指导。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k065",
+    "keywords": [
+      "医保",
+      "中国医保",
+      "public insurance",
+      "社保",
+      "居民医保"
+    ],
+    "answerEn": "China's public medical insurance generally covers Chinese residents and some foreign nationals employed in China with proper registration. Most international patients are not eligible. Shanghai Jiahui International Hospital is the first foreign-invested hospital included in the public insurance network. For international patients, private international insurance or self-pay is the norm — confirm with the hospital before treatment.",
+    "answerZh": "中国医保一般覆盖中国居民及在华就业并办理参保手续的部分外籍人士。大多数国际患者不符合条件。上海嘉会国际医院是首家纳入医保定点的外资医院。国际患者通常以商业国际保险或自费为主——治疗前请向医院确认。",
+    "source": "General information",
+    "related": [
+      "h-010"
+    ]
+  },
+  {
+    "id": "k066",
+    "keywords": [
+      "发票",
+      "invoice",
+      "收据",
+      "receipt",
+      "正式票据"
+    ],
+    "answerEn": "Hospitals provide official invoices (发票 fapiao) and itemized receipts. Keep them for insurance reimbursement. International departments are experienced in preparing English-language documentation. If you need a specific format for your insurer, tell the international office before discharge — they can usually accommodate.",
+    "answerZh": "医院提供正式发票（fapiao）和明细收据。请保留用于保险理赔。国际医疗部有准备英文文件的经验。如您的保险公司需要特定格式，请在出院前告知国际办公室——通常可以满足。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k067",
+    "keywords": [
+      "测试",
+      "hello",
+      "test",
+      "你好",
+      "在吗",
+      "hi"
+    ],
+    "answerEn": "Hello! I'm the hospitalchina.org AI assistant. I can help you find hospitals, departments and doctors in China, and answer questions about appointments, visas, costs, insurance and travel preparation. What would you like to know?",
+    "answerZh": "您好！我是hospitalchina.org的AI助手。我可以帮您查找中国的医院、科室和医生，并解答预约、签证、费用、保险和行前准备等问题。请问您想了解什么？",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k068",
+    "keywords": [
+      "谢谢",
+      "thank you",
+      "thanks",
+      "感谢",
+      "再见"
+    ],
+    "answerEn": "You're welcome! If you have more questions about treatment in China, just ask. I can help you compare hospitals, find specialists and understand the practical side of your medical journey.",
+    "answerZh": "不客气！如果您来华就医还有其他问题，随时提问。我可以帮您对比医院、查找专家，并了解就医流程的实用信息。",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k069",
+    "keywords": [
+      "加微信",
+      "whatsapp",
+      "联系方式",
+      "客服",
+      "人工",
+      "human agent",
+      "真人"
+    ],
+    "answerEn": "Ask me anything — I answer instantly and for free. For free human assistance, email timirry@foxmail.com or WhatsApp us at timirry. For a specific hospital's contacts, just name it and I will give you its phone and website. For actual medical advice, please consult a qualified doctor.",
+    "answerZh": "您可以直接问我任何问题——我免费且即时回答。如需人工免费咨询，请联系邮箱 timirry@foxmail.com 或 WhatsApp（timirry）。如需某家医院的联系方式，直接说出医院名，我会给您电话和网站。实际医疗建议请咨询执业医师。",
+    "source": "System",
+    "related": []
+  },
+  {
+    "id": "k070",
+    "keywords": [
+      "高血压",
+      "糖尿病",
+      "心脏病",
+      "chronic disease",
+      "慢性病",
+      "长期病"
+    ],
+    "answerEn": "For chronic conditions such as hypertension, diabetes or heart disease, leading internal medicine departments include PUMCH (cardiology/endocrinology, ranked No.1), Ruijin Hospital (endocrinology), and Huashan Hospital (neurology). These departments have extensive international patient experience. Bring your current medication list, recent lab results and blood pressure/glucose logs. For ongoing care, ask about teleconsultation follow-up options.",
+    "answerZh": "高血压、糖尿病、心脏病等慢性病，领先内科科室包括协和医院（心血管/内分泌全国第一）、瑞金医院（内分泌）、华山医院（神经内科）。这些科室有丰富的国际患者经验。请携带当前用药清单、近期化验结果和血压/血糖记录。如需持续管理，可询问远程会诊随访选项。",
+    "source": "Hospital data",
+    "related": [
+      "h-001",
+      "h-003",
+      "d-001",
+      "d-002"
+    ]
+  },
+  {
+    "id": "k071",
+    "keywords": [
+      "皮肤科",
+      "皮肤",
+      "dermatology",
+      "湿疹",
+      "银屑病",
+      "痤疮",
+      "痘"
+    ],
+    "answerEn": "Huashan Hospital's dermatology department is ranked among China's top — expert in psoriasis, eczema, atopic dermatitis, skin tumors and cosmetic dermatology. Dr. Xu Jinhua is a specialist there. International patients can book through Huashan International Medical Center. Bring photos of your condition at different stages and a list of treatments already tried.",
+    "answerZh": "华山医院皮肤科全国顶尖——擅长银屑病、湿疹、特应性皮炎、皮肤肿瘤和美容皮肤学。徐金华医生是该科专家。国际患者可通过华山国际医疗中心预约。请携带不同阶段的皮损照片和已尝试的治疗清单。",
+    "source": "Hospital data",
+    "related": [
+      "h-002",
+      "d-004",
+      "doc-004"
+    ]
+  },
+  {
+    "id": "k072",
+    "keywords": [
+      "神经",
+      "neuro",
+      "脑",
+      "brain",
+      "帕金森",
+      "癫痫",
+      "中风"
+    ],
+    "answerEn": "Huashan Hospital is China's top center for neurology and neurosurgery. Dr. Zhou Liangfu (academician) leads neurosurgery with expertise in brain tumors and cerebrovascular disease. For stroke, seek emergency care immediately (call 120). For chronic neurological conditions, bring MRI/CT images, prior EEG and medication history. Huashan International Medical Center can arrange consultations.",
+    "answerZh": "华山医院是中国神经内科和神经外科的顶尖中心。周良辅院士领衔神经外科，擅长脑肿瘤和脑血管病。中风请立即急救（拨打120）。慢性神经疾病请携带MRI/CT影像、既往脑电图和用药史。华山国际医疗中心可安排会诊。",
+    "source": "Hospital data",
+    "related": [
+      "h-002",
+      "d-003",
+      "doc-003"
+    ]
+  },
+  {
+    "id": "k073",
+    "keywords": [
+      "消化",
+      "胃肠",
+      "gastro",
+      "胃镜",
+      "肠镜",
+      "肝炎",
+      "肝病"
+    ],
+    "answerEn": "Leading gastroenterology departments: PUMCH, Ruijin Hospital and West China Hospital. Ruijin is especially known for digestive diseases. For endoscopy (gastroscopy/colonoscopy), most hospitals require advance booking and fasting. Bring prior endoscopy reports and pathology results. International departments can arrange English-speaking doctors.",
+    "answerZh": "领先消化内科：协和医院、瑞金医院和华西医院。瑞金在消化系统疾病方面尤为著名。胃镜/肠镜通常需提前预约并空腹。请携带既往内镜报告和病理结果。国际医疗部可安排英文医生。",
+    "source": "Hospital data",
+    "related": [
+      "h-001",
+      "h-003",
+      "h-004"
+    ]
+  },
+  {
+    "id": "k074",
+    "keywords": [
+      "风湿",
+      "rheumatology",
+      "关节炎",
+      "红斑狼疮",
+      "免疫"
+    ],
+    "answerEn": "PUMCH's rheumatology and immunology department is among China's best, with extensive experience in complex autoimmune diseases such as systemic lupus erythematosus, rheumatoid arthritis and vasculitis. Bring a complete list of symptoms, prior lab results (including autoimmune antibodies) and medication history. Book via PUMCH International Medical Department.",
+    "answerZh": "协和医院风湿免疫科是全国顶尖科室，在治疗系统性红斑狼疮、类风湿关节炎和血管炎等复杂自身免疫病方面经验丰富。请携带完整症状记录、既往化验结果（包括自身抗体）和用药史。可通过协和医院国际医疗部预约。",
+    "source": "Hospital data",
+    "related": [
+      "h-001",
+      "d-001"
+    ]
+  },
+  {
+    "id": "k075",
+    "keywords": [
+      "烧伤",
+      "burn",
+      "烫伤",
+      "烧伤科"
+    ],
+    "answerEn": "Ruijin Hospital's burn department is one of China's birthplaces of burn medicine and is nationally leading. Jishuitan Hospital also has a renowned burn department. For acute severe burns, seek emergency care immediately. Bring details of the injury, time of injury and any treatment already received.",
+    "answerZh": "瑞金医院烧伤科是中国烧伤医学发源地之一，全国领先。积水潭医院烧伤科也享有盛誉。急性严重烧伤请立即急救。请携带受伤详情、受伤时间和已接受的治疗信息。",
+    "source": "Hospital data",
+    "related": [
+      "h-003",
+      "h-007"
+    ]
+  },
+  {
+    "id": "k076",
+    "keywords": [
+      "眼科手术",
+      "视力矫正",
+      "lasik",
+      "近视手术",
+      "屈光"
+    ],
+    "answerEn": "Zhongshan Ophthalmic Center in Guangzhou is China's top eye hospital, offering refractive surgery (LASIK/SMILE), cataract surgery and corneal treatments. Book through their international clinic with English service. Pre-surgery evaluations are required. Bring your current glasses prescription and contact lens history. Allow several days for tests and the procedure.",
+    "answerZh": "广州中山眼科中心是中国顶尖眼科医院，提供屈光手术（LASIK/SMILE）、白内障手术和角膜治疗。可通过国际门诊预约（有英文服务）。手术前需完成检查。请携带当前眼镜处方和隐形眼镜佩戴史。检查和手术需预留几天时间。",
+    "source": "Hospital data",
+    "related": [
+      "h-008"
+    ]
+  },
+  {
+    "id": "k077",
+    "keywords": [
+      "国际医疗部",
+      "international department",
+      "国际门诊",
+      "什么是国际部"
+    ],
+    "answerEn": "International Medical Departments (国际医疗部/国际医疗中心) are dedicated units within Chinese public hospitals serving foreign patients and VIPs. They offer English-speaking staff, private consultation rooms, shorter waits, international insurance billing and coordinated services. Costs are higher than regular outpatient care but still far below Western prices. Most top public hospitals in Beijing, Shanghai and Guangzhou have one.",
+    "answerZh": "国际医疗部（国际医疗中心）是中国公立医院内专门服务外籍人士和高端患者的部门。提供英文工作人员、私密诊室、更短等待时间、国际保险直付和一站式协调服务。费用高于普通门诊，但仍远低于西方国家。北京、上海、广州的大多数顶尖公立医院都设有国际部。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k078",
+    "keywords": [
+      "外资医院",
+      "international hospital",
+      "私立医院",
+      "private hospital",
+      "区别"
+    ],
+    "answerEn": "International/foreign-invested hospitals (United Family, Jiahui, Parkway) offer Western-style care, English as the working language, direct insurance billing and hotel-like environments. Public hospital international departments combine China's top clinical expertise with international service standards. Choose international hospitals for comfort/language; choose public hospital international departments for access to the country's top specialists and complex cases.",
+    "answerZh": "国际/外资医院（和睦家、嘉会、百汇）提供西式诊疗、英文工作语言、保险直付和酒店式环境。公立医院国际部则结合中国顶尖临床技术与国际化服务。注重舒适和语言可选国际医院；需要顶尖专家和复杂病例诊疗可选公立医院国际部。",
+    "source": "General information",
+    "related": [
+      "h-009",
+      "h-010",
+      "h-011"
+    ]
+  },
+  {
+    "id": "k079",
+    "keywords": [
+      "谁排名第一",
+      "第一",
+      "no.1",
+      "number one",
+      "最好医院"
+    ],
+    "answerEn": "By Fudan 2024 comprehensive ranking: PUMCH is No.1 overall; West China Hospital No.2. By specialty: Huashan (neurosurgery), Cancer Hospital CAMS (oncology), Jishuitan (orthopedics), Zhongshan Ophthalmic Center (ophthalmology), Ruijin (hematology), Zhongshan First Hospital (organ transplantation) are each No.1 in their field. The best hospital depends on your condition — tell me what you need help with.",
+    "answerZh": "复旦2024综合排名：北京协和医院全国第一，华西医院第二。专科排名：华山（神经外科）、医科院肿瘤医院（肿瘤）、积水潭（骨科）、中山眼科中心（眼科）、瑞金（血液科）、中山一院（器官移植）各为专科第一。最好的医院取决于您的病情——请告诉我您需要哪方面帮助。",
+    "source": "Fudan Ranking",
+    "related": []
+  },
+  {
+    "id": "k080",
+    "keywords": [
+      "推荐医院",
+      "recommend hospital",
+      "去哪个医院",
+      "which hospital",
+      "选择医院"
+    ],
+    "answerEn": "I can recommend hospitals based on your condition and preferred city. Tell me: (1) what condition or specialty you need, (2) which city you prefer, (3) your language and insurance situation. For example: cancer → Cancer Hospital CAMS (Beijing); orthopedics → Jishuitan (Beijing); eye → Zhongshan Ophthalmic (Guangzhou); international-standard family care → United Family (Shanghai).",
+    "answerZh": "我可以根据您的病情和意向城市推荐医院。请告诉我：(1) 您需要哪个专科或疾病治疗；(2) 偏好哪个城市；(3) 您的语言和保险情况。例如：肿瘤→医科院肿瘤医院（北京）；骨科→积水潭（北京）；眼科→中山眼科（广州）；国际标准全科→和睦家（上海）。",
+    "source": "Hospital data",
+    "related": []
+  },
+  {
+    "id": "k081",
+    "keywords": [
+      "就医流程",
+      "process",
+      "流程",
+      "步骤",
+      "怎么走",
+      "第一步"
+    ],
+    "answerEn": "Step-by-step for international patients: (1) Identify the right hospital and department using this website or ask me; (2) Contact the hospital's International Patient Office to book and request an interpreter; (3) Prepare passport, visa, translated medical records and imaging; (4) Confirm insurance/pre-payment arrangements; (5) Arrange travel and accommodation; (6) Attend your appointment — allow extra time for registration; (7) Follow-up care, often available remotely. The full guide is on our Guide page.",
+    "answerZh": "国际患者就医步骤：(1) 用本站或问我找到合适的医院和科室；(2) 联系医院国际患者办公室预约并申请翻译；(3) 准备护照、签证、翻译病历和影像；(4) 确认保险或付款安排；(5) 安排行程和住宿；(6) 就诊——预留充足挂号时间；(7) 随访，通常可远程进行。完整指南请见本站\"就医指南\"页面。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k082",
+    "keywords": [
+      "手机",
+      "app",
+      "微信",
+      "wechat",
+      "挂号app",
+      "预约软件"
+    ],
+    "answerEn": "WeChat is essential in China — most hospitals have official accounts where you can book appointments (搜索医院公众号 → 预约挂号). You can also use the hospital's English website or call the International Patient Office. Alipay and WeChat Pay are the dominant payment methods, though international hospitals accept foreign credit cards. Consider installing WeChat before travel.",
+    "answerZh": "微信在中国必不可少——大多数医院有公众号可预约挂号（搜索医院公众号→预约挂号）。您也可以使用医院英文网站或致电国际患者办公室。支付宝和微信支付是主要支付方式，但国际医院接受外国信用卡。建议出行前安装微信。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k083",
+    "keywords": [
+      "时差",
+      "天气",
+      "气候",
+      "最佳时间",
+      "什么时候去",
+      "季节"
+    ],
+    "answerEn": "China spans multiple climate zones. Beijing/Shanghai have four seasons — spring (April–May) and autumn (September–November) are most comfortable. Guangzhou is subtropical and warm year-round. Hainan is tropical, ideal for winter rehabilitation. Avoid travelling during Chinese New Year (late January/February) and Golden Week (early October) — hospitals and transport are crowded. Air quality in northern China is worst in winter.",
+    "answerZh": "中国跨越多个气候带。北京/上海四季分明——春季（4–5月）和秋季（9–11月）最舒适。广州亚热带，全年温暖。海南热带气候，适合冬季康复。避免在中国春节（1月底/2月）和国庆黄金周（10月初）出行——医院和交通拥挤。中国北方冬季空气质量较差。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k085",
+    "keywords": [
+      "血液病",
+      "血液科",
+      "白血病",
+      "淋巴瘤",
+      "骨髓移植",
+      "hematology",
+      "leukemia",
+      "哪家医院看血液"
+    ],
+    "answerEn": "Ruijin Hospital in Shanghai has China's No.1 hematology department (Fudan ranking), led by Dr. Wang Jianxiang — expert in leukemia, lymphoma and stem cell transplantation. Cancer Hospital CAMS in Beijing also has a leading hematology/oncology service. Ruijin International Medical Department offers English service and direct billing (+86-21-6437-0045).",
+    "answerZh": "上海瑞金医院血液科全国第一（复旦排名），王建祥医生擅长白血病、淋巴瘤和造血干细胞移植。北京医科院肿瘤医院的血液肿瘤也很领先。瑞金国际医疗部提供英文服务和保险直付（+86-21-6437-0045）。",
+    "source": "Fudan specialty ranking",
+    "related": [
+      "h-003",
+      "d-006",
+      "doc-005"
+    ]
+  },
+  {
+    "id": "k086",
+    "keywords": [
+      "费用多少",
+      "治疗费用",
+      "手术费用",
+      "手术多少钱",
+      "大概多少钱",
+      "how much does treatment cost",
+      "treatment cost"
+    ],
+    "answerEn": "Costs depend on the treatment and hospital. Reference: specialist consultation CNY 300–2,500; major surgery is typically a fraction of Western prices. For an accurate figure, ask the hospital for an itemized written estimate before travelling — this website does not provide treatment quotes. Public hospital international departments are generally more affordable than international hospitals.",
+    "answerZh": "费用取决于治疗项目和医院。参考：门诊300–2500元人民币；大型手术通常仅为欧美的一小部分。准确费用请在出行前向医院索取书面明细报价——本站不提供治疗报价。公立医院国际部通常比国际医院更实惠。",
+    "source": "General information",
+    "related": [
+      "faq-005"
+    ]
+  },
+  {
+    "id": "k084",
+    "keywords": [
+      "医院资质",
+      "认证",
+      "jci",
+      "可信",
+      "正规",
+      "资质"
+    ],
+    "answerEn": "Look for: Class A Tertiary (三级甲等) designation for Chinese public hospitals — the highest level; JCI accreditation for international standards; and hospital affiliations with major medical universities. This website only lists hospitals with international medical services and displays their certifications. PUMCH, Huashan (JCI), United Family (JCI) and Jiahui (JCI) are examples. Verify directly with the hospital for current accreditation status.",
+    "answerZh": "关注：中国公立医院的\"三级甲等\"（最高等级）资质；JCI国际认证；以及与重点医学院校的附属关系。本站只收录开展国际医疗服务的医院，并展示其认证。协和、华山（JCI）、和睦家（JCI）、嘉会（JCI）是Examples。请直接向医院核实当前认证状态。",
+    "source": "General information",
+    "related": []
+  },
+  {
+    "id": "k87",
+    "keywords": [
+      "就医流程",
+      "流程",
+      "步骤",
+      "来华流程",
+      "一站式",
+      "process",
+      "steps",
+      "怎么办理",
+      "treatment journey",
+      "journey",
+      "medical journey",
+      "one-stop",
+      "8 steps"
+    ],
+    "answerZh": "中国国际医院联盟提供八步一站式来华就医流程：(1)了解患者情况——免费初评病历与就医目标；(2)匹配推荐专家——按病情精准匹配全国顶级医院专家；(3)陪诊师先行到院——国内陪诊师替您先到医院沟通排期与费用；(4)反馈就医方案——客观告知是否需要来华；(5)签证与行前准备——协助S2医疗签证与病历翻译；(6)接机与住宿——落地接机、安排住宿；(7)在华就医全程陪诊——陪诊师陪同挂号检查面诊、医学翻译；(8)康复归国与随访——病历翻译、保险理赔材料、远程随访。全程专业、贴心、透明。详见网站“就医流程”栏目。",
+    "answerEn": "The China International Hospital Alliance offers an 8-step one-stop journey: (1) case review (free assessment), (2) expert matching, (3) on-site pre-consultation by a local liaison, (4) care plan feedback, (5) visa & travel prep, (6) airport pickup & lodging, (7) treatment with full companion & interpreter support, (8) recovery, insurance docs and remote follow-up. Professional, caring and transparent. See the Treatment Journey page."
+  },
+  {
+    "id": "k88",
+    "keywords": [
+      "为什么中国",
+      "优势",
+      "中国看病好处",
+      "为什么选中国",
+      "advantage",
+      "why china",
+      "性价比"
+    ],
+    "answerZh": "到中国看病的主要优势：(1)世界级专家与技术——肿瘤、器官移植、骨科、眼科等居世界前列，复旦排行榜权威可查；(2)高性价比——费用通常仅为欧美的几分之一；(3)预约快、等待短——国际患者绿色通道；(4)一站式国际服务——英文服务、保险直付、医学翻译陪诊；(5)中西医结合康复；(6)流程透明放心。详见首页与“为什么选中国”板块。",
+    "answerEn": "Why choose China for treatment: (1) world-class experts & technology (Fudan-ranked), (2) excellent value — a fraction of Western costs, (3) fast access with international fast-track, (4) one-stop international services (English support, direct insurance billing, interpreters), (5) integrated Chinese & Western rehab, (6) transparent, trustworthy process. See the Why China section."
+  },
+  {
+    "id": "k89",
+    "keywords": [
+      "你们是谁",
+      "什么机构",
+      "关于",
+      "联盟",
+      "中国国际医院联盟",
+      "who are you",
+      "alliance",
+      "about"
+    ],
+    "answerZh": "我们是“中国国际医院联盟”，联合全国顶级医院与权威专家，为海外患者提供全面、贴心、高性价比、放心的一条龙服务。从病情评估、专家匹配、来华就医到康复归国，全程陪同。详情见网站“关于我们”页面。",
+    "answerEn": "We are the China International Hospital Alliance, uniting China's top hospitals and leading experts to provide overseas patients comprehensive, caring, cost-effective and trustworthy one-stop services — from assessment and expert matching to treatment and recovery at home. See our About page."
+  },
+  {
+    "id": "k090",
+    "keywords": [
+      "新闻",
+      "资讯",
+      "来华就医新闻",
+      "外国人来华治病新闻",
+      "医疗新闻",
+      "报道",
+      "news",
+      "articles",
+      "medical news",
+      "patient stories"
+    ],
+    "answerZh": "我们的“新闻资讯”专区收录100条来自新华社、人民日报、中国新闻网、国家移民管理局等权威公开来源的报道，涵盖免签政策、中国医疗技术突破、国际患者来华就医案例、费用优势与医院科室排名。可按关键词、分类检索，也可在全站搜索页搜索。请访问网站“新闻资讯”栏目。",
+    "answerEn": "Our News & Insights section features 100 reports from authoritative public sources such as Xinhua, People's Daily, China News Service and the National Immigration Administration — covering visa-free policies, Chinese medical breakthroughs, international patient stories, affordability and hospital rankings. You can filter by keyword or category, or use the site-wide search page. Visit the News section on our website.",
+    "source": "hospitalchina.org news section"
+  },
+  {
+    "id": "k091",
+    "keywords": [
+      "医院排名",
+      "科室排名",
+      "排行榜",
+      "复旦榜",
+      "最好医院",
+      "排名",
+      "rankings",
+      "hospital ranking",
+      "specialty ranking",
+      "fudan",
+      "best hospital"
+    ],
+    "answerZh": "“医院排名”页面提供中国医院综合排名与38个科室排名。科室排名基于复旦版《2023年度中国医院专科声誉排行榜》，每个科室都有全国前10家医院榜单（含声誉值与来源链接），点击科室即可打开查看详情，医院还可点击进入医院主页。排名仅供参考，不构成医疗建议。请访问网站“医院排名”→“科室排名”。",
+    "answerEn": "The Hospital Rankings page offers China hospital rankings and 38 specialty rankings. Specialty rankings are based on the Fudan 2023 China Hospital Specialty Reputation Ranking — each specialty has a national top-10 hospital list with reputation scores and source links; click a specialty to open its detail page, and hospitals link to their profiles. Rankings are for reference only and not medical advice. Visit Rankings → Specialty Rankings.",
+    "source": "hospitalchina.org rankings section"
+  },
+  {
+    "id": "k092",
+    "keywords": [
+      "站内搜索",
+      "关键词检索",
+      "关键词搜索",
+      "搜索",
+      "检索",
+      "search",
+      "keyword search",
+      "site search"
+    ],
+    "answerZh": "网站提供全站关键词检索：在搜索页输入关键词，可同时搜索医院、医生、科室与新闻资讯；医院列表、医生列表、排名页和新闻专区也各有独立关键词筛选。请用顶部导航或页脚的“站内搜索”进入。",
+    "answerEn": "The site offers full-site keyword search: enter a keyword on the Search page to search hospitals, doctors, departments and news at once. The hospital, doctor, rankings and news pages also have their own keyword filters. Use the Search link in the top navigation or footer.",
+    "source": "hospitalchina.org search section"
+  }
+]

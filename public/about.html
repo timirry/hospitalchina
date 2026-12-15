@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.about">About Us</span></div>
+      <h1 id="aboutTitleH1" data-i18n="about.title">About Us</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="alliance-band" style="max-width:none">
+      <div class="alliance-icon">🤝</div>
+      <div>
+        <h2 id="allianceName"></h2>
+        <p style="font-size:16px" id="allianceIntro"></p>
+        <p style="opacity:.9;font-size:14px" id="allianceMission"></p>
+      </div>
+    </div>
+    <div class="grid grid-2 mt-20" id="allianceValues"></div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section">
+      <h2 class="section-title" id="aboutDataTitle"></h2>
+      <div class="grid grid-3">
+        <div class="feature"><div class="feature-icon">🎯</div><h3 id="aboutF1T"></h3><p id="aboutF1D"></p></div>
+        <div class="feature"><div class="feature-icon">📊</div><h3 id="aboutF2T"></h3><p id="aboutF2D"></p></div>
+        <div class="feature"><div class="feature-icon">🤝</div><h3 id="aboutF3T"></h3><p id="aboutF3D"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section" id="disclaimer" style="padding-top:30px;padding-bottom:30px">
+      <div class="panel">
+        <h2 data-i18n="footer.disclaimerTitle">Medical Disclaimer</h2>
+        <p style="color:var(--text-muted);line-height:1.9" data-i18n="footer.disclaimer">The information on this website is for general informational purposes only and does not constitute medical advice, diagnosis or treatment. Hospital and doctor information is compiled from public sources and may change; please verify with the hospital directly. Rankings are indicative only. In a medical emergency, call local emergency services immediately (120 in China).</p>
+      </div>
+      <div class="panel mt-20" id="privacy">
+        <h2 data-i18n="footer.privacy">Privacy Policy</h2>
+        <p style="color:var(--text-muted);line-height:1.9">We collect only the information you voluntarily submit through consultation and review forms (name, email, country and your message). This data is used solely to respond to your inquiry and is never sold to third parties. Health-related information you choose to share is handled with care and stored securely. You may request deletion of your data at any time by contacting us. We comply with applicable data protection laws, including China's Personal Information Protection Law and, where applicable, the EU GDPR.</p>
+      </div>
+      <div class="panel mt-20" id="terms">
+        <h2 data-i18n="footer.terms">Terms of Use</h2>
+        <p style="color:var(--text-muted);line-height:1.9">By using this website you agree that its content is for general information only. We do not provide medical diagnosis, treatment recommendations or emergency services. Hospital and doctor details may change without notice — always confirm directly with the institution. AI assistant responses are generated from a curated knowledge base and must not be relied upon as professional medical advice. You are responsible for your travel, visa and insurance arrangements.</p>
+      </div>
+    </div>
+  </section>
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/content.js"></script><script src="js/common.js"></script>
+  <script>
+    function updateText() {
+      const zh = currentLang === 'zh';
+      const c = siteContent();
+      document.getElementById('aboutTitleH1').textContent = c.alliance.name;
+      document.getElementById('allianceName').textContent = c.alliance.name;
+      document.getElementById('allianceIntro').textContent = c.alliance.intro;
+      document.getElementById('allianceMission').textContent = c.alliance.mission;
+      document.getElementById('allianceValues').innerHTML = c.alliance.values.map(v => `
+        <div class="feature"><div class="feature-icon">${v.icon}</div><h3>${v.title}</h3><p>${v.desc}</p></div>`).join('');
+
+      document.getElementById('aboutDataTitle').textContent = zh ? '平台数据与原则' : 'Platform Data & Principles';
+      const facts = zh ? [
+        ['覆盖医院', '汇集 105 家中国顶级医院，含复旦排行榜上榜机构，信息来自医院官网等公开权威来源。'],
+        ['专家资源', '收录 1100+ 位来自华山、协和、华西等顶级医院的专家资料与真实照片。'],
+        ['独立客观', '我们为独立信息平台，排名与评价仅供参考，医疗决策请以执业医师意见为准。']
+      ] : [
+        ['Hospital Coverage', '105 top Chinese hospitals including Fudan-ranked institutions, sourced from official websites and public authoritative data.'],
+        ['Expert Network', '1,100+ specialists from leading hospitals such as Huashan, PUMCH and West China, with detailed profiles and photos.'],
+        ['Independent & Objective', 'An independent information platform; rankings and reviews are for reference only. Always consult a qualified physician.']
+      ];
+      document.getElementById('aboutF1T').textContent = facts[0][0];
+      document.getElementById('aboutF1D').textContent = facts[0][1];
+      document.getElementById('aboutF2T').textContent = facts[1][0];
+      document.getElementById('aboutF2D').textContent = facts[1][1];
+      document.getElementById('aboutF3T').textContent = facts[2][0];
+      document.getElementById('aboutF3D').textContent = facts[2][1];
+    }
+    window.onLangChange = updateText;
+    mountLayout('about');
+    updateText();
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Specialty Departments - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header" style="padding:40px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.departments">Specialties</span></div>
+      <h1 data-i18n="departments.title">Specialty Departments</h1>
+      <p class="en" data-i18n="departments.sub">Discover leading clinical departments across Chinese hospitals</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="search-box" style="margin-bottom:28px;box-shadow:var(--shadow-sm)">
+      <input type="text" id="deptSearch" data-i18n-ph="search.placeholder" placeholder="Search specialty..." oninput="render()">
+    </div>
+    <div class="grid grid-3" id="deptList"></div>
+  </section>
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    let deps = [], hospitals = [];
+    function render() {
+      const q = document.getElementById('deptSearch').value.toLowerCase();
+      const list = deps.filter(d => JSON.stringify(d).toLowerCase().includes(q));
+      document.getElementById('deptList').innerHTML = list.length ? list.map(d => {
+        const h = hospitals.find(x => x.id === d.hospitalId);
+        return `<div class="card" style="padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div><div class="card-title">${localField(d,'name')}</div><div class="card-title-en">${d.nameEn || ''}</div></div>
+            <span class="tag tag-warn">#${d.rank}</span>
+          </div>
+          <div class="card-meta">
+            <span class="tag tag-green">${h ? localField(h,'name') : ''}</span>
+            <span class="tag tag-outline">${d.category}</span>
+          </div>
+          <p class="card-desc" style="-webkit-line-clamp:4">${localField(d,'intro')}</p>
+          <div>${(d.services || []).map(s => chipText(s)).join('')}</div>
+          <div class="card-foot" style="margin-top:12px">
+            <span class="text-muted" style="font-size:12px">${currentLang === 'zh' ? '所属医院' : 'Hospital'}</span>
+            <a href="hospital-detail.html?id=${h?.id}" class="btn btn-outline btn-sm">${t('common.viewDetail')}</a>
+          </div>
+        </div>`;
+      }).join('') : `<div class="empty" style="grid-column:1/-1">${t('common.noResults')}</div>`;
+    }
+    function chipText(s) {
+      if (currentLang === 'zh') {
+        const m = String(s).match(/^(.+?)\s+[A-Z]/);
+        return `<span class="chip">${m ? m[1] : s}</span>`;
+      }
+      return `<span class="chip">${escapeHtml(s)}</span>`;
+    }
+    async function load() {
+      [deps, hospitals] = await Promise.all([api('/api/departments?status=published'), api('/api/hospitals?status=published')]);
+      render();
+    }
+    window.onLangChange = () => { if (deps.length) render(); };
+    mountLayout('departments');
+    load();
+  </script>
+</body>
+</html>

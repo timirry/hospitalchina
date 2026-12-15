@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hospitalchina.org - International Medical Information for Foreign Patients</title>
+  <meta name="description" content="Find verified information on Chinese hospitals with international services, specialty departments, top doctors and AI-powered guidance for international patients.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge" data-i18n="hero.badge">Trusted Medical Information for International Patients</span>
+      <h1 data-i18n="hero.title">Find the Right Hospital in China</h1>
+      <p class="sub" data-i18n="hero.sub">Complete information on Chinese hospitals with international services, specialty departments and leading doctors — plus AI-powered guidance for your medical journey.</p>
+      <div class="hero-buttons">
+        <a href="hospitals.html" class="btn btn-accent btn-lg" data-i18n="hero.explore">Explore Hospitals</a>
+        <a href="ai-chat.html" class="btn btn-light btn-lg" data-i18n="hero.ai">Ask AI Assistant</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-number" id="statHospitals">12+</div><div class="stat-label" data-i18n="hero.s1">Hospitals</div></div>
+        <div class="stat-item"><div class="stat-number" id="statDepartments">16+</div><div class="stat-label" data-i18n="hero.s2">Specialties</div></div>
+        <div class="stat-item"><div class="stat-number" id="statDoctors">12+</div><div class="stat-label" data-i18n="hero.s3">Expert Doctors</div></div>
+        <div class="stat-item"><div class="stat-number">90+</div><div class="stat-label" data-i18n="hero.s4">Countries Served</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="search-panel">
+    <form class="search-box" onsubmit="doSearch(event)">
+      <input type="text" id="searchKeyword" data-i18n-ph="search.placeholder" placeholder="Search hospital, specialty, city or doctor..." >
+      <select id="searchCity"><option value="" data-i18n="search.city">All cities</option></select>
+      <select id="searchType">
+        <option value="" data-i18n="search.type">All types</option>
+        <option value="public">Public Tertiary</option>
+        <option value="international">International Hospital</option>
+      </select>
+      <button class="btn btn-primary" type="submit" data-i18n="search.button">Search</button>
+    </form>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="home.featured">Featured International Hospitals</h2>
+    <p class="section-subtitle" data-i18n="home.featuredSub">Leading institutions serving international patients</p>
+    <div class="grid grid-3" id="featuredHospitals"><div class="loading" data-i18n="common.loading">Loading...</div></div>
+    <div class="text-center mt-20"><a href="hospitals.html" class="btn btn-outline" data-i18n="home.viewAll">View all hospitals</a></div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section">
+      <h2 class="section-title" data-i18n="home.why">Why Choose hospitalchina.org</h2>
+      <p class="section-subtitle" data-i18n="home.whySub">Everything you need for a confident medical journey</p>
+      <div class="features">
+        <div class="feature"><div class="feature-icon">✓</div><h3 data-i18n="home.f1">Verified Information</h3><p data-i18n="home.f1d">Hospital, department and doctor data compiled from public authoritative sources.</p></div>
+        <div class="feature"><div class="feature-icon">🌐</div><h3 data-i18n="home.f2">International Services</h3><p data-i18n="home.f2d">English-speaking staff, direct insurance billing and fast-track channels.</p></div>
+        <div class="feature"><div class="feature-icon">🏆</div><h3 data-i18n="home.f3">Doctor Rankings</h3><p data-i18n="home.f3d">Composite scores based on Fudan rankings, specialty reputation and patient ratings.</p></div>
+        <div class="feature"><div class="feature-icon">🤖</div><h3 data-i18n="home.f4">AI Assistant</h3><p data-i18n="home.f4d">24/7 answers about visas, appointments, costs, insurance and hospital selection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why China: key advantages -->
+  <section class="section" style="background:#fff">
+    <div class="section">
+      <h2 class="section-title" id="homeAdvTitle"></h2>
+      <p class="section-subtitle" id="homeAdvSubtitle"></p>
+      <div class="grid grid-3" id="homeAdvGrid"></div>
+    </div>
+  </section>
+
+  <!-- Treatment journey preview -->
+  <section class="section-sm" style="background:linear-gradient(135deg,#0f2e5c,#1e5aa8);color:#fff">
+    <div class="section">
+      <h2 class="section-title" style="color:#fff" id="homeJourneyTitle"></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.85)" id="homeJourneySubtitle"></p>
+      <div class="journey-mini" id="homeJourneyMini"></div>
+      <div class="text-center mt-20"><a href="process.html" class="btn btn-accent btn-lg" data-i18n="nav.process">Treatment Journey</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div><h2 data-i18n="home.topDoctors">Top-Rated Specialists</h2><p class="text-muted" data-i18n="home.topDoctorsSub">Leading experts across key specialties</p></div>
+      <a href="doctors.html" class="btn btn-outline btn-sm" data-i18n="home.viewAll">View all</a>
+    </div>
+    <div class="grid grid-4" id="topDoctors"><div class="loading" data-i18n="common.loading">Loading...</div></div>
+  </section>
+
+  <section class="section-sm" style="background:#fff">
+    <div class="section">
+      <h2 class="section-title" data-i18n="home.guide">Plan Your Medical Journey</h2>
+      <p class="section-subtitle" data-i18n="home.guideSub">Step-by-step support from inquiry to recovery</p>
+      <div class="grid grid-4">
+        <div class="feature"><div class="feature-icon">1️⃣</div><h3 data-i18n="step1.title">1. Find a Hospital</h3><p data-i18n="step1.desc">Search by specialty, city and international services. Compare rankings and patient reviews.</p></div>
+        <div class="feature"><div class="feature-icon">2️⃣</div><h3 data-i18n="step2.title">2. Ask AI Assistant</h3><p data-i18n="step2.desc">Get instant answers about visas, costs, insurance and what documents to prepare.</p></div>
+        <div class="feature"><div class="feature-icon">3️⃣</div><h3 data-i18n="step3.title">3. Book & Travel</h3><p data-i18n="step3.desc">Contact the international patient office, arrange your S2 visa and book travel.</p></div>
+        <div class="feature"><div class="feature-icon">4️⃣</div><h3 data-i18n="step4.title">4. Treatment & Recovery</h3><p data-i18n="step4.desc">Receive care with interpretation support and follow-up plans from your medical team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title" data-i18n="home.faq">Frequently Asked Questions</h2>
+    <p class="section-subtitle" data-i18n="home.faqSub">Quick answers to common questions</p>
+    <div class="grid grid-2" id="homeFaqs"></div>
+    <div class="text-center mt-20"><a href="guide.html" class="btn btn-outline" data-i18n="nav.guide">Medical Guide</a></div>
+  </section>
+
+  <section class="section-sm" style="background:#eef4fb">
+    <div class="section">
+      <h2 class="section-title" data-i18n="chat.title">AI Medical Assistant</h2>
+      <p class="section-subtitle" data-i18n="chat.online">Online · Answers general questions</p>
+      <div class="inline-chat">
+        <div class="inline-chat-head">
+          <div class="bot-avatar" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:24px">🤖</div>
+          <div><h3 data-i18n="chat.title">AI Medical Assistant</h3><p><span class="model-badge">AI</span> · <span data-i18n="chat.online">Online · Answers general questions</span></p></div>
+          <a href="ai-chat.html" class="btn btn-light btn-sm" style="margin-left:auto" data-i18n="home.viewAll">Full Page</a>
+        </div>
+        <div class="inline-chat-body" id="inlineChatMessages">
+          <div class="msg bot"><div class="mini-avatar">🤖</div><div class="bubble" data-i18n="chat.hello"></div></div>
+        </div>
+        <div class="quick-questions" id="inlineQuick">
+          <button onclick="inlineAsk('chat.quick1')" data-i18n="chat.quick1">How to book an appointment?</button>
+          <button onclick="inlineAsk('chat.quick2')" data-i18n="chat.quick2">Do I need a visa?</button>
+          <button onclick="inlineAsk('chat.quick3')" data-i18n="chat.quick3">Which hospital is best for cancer?</button>
+          <button onclick="inlineAsk('chat.quick4')" data-i18n="chat.quick4">Can I use my insurance?</button>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="inlineChatInput" data-i18n-ph="chat.placeholder" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendInlineChat()">
+          <button onclick="sendInlineChat()">➤</button>
+        </div>
+        <div class="chat-disclaimer" data-i18n="chat.disclaimer">AI answers are for reference only and are not medical advice.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="cta-banner">
+      <div><h2 data-i18n="home.cta">Need Help Planning Your Visit?</h2><p data-i18n="home.ctad">Our AI assistant can guide you, or submit a consultation request to our international patient coordinators.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-accent btn-lg" onclick="toggleChat()" data-i18n="home.ctaBtn">Ask AI Now</button>
+        <a href="mailto:timirry@foxmail.com" class="btn btn-light btn-lg">✉ Email</a>
+        <a href="https://wa.me/timirry" target="_blank" rel="noopener" class="btn btn-light btn-lg">💬 WhatsApp</a>
+      </div>
+      <p class="cta-contact-line"><span data-i18n="contact.free">Free · No registration required</span> · timirry@foxmail.com · WhatsApp: timirry</p>
+    </div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let allHospitals = [], allDoctors = [], allFaqs = [];
+
+    function renderNewSections() {
+      const c = siteContent();
+      document.getElementById('homeAdvTitle').textContent = c.advantages.title;
+      document.getElementById('homeAdvSubtitle').textContent = c.advantages.subtitle;
+      document.getElementById('homeAdvGrid').innerHTML = c.advantages.items.map(a => `
+        <div class="feature"><div class="feature-icon">${a.icon}</div><h3>${a.title}</h3><p>${a.desc}</p></div>`).join('');
+      document.getElementById('homeJourneyTitle').textContent = c.journey.title;
+      document.getElementById('homeJourneySubtitle').textContent = c.journey.subtitle;
+      document.getElementById('homeJourneyMini').innerHTML = c.journey.steps.map((s, i) => `
+        <div class="journey-mini-item"><span class="mini-num">${i+1}</span><div><strong>${s.title.replace(/^Step \d+ · |^第.步 · /, '')}</strong><small>${s.lead}</small></div></div>`).join('');
+    }
+
+    function hospitalCard(h) {
+      const photo = (h.photos && h.photos[0]) ? `<img src="${h.photos[0]}" alt="${localField(h,'name')}" style="width:100%;height:100%;object-fit:cover">` : `${h.emoji || '🏥'}`;
+      return `<a href="hospital-detail.html?id=${h.id}" class="card">
+        <div class="card-banner" style="background:linear-gradient(135deg, ${h.color}, ${h.color}bb);padding:0">${photo}
+          <span class="rank-badge" style="background:${h.color}">★</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title">${localField(h, 'name')}</div>
+          <div class="card-title-en">${h.nameEn || ''}</div>
+          <div class="card-meta">
+            <span class="tag">${typeLabel(h.type)}</span>
+            <span class="tag tag-green">${currentLang === 'zh' ? h.city : (h.cityEn || h.city)}</span>
+            <span class="tag tag-outline">${h.level || ''}</span>
+          </div>
+          <p class="card-desc">${localField(h, 'intro')}</p>
+          <div class="card-foot"><span class="rating">★ ${h.rating || 4.8} <span>(${h.reviewCount || 0})</span></span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
+        </div>
+      </a>`;
+    }
+
+    function doctorCard(d, hospital) {
+      const photo = d.photo ? `<img src="${d.photo}" alt="${d.name}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--primary-light)">` : `<div class="avatar">${d.name.charAt(0)}</div>`;
+      return `<div class="card">
+        <div class="doctor-card">
+          ${photo}
+          <div class="doctor-info">
+            <div class="card-title">${d.name}</div>
+            <div class="card-title-en">${d.titleEn || d.title}</div>
+            <div class="text-muted" style="font-size:12px;margin-bottom:8px">${hospital ? localField(hospital, 'name') : ''}</div>
+            <div style="font-size:12.5px;color:var(--text)">${currentLang === 'zh' ? (d.specialty || '') : (d.specialtyEn || d.specialty || '')}</div>
+            <div class="card-foot" style="margin-top:10px;padding-top:8px">
+              <span class="rating">★ ${d.rating} <span>(${d.reviewCount})</span></span>
+              <span class="tag tag-warn">${currentLang === 'zh' ? '综合评分' : 'Score'} ${d.score}</span>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    async function loadHome() {
+      const [hosp, docs, faqs, stats] = await Promise.all([
+        api('/api/hospitals?status=published'), api('/api/doctors?status=published'),
+        api('/api/faqs?status=published'), api('/api/stats')
+      ]);
+      allHospitals = hosp; allDoctors = docs; allFaqs = faqs;
+      document.getElementById('statHospitals').textContent = stats.hospitals + '+';
+      document.getElementById('statDepartments').textContent = stats.departments + '+';
+      document.getElementById('statDoctors').textContent = stats.doctors + '+';
+
+      document.getElementById('featuredHospitals').innerHTML = hosp.filter(h => h.featured).slice(0, 6).map(hospitalCard).join('');
+
+      const sorted = [...docs].sort((a,b) => b.score - a.score).slice(0, 4);
+      document.getElementById('topDoctors').innerHTML = sorted.map(d => doctorCard(d, hosp.find(h => h.id === d.hospitalId))).join('');
+
+      document.getElementById('homeFaqs').innerHTML = faqs.slice(0, 4).map(f => `
+        <div class="panel" style="margin:0">
+          <h3 style="font-size:15px;color:var(--primary);margin-bottom:8px">${currentLang === 'zh' ? f.questionZh : f.question}</h3>
+          <p style="font-size:13px;color:var(--text-muted)">${currentLang === 'zh' ? f.answerZh : f.answer}</p>
+        </div>`).join('');
+
+      const cities = [...new Set(hosp.map(h => currentLang === 'zh' ? h.city : h.cityEn))].sort();
+      const citySelect = document.getElementById('searchCity');
+      citySelect.querySelectorAll('option:not([data-i18n])').forEach(o => o.remove());
+      citySelect.innerHTML += cities.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    async function inlineAsk(question) {
+      if (!question || !question.trim()) return;
+      const box = document.getElementById('inlineChatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg user';
+      div.innerHTML = `<div class="bubble">${escapeHtml(question)}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      chatHistory.push({ role: 'user', content: question });
+      const loading = document.createElement('div');
+      loading.className = 'msg bot';
+      loading.innerHTML = `<div class="mini-avatar">🤖</div><div class="bubble">${currentLang === 'zh' ? '正在思考...' : 'Thinking...'}</div>`;
+      box.appendChild(loading);
+      box.scrollTop = box.scrollHeight;
+      try {
+        const res = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question, lang:currentLang, history: chatHistory.slice(-7, -1)}) });
+        const data = await res.json();
+        loading.remove();
+        const bot = document.createElement('div');
+        bot.className = 'msg bot';
+        bot.innerHTML = `<div class="mini-avatar">🤖</div><div class="bubble">${escapeHtml(data.answer || 'Sorry, error.').replace(/\n/g,'<br>')}</div>`;
+        box.appendChild(bot);
+        box.scrollTop = box.scrollHeight;
+        chatHistory.push({ role: 'assistant', content: data.answer || '' });
+        updateModelBadge(data.model);
+      } catch (e) {
+        loading.remove();
+      }
+    }
+    function sendInlineChat() {
+      const input = document.getElementById('inlineChatInput');
+      if (!input || !input.value.trim()) return;
+      const q = input.value.trim(); input.value = '';
+      inlineAsk(q);
+    }
+
+    function doSearch(e) {
+      e.preventDefault();
+      const k = document.getElementById('searchKeyword').value.trim();
+      const city = document.getElementById('searchCity').value;
+      const type = document.getElementById('searchType').value;
+      const p = new URLSearchParams();
+      if (k) p.set('keyword', k);
+      if (city) p.set('city', city);
+      if (type) p.set('type', type);
+      location.href = 'hospitals.html?' + p.toString();
+    }
+
+    window.onLangChange = () => { renderNewSections(); if (allHospitals.length) loadHome(); };
+    mountLayout('home');
+    renderNewSections();
+    loadHome();
+  </script>
+</body>
+</html>

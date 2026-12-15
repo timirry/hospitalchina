@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Hospital Rankings 2026 | Fudan List</title>
+  <meta name="description" content="Explore China's top hospitals based on the authoritative Fudan Hospital Ranking. Find the best hospital for cancer, cardiology, neurosurgery and more.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:44px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.rankings">Hospital Rankings</span></div>
+      <h1 id="rankTitle"></h1>
+      <p class="en" id="rankSubtitle"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="alert alert-error" style="max-width:900px;margin:0 auto 24px" id="rankDisclaimer"></div>
+    <div style="max-width:900px;margin:0 auto 20px;text-align:center">
+      <a href="specialty-rankings.html" class="btn btn-outline" id="toSpecialtyBtn" data-i18n="nav.specialtyRankings">Specialty Rankings →</a>
+    </div>
+    <div class="search-box" style="margin-bottom:24px">
+      <input type="text" id="rankSearch" data-i18n-ph="search.placeholder" placeholder="Search hospital, city, specialty..." oninput="renderHospitalRank()">
+      <select id="rankCity" onchange="renderHospitalRank()"><option value="" data-i18n="search.city">All cities</option></select>
+    </div>
+    <div class="rank-list" id="hospitalRankList"></div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let hospitals = [];
+    let ZH = currentLang === 'zh';
+
+    function renderText(){
+      document.getElementById('rankTitle').textContent = ZH ? '中国医院排名' : 'China Hospital Rankings';
+      document.getElementById('rankSubtitle').textContent = ZH
+        ? '基于复旦版中国医院排行榜等权威公开来源，助您找到最合适的医院。'
+        : 'Based on the authoritative Fudan Hospital Ranking — find the right hospital.';
+      document.getElementById('rankDisclaimer').textContent = ZH
+        ? '排名整理自复旦版中国医院排行榜等权威公开来源，仅供参考，不构成医疗建议。请以执业医师意见为准。如需查看各科室前10医院榜单，请点击上方“科室排名”。'
+        : 'Rankings are compiled from authoritative public sources such as the Fudan Hospital Ranking, for reference only — not medical advice. Always consult a qualified physician. For the top-10 hospital list of each specialty, click "Specialty Rankings" above.';
+      document.getElementById('toSpecialtyBtn').textContent = ZH ? '查看科室排名 →' : 'Specialty Rankings →';
+    }
+
+    function renderHospitalRank(){
+      const q = document.getElementById('rankSearch').value.toLowerCase().trim();
+      const city = document.getElementById('rankCity').value;
+      let list = hospitals.filter(h=>{
+        if(city && h.city!==city && h.cityEn!==city) return false;
+        if(q && !JSON.stringify(h).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      list = list.slice(0, 100);
+      document.getElementById('hospitalRankList').innerHTML = list.length ? list.map((h,i)=>`
+        <a href="hospital-detail.html?id=${h.id}" class="rank-item">
+          <span class="rank-num ${i<3?'top':''}">${i+1}</span>
+          <div class="rank-info">
+            <strong>${localField(h,'name')}</strong>
+            <span class="text-muted" style="font-size:12px">${h.nameEn||''}</span>
+            <div class="card-meta" style="margin-top:6px"><span class="tag tag-green">${ZH?h.city:(h.cityEn||h.city)}</span><span class="tag tag-outline">${h.level||''}</span></div>
+          </div>
+          <span class="rating">★ ${h.rating}</span>
+        </a>`).join('') : `<div class="empty">${t('common.noResults')}</div>`;
+    }
+
+    window.onLangChange = () => { ZH = currentLang === 'zh'; renderText(); renderHospitalRank(); };
+    mountLayout('rankings');
+    renderText();
+    api('/api/hospitals?status=published').then(h=>{
+      hospitals = Array.isArray(h)?h:(h.items||[]);
+      const sel = document.getElementById('rankCity');
+      const cities = [...new Set(hospitals.map(x=>ZH?x.city:x.cityEn))].sort();
+      sel.innerHTML += cities.map(c=>`<option value="${c}">${c}</option>`).join('');
+      renderHospitalRank();
+    });
+  </script>
+</body>
+</html>
