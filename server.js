@@ -549,6 +549,10 @@ function injectSEO(html, lang, page, req, query) {
 
   const gscMeta = GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escAttr(GSC_VERIFICATION)}">` : '';
   const gtmScript = GTM_ID ? `<script async src="https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>` : '';
+  // GA4 direct injection only when GTM is absent — GTM normally manages GA4 tags itself,
+  // so injecting both would double-count pageviews.
+  const gaugeId = JSON.stringify(GA_MEASUREMENT_ID);
+  const gaScript = (!GTM_ID && GA_MEASUREMENT_ID) ? `<script async src="https://www.googletagmanager.com/gtag.js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${gaugeId});</script>` : '';
   const orgId = origin + '/#organization';
   const webId = origin + '/#website';
   const structuredData = {
@@ -592,6 +596,7 @@ function injectSEO(html, lang, page, req, query) {
     <link rel="canonical" href="${escAttr(canonical)}">
     ${alternates}
     ${gtmScript}
+    ${gaScript}
     <script type="application/ld+json">${JSON.stringify(structuredData)}</script>`;
 
   let out = html
