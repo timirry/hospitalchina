@@ -4,6 +4,15 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "public"
 
 # Cloudflare Pages project (connected to GitHub).
-# Environment variables / secrets are configured in the Cloudflare dashboard:
-#   GSC_VERIFICATION, GTM_ID, GA_MEASUREMENT_ID, ORG_BR,
-#   DEEPSEEK_API_KEY, DEEPSEEK_MODEL, AI_MODE, SITE_ORIGIN
+# Non-secret variables are declared here (Pages reads [vars] from wrangler.toml).
+[vars]
+SITE_ORIGIN = "https://hospitalchina.org"
+GSC_VERIFICATION = "vUd4Kt4Hqbf208sri2E0eipXtUxLNRZ6KHVzaKTEm5o"
+GTM_ID = ""
+GA_MEASUREMENT_ID = ""
+ORG_BR = ""
+DEEPSEEK_MODEL = "deepseek-chat"
+AI_MODE = "local"
+
+# Secrets (set in Cloudflare dashboard → Settings → Variables and secrets):
+#   DEEPSEEK_API_KEY  — optional; AI falls back to the built-in knowledge base.
