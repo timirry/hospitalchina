@@ -1,0 +1,9 @@
+name = "hospitalchina"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "public"
+
+# Cloudflare Pages project (connected to GitHub).
+# Environment variables / secrets are configured in the Cloudflare dashboard:
+#   GSC_VERIFICATION, GTM_ID, GA_MEASUREMENT_ID, ORG_BR,
+#   DEEPSEEK_API_KEY, DEEPSEEK_MODEL, AI_MODE, SITE_ORIGIN

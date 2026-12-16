@@ -2,11 +2,14 @@
 config.json
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 *.pem
 *.key
 
 # Dependencies
 node_modules/
+.wrangler/
 
 # Logs & runtime
 logs/
