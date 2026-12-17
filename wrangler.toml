@@ -8,11 +8,18 @@ pages_build_output_dir = "public"
 [vars]
 SITE_ORIGIN = "https://hospitalchina.org"
 GSC_VERIFICATION = "vUd4Kt4Hqbf208sri2E0eipXtUxLNRZ6KHVzaKTEm5o"
-GTM_ID = ""
+GTM_ID = "GTM-KCB9G83K"
 GA_MEASUREMENT_ID = ""
 ORG_BR = ""
 DEEPSEEK_MODEL = "deepseek-chat"
-AI_MODE = "local"
+WORKERS_AI_MODEL = "@cf/zai-org/glm-4.7-flash"
+AI_MODE = "workers"
+
+# Workers AI binding — free tier includes 10,000 Neurons/day, no credit card needed.
+# Also add a binding named "AI" in Cloudflare dashboard → Project → Settings →
+# Functions → Bindings → Workers AI, then redeploy for it to take effect.
+[ai]
+binding = "AI"
 
 # Secrets (set in Cloudflare dashboard → Settings → Variables and secrets):
-#   DEEPSEEK_API_KEY  — optional; AI falls back to the built-in knowledge base.
+#   DEEPSEEK_API_KEY — optional paid provider; not needed with free Workers AI / local KB.

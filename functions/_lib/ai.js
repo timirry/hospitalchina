@@ -1,4 +1,4 @@
-// AI assistant logic ported from server.js (local knowledge base + optional DeepSeek).
+// AI assistant logic ported from server.js (local knowledge base + free Workers AI + optional DeepSeek).
 import { readJSON } from './data.js';
 
 const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions';
@@ -186,6 +186,38 @@ async function callDeepSeek(question, lang, history, env) {
   }
 }
 
+function buildMessages(question, lang, history) {
+  const messages = [{ role: 'system', content: buildSystemPrompt(lang, question) }];
+  if (Array.isArray(history)) {
+    for (const h of history.slice(-6)) {
+      if (!h || !h.role || !h.content) continue;
+      if (h.role !== 'user' && h.role !== 'assistant') continue;
+      messages.push({ role: h.role, content: String(h.content).slice(0, 2000) });
+    }
+  }
+  messages.push({ role: 'user', content: question });
+  return messages;
+}
+
+async function callWorkersAI(question, lang, history, env) {
+  const messages = buildMessages(question, lang, history);
+  const model = env.WORKERS_AI_MODEL || '@cf/zai-org/glm-4.7-flash';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    const result = await env.AI.run(model, {
+      messages,
+      max_tokens: 1200,
+      temperature: 0.3
+    });
+    const answer = result?.response || result?.choices?.[0]?.message?.content;
+    if (!answer) throw new Error('Empty response from Workers AI');
+    return { answer: String(answer).trim(), model };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function handleChat(body, env) {
   const question = (body.question || '').trim();
   const lang = body.lang || 'en';
@@ -193,33 +225,48 @@ export async function handleChat(body, env) {
   const local = localChat(question, lang);
   const key = env.DEEPSEEK_API_KEY || '';
   const mode = env.AI_MODE || 'local';
+  const hasWorkersAI = !!(env.AI && typeof env.AI.run === 'function');
 
-  if (mode === 'local') {
-    if (local.source === 'knowledge-base') return { status: 200, data: { ...local, model: 'local-knowledge-base' } };
-    if (key) {
-      try {
-        const result = await callDeepSeek(question, lang, body.history, env);
-        return { status: 200, data: { answer: result.answer, source: 'deepseek', model: env.DEEPSEEK_MODEL || 'deepseek-chat', usage: result.usage, related: [], confidence: 0.9 } };
-      } catch (e) { /* fall through to local */ }
-    }
+  // 1. Built-in knowledge base gives a direct, accurate answer — always free and instant.
+  if (local.source === 'knowledge-base') {
     return { status: 200, data: { ...local, model: 'local-knowledge-base' } };
   }
 
-  if (key) {
+  // 2. Cloudflare Workers AI — free daily allowance, no API key required (only if binding exists).
+  if (hasWorkersAI && mode !== 'local') {
     try {
-      const result = await callDeepSeek(question, lang, body.history, env);
-      return { status: 200, data: { answer: result.answer, source: 'deepseek', model: env.DEEPSEEK_MODEL || 'deepseek-chat', usage: result.usage, related: [], confidence: 0.95 } };
+      const result = await callWorkersAI(question, lang, body.history, env);
+      return { status: 200, data: { answer: result.answer, source: 'workers-ai', model: result.model, related: local.related || [], confidence: 0.9 } };
     } catch (e) { /* fall through */ }
   }
+
+  // 3. DeepSeek — optional paid provider, used only when a key is configured.
+  if (key && mode !== 'local') {
+    try {
+      const result = await callDeepSeek(question, lang, body.history, env);
+      return { status: 200, data: { answer: result.answer, source: 'deepseek', model: env.DEEPSEEK_MODEL || 'deepseek-chat', usage: result.usage, related: [], confidence: 0.9 } };
+    } catch (e) { /* fall through */ }
+  }
+
+  // 4. Local fallback.
   return { status: 200, data: { ...local, model: 'local-knowledge-base' } };
 }
 
 export function aiStatus(env) {
   const key = env.DEEPSEEK_API_KEY || '';
+  const hasWorkersAI = !!(env.AI && typeof env.AI.run === 'function');
   const mode = env.AI_MODE || 'local';
-  return {
-    provider: mode === 'local' ? 'local-knowledge-base' : (key ? 'DeepSeek' : 'local-knowledge-base'),
-    model: mode === 'local' ? 'enhanced-knowledge-base' : (key ? (env.DEEPSEEK_MODEL || 'deepseek-chat') : 'keyword-matching'),
-    mode, configured: !!key, kbCount: readJSON('kb').length
-  };
+  let provider = 'local-knowledge-base';
+  let model = 'enhanced-knowledge-base';
+  let configured = false;
+  if (hasWorkersAI && mode !== 'local') {
+    provider = 'Cloudflare Workers AI (free)';
+    model = env.WORKERS_AI_MODEL || '@cf/zai-org/glm-4.7-flash';
+    configured = true;
+  } else if (key && mode !== 'local') {
+    provider = 'DeepSeek';
+    model = env.DEEPSEEK_MODEL || 'deepseek-chat';
+    configured = true;
+  }
+  return { provider, model, mode, configured, kbCount: readJSON('kb').length };
 }
