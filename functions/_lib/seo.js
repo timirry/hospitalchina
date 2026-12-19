@@ -138,6 +138,11 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   out = out.replace(/<\/head>/i, seoHead + '\n</head>');
   const i18nTag = '<script src="js/i18n.js"></script>';
   out = out.replace(i18nTag, i18nTag + '<script src="js/i18n-asia.js"></script><script src="js/i18n-west.js"></script>');
+  // Static assets must be root-absolute: localized pages live under /{lang}/,
+  // so a relative "js/i18n.js" would resolve to /{lang}/js/i18n.js (an HTML
+  // fallback), breaking CSS and all client-side translations. Navigation links
+  // (e.g. "hospitals.html") stay relative on purpose to preserve the language prefix.
+  out = out.replace(/(src|href)="(css|js|assets)\//g, '$1="/$2/');
   return out;
 }
 
