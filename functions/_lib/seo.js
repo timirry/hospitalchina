@@ -8,7 +8,7 @@ export const SEO_PAGES = {
   'departments.html': 'departments.title', 'doctors.html': 'doctors.title',
   'guide.html': 'guide.title', 'about.html': 'about.title',
   'process.html': 'nav.process',
-  'news.html': 'nav.news', 'rankings.html': 'nav.rankings', 'specialty-rankings.html': 'nav.specialtyRankings', 'search.html': 'nav.search',
+  'news.html': 'nav.news', 'rankings.html': 'nav.rankings', 'specialty-rankings.html': 'nav.specialtyRankings', 'prices.html': 'prices.title', 'search.html': 'nav.search',
   'ai-chat.html': 'chat.title', 'hospital-detail.html': 'detail.about', 'news-detail.html': 'nav.news',
   'specialty-detail.html': 'nav.specialtyRankings'
 };
@@ -17,7 +17,7 @@ export const SEO_DESC = {
   'departments.html': 'departments.sub', 'doctors.html': 'doctors.sub',
   'guide.html': 'guide.sub', 'about.html': 'footer.desc',
   'process.html': 'seo.process.desc',
-  'news.html': 'seo.news.desc', 'rankings.html': 'seo.rankings.desc', 'specialty-rankings.html': 'seo.specialtyRankings.desc', 'search.html': 'seo.search.desc',
+  'news.html': 'seo.news.desc', 'rankings.html': 'seo.rankings.desc', 'specialty-rankings.html': 'seo.specialtyRankings.desc', 'prices.html': 'seo.prices.desc', 'search.html': 'seo.search.desc',
   'ai-chat.html': 'chat.hello', 'hospital-detail.html': 'footer.desc', 'news-detail.html': 'seo.news.desc',
   'specialty-detail.html': 'seo.specialtyRankings.desc'
 };
@@ -157,7 +157,7 @@ export function serveRobots(request, env) {
 export function serveSitemap(request, env) {
   const origin = originOf(request, env);
   const today = new Date().toISOString().slice(0, 10);
-  const pages = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
+  const pages = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
   let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
   for (const page of pages) {
     for (const l of LANGS) {

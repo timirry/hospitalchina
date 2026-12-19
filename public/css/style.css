@@ -457,3 +457,13 @@ button { cursor: pointer; }
   .admin-sidebar { width: 100%; height: auto; position: static; }
   .admin-main { max-width: 100%; }
 }
+
+/* Price reference tables */
+.price-table th, .price-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.price-table th { background: var(--bg-alt, #f0f4f9); color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
+.price-table tr:last-child td { border-bottom: none; }
+.price-table tbody tr:hover { background: #f8fbff; }
+[dir="rtl"] .price-table th, [dir="rtl"] .price-table td { text-align: right; }
+@media (max-width: 600px) {
+  .price-table th, .price-table td { padding: 8px 8px; font-size: 12px; }
+}

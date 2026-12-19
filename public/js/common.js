@@ -1,12 +1,11 @@
 function renderHeader(active) {
-  const pricesUrl = 'https://chinahospitalguide.org/prices/';
   const nav = [
     ['home', 'index.html', 'nav.home'],
     ['hospitals', 'hospitals.html', 'nav.hospitals'],
     ['doctors', 'doctors.html', 'nav.doctors'],
     ['rankings', 'rankings.html', 'nav.rankings'],
     ['specialty-rankings', 'specialty-rankings.html', 'nav.specialtyRankings'],
-    ['prices', pricesUrl, 'nav.prices', true],
+    ['prices', 'prices.html', 'nav.prices'],
     ['process', 'process.html', 'nav.process'],
     ['guide', 'guide.html', 'nav.guide'],
     ['news', 'news.html', 'nav.news'],
@@ -53,6 +52,7 @@ function renderFooter() {
         <div class="footer-col">
           <h4 data-i18n="footer.resources">${t('footer.resources')}</h4>
           <a href="news.html" data-i18n="nav.news">${t('nav.news')}</a>
+          <a href="prices.html" data-i18n="nav.prices">${t('nav.prices')}</a>
           <a href="search.html" data-i18n="nav.search">${t('nav.search')}</a>
           <a href="process.html" data-i18n="nav.process">${t('nav.process')}</a>
           <a href="guide.html" data-i18n="nav.guide">${t('nav.guide')}</a>

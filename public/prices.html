@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Public Hospital Price Reference | hospitalchina.org</title>
+  <meta name="description" content="Reference prices for public hospitals in Beijing, Shanghai and Guangzhou — imaging, lab tests, consultation, bed and nursing fees, compiled from official government and hospital price lists.">
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+
+  <section class="detail-header" style="padding:44px 20px">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.prices">Hospital Price Reference</span></div>
+      <h1 id="priceTitle">China Public Hospital Price Reference</h1>
+      <p class="en" id="priceSubtitle"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="alert alert-error" style="max-width:1000px;margin:0 auto 28px" id="priceNotice"></div>
+
+    <div class="price-controls" style="max-width:1000px;margin:0 auto 24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <input type="text" id="priceSearch" data-i18n-ph="prices.search" placeholder="Search an item, e.g. MRI, CT, MRI..." style="flex:1;min-width:220px" oninput="renderPrices()">
+      <select id="priceCity" onchange="renderPrices()">
+        <option value="all" data-i18n="prices.allCities">All cities</option>
+        <option value="bj">Beijing / 北京</option>
+        <option value="sh">Shanghai / 上海</option>
+        <option value="gz">Guangzhou / 广州</option>
+      </select>
+    </div>
+
+    <div id="priceContent" style="max-width:1000px;margin:0 auto"></div>
+  </section>
+
+  <section class="section" style="background:var(--bg-alt,#f6f8fb)">
+    <div id="priceSources" style="max-width:1000px;margin:0 auto"></div>
+  </section>
+
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/prices-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    let ZH = currentLang === 'zh';
+
+    function cityLabel(c) {
+      return ZH ? { bj:'北京', sh:'上海', gz:'广州' }[c] : { bj:'Beijing', sh:'Shanghai', gz:'Guangzhou' }[c];
+    }
+
+    function usd(cnyStr) {
+      const m = String(cnyStr).match(/[\d,]+/g);
+      if (!m || !m.length) return '';
+      const rate = PRICE_DATA.meta.usdRate || 7.2;
+      const nums = m.map(x => Number(x.replace(/,/g, ''))).filter(n => !isNaN(n));
+      if (!nums.length) return '';
+      const lo = Math.min.apply(null, nums) / rate;
+      const hi = Math.max.apply(null, nums) / rate;
+      const fmt = n => '$' + (n < 10 ? n.toFixed(1) : Math.round(n));
+      return lo === hi ? fmt(lo) : fmt(lo) + '–' + fmt(hi);
+    }
+
+    function textHead() {
+      document.getElementById('priceTitle').textContent = ZH ? '中国公立医院价格收费参考' : 'China Public Hospital Price Reference';
+      document.getElementById('priceSubtitle').textContent = ZH
+        ? '北京、上海、广州公立医院常见检查与基础医疗服务参考价格，整理自国家医保局及各地官方价目表。'
+        : 'Reference prices for common tests and basic services at public hospitals in Beijing, Shanghai and Guangzhou, compiled from official government and hospital price lists.';
+      document.getElementById('priceNotice').innerHTML = (ZH ? PRICE_DATA.meta.notice.zh : PRICE_DATA.meta.notice.en);
+    }
+
+    function match(q, row) {
+      if (!q) return true;
+      return [row.name, row.nameEn, row.bj, row.sh, row.gz, row.price].some(x => String(x || '').toLowerCase().includes(q));
+    }
+
+    function renderCityRules() {
+      return `<div class="card" style="margin-bottom:22px">
+        <h3 style="margin-top:0">${ZH ? '各地定价规则' : 'Pricing rules by city'}</h3>
+        <div class="grid-3">
+          ${PRICE_DATA.cityRules.map(c => `<div class="feature" style="text-align:left">
+            <strong>${ZH ? c.city : c.cityEn}</strong>
+            <p style="font-size:12.5px;margin:6px 0 0">${ZH ? c.desc : c.descEn}</p>
+          </div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function renderGroup(g, q, city) {
+      const cols = (city === 'all') ? ['bj','sh','gz'] : [city];
+      const rows = g.rows.filter(r => match(q, r));
+      if (!rows.length) return '';
+      const head = `<thead><tr><th>${ZH ? '检查项目' : 'Examination'}</th>${cols.map(c => `<th>${cityLabel(c)}</th>`).join('')}</tr></thead>`;
+      const body = rows.map(r => `<tr>
+        <td><strong>${ZH ? r.name : (r.nameEn || r.name)}</strong>${(!ZH && r.nameEn !== r.name) ? `<div class="text-muted" style="font-size:11px">${r.name}</div>` : ''}</td>
+        ${cols.map(c => `<td><strong>${r[c] || '—'}</strong><div class="text-muted" style="font-size:11px">${usd(r[c])}</div></td>`).join('')}
+      </tr>`).join('');
+      const note = g.note ? `<p class="text-muted" style="font-size:12.5px;margin:10px 0 0">ℹ️ ${ZH ? g.note.zh : g.note.en}</p>` : '';
+      return `<div class="card" style="margin-bottom:20px;overflow-x:auto">
+        <h3 style="margin-top:0">${ZH ? g.name : g.nameEn}</h3>
+        <table class="price-table" style="width:100%;border-collapse:collapse;font-size:13.5px">
+          ${head}<tbody>${body}</tbody>
+        </table>
+        ${note}
+      </div>`;
+    }
+
+    function renderServices(q) {
+      let html = '';
+      PRICE_DATA.services.forEach(s => {
+        const rows = s.rows.filter(r => match(q, r));
+        if (!rows.length) return;
+        const body = rows.map(r => {
+          const note = ZH ? r.note : r.noteEn;
+          return `<tr>
+            <td><strong>${ZH ? r.name : (r.nameEn || r.name)}</strong>${(!ZH && r.nameEn !== r.name) ? `<div class="text-muted" style="font-size:11px">${r.name}</div>` : ''}${note ? `<div class="text-muted" style="font-size:11px">${note}</div>` : ''}</td>
+            <td><strong>${r.price}</strong></td>
+            <td>${ZH ? r.unit : (r.unitEn || r.unit)}</td>
+          </tr>`;
+        }).join('');
+        html += `<div class="card" style="margin-bottom:20px;overflow-x:auto">
+          <h3 style="margin-top:0">${ZH ? s.name : s.nameEn}</h3>
+          <table class="price-table" style="width:100%;border-collapse:collapse;font-size:13.5px">
+            <thead><tr><th>${ZH ? '项目' : 'Item'}</th><th>${ZH ? '参考价格' : 'Reference price'}</th><th>${ZH ? '计价单位' : 'Unit'}</th></tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        </div>`;
+      });
+      if (!html) return '';
+      return `<h2 style="max-width:1000px;margin:28px auto 14px">${ZH ? '基础医疗服务参考价（官方价目表）' : 'Basic Medical Services (official price lists)'}</h2>` + html;
+    }
+
+    function renderPrices() {
+      document.getElementById('priceNotice').innerHTML = (ZH ? PRICE_DATA.meta.notice.zh : PRICE_DATA.meta.notice.en);
+      const q = (document.getElementById('priceSearch').value || '').toLowerCase().trim();
+      const city = document.getElementById('priceCity').value;
+      let html = '';
+      if (!q && city === 'all') html += renderCityRules();
+      html += `<h2 style="max-width:1000px;margin:0 auto 14px">${ZH ? '常见检查参考价（人民币 / 约美元）' : 'Common Examinations (CNY / approx. USD)'}</h2>`;
+      PRICE_DATA.groups.forEach(g => { html += renderGroup(g, q, city); });
+      html += renderServices(q);
+      if (!html || (html.indexOf('<tbody></tbody>') !== -1 && !html.includes('<tr>'))) {
+        html = `<div class="empty">${ZH ? '没有找到匹配的项目。' : 'No matching items found.'}</div>`;
+      }
+      document.getElementById('priceContent').innerHTML = html;
+    }
+
+    function renderSources() {
+      const updated = PRICE_DATA.meta.updated;
+      document.getElementById('priceSources').innerHTML = `
+        <h3 style="margin-top:0">${ZH ? '数据来源' : 'Data sources'}</h3>
+        <ul style="font-size:13px;line-height:1.9">
+          ${PRICE_DATA.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${ZH ? s.label : (s.labelEn || s.label)}</a></li>`).join('')}
+        </ul>
+        <p class="text-muted" style="font-size:12px">${ZH ? '最后更新：' : 'Last updated: '}${updated}. ${ZH ? '价格为参考区间，实际以医院公示为准，不构成医疗或费用建议。' : 'Prices are reference ranges; confirm with the hospital. Not medical or financial advice.'}</p>`;
+    }
+
+    window.onLangChange = () => { ZH = currentLang === 'zh'; textHead(); renderPrices(); renderSources(); };
+    mountLayout('prices');
+    textHead();
+    renderPrices();
+    renderSources();
+  </script>
+</body>
+</html>
