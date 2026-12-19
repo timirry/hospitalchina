@@ -1,17 +1,19 @@
 function renderHeader(active) {
+  const pricesUrl = 'https://chinahospitalguide.org/prices/';
   const nav = [
     ['home', 'index.html', 'nav.home'],
     ['hospitals', 'hospitals.html', 'nav.hospitals'],
     ['doctors', 'doctors.html', 'nav.doctors'],
     ['rankings', 'rankings.html', 'nav.rankings'],
     ['specialty-rankings', 'specialty-rankings.html', 'nav.specialtyRankings'],
+    ['prices', pricesUrl, 'nav.prices', true],
     ['process', 'process.html', 'nav.process'],
-    ['news', 'news.html', 'nav.news'],
     ['guide', 'guide.html', 'nav.guide'],
+    ['news', 'news.html', 'nav.news'],
     ['about', 'about.html', 'nav.about']
   ];
-  const links = nav.map(([key, href, i18n]) =>
-    `<a href="${href}" class="${active === key ? 'active' : ''}" data-i18n="${i18n}">${t(i18n)}</a>`
+  const links = nav.map(([key, href, i18n, external]) =>
+    `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ''} class="${active === key ? 'active' : ''}" data-i18n="${i18n}">${t(i18n)}</a>`
   ).join('');
   return `
   <header class="site-header">

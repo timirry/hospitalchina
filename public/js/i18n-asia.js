@@ -1,7 +1,7 @@
 // Asian language packs for hospitalchina.org
 const I18N_ASIA = {
   ja: {
-    "nav.news": "ニュース", "nav.rankings": "病院ランキング", "nav.specialtyRankings": "診療科ランキング", "nav.search": "検索",
+    "nav.news": "ニュース", "nav.rankings": "病院ランキング", "nav.specialtyRankings": "診療科ランキング", "nav.search": "検索", "nav.prices": "病院料金参考",
     "nav.process": "来华就医流程", "seo.process.desc": "国際患者向け8ステップのワンストップ来華治療プロセス。",
     'nav.home': 'ホーム',
     'nav.hospitals': '病院',
@@ -108,7 +108,7 @@ const I18N_ASIA = {
     'seo.keywords': '中国 病院,国際患者,海外医療,治療,ビザ,医療費,中国医院'
   },
   ko: {
-    "nav.news": "뉴스", "nav.rankings": "병원 순위", "nav.specialtyRankings": "진료과 순위", "nav.search": "검색",
+    "nav.news": "뉴스", "nav.rankings": "병원 순위", "nav.specialtyRankings": "진료과 순위", "nav.search": "검색", "nav.prices": "병원 비용 참고",
     "nav.process": "중국 의료 이용 절차", "seo.process.desc": "해외 환자를 위한 8단계 원스톱 중국 진료 절차.",
     'nav.home': '홈',
     'nav.hospitals': '병원',
@@ -215,7 +215,7 @@ const I18N_ASIA = {
     'seo.keywords': '중국병원,해외환자,중국의료,치료,비자,의료비,중국병원 추천,中国医院'
   },
   th: {
-    "nav.news": "ข่าว", "nav.rankings": "อันดับโรงพยาบาล", "nav.specialtyRankings": "อันดับแผนก", "nav.search": "ค้นหา",
+    "nav.news": "ข่าว", "nav.rankings": "อันดับโรงพยาบาล", "nav.specialtyRankings": "อันดับแผนก", "nav.search": "ค้นหา", "nav.prices": "คู่มือราคาโรงพยาบาล",
     "nav.process": "ขั้นตอนการรักษาในจีน", "seo.process.desc": "กระบวนการรักษาในจีน 8 ขั้นตอนสำหรับผู้ป่วยต่างชาติ.",
     'nav.home': 'หน้าแรก',
     'nav.hospitals': 'โรงพยาบาล',
@@ -322,7 +322,7 @@ const I18N_ASIA = {
     'seo.keywords': 'โรงพยาบาลจีน,คนไข้ต่างชาติ,รักษาในจีน,วีซ่า,ค่ารักษา,แพทย์จีน,中国医院'
   },
   id: {
-    "nav.news": "Berita", "nav.rankings": "Peringkat rumah sakit", "nav.specialtyRankings": "Peringkat departemen", "nav.search": "Pencarian",
+    "nav.news": "Berita", "nav.rankings": "Peringkat rumah sakit", "nav.specialtyRankings": "Peringkat departemen", "nav.search": "Pencarian", "nav.prices": "Panduan Harga Rumah Sakit",
     "nav.process": "Proses perawatan di Tiongkok", "seo.process.desc": "Proses 8 langkah layanan lengkap untuk pasien internasional di Tiongkok.",
     'nav.home': 'Beranda',
     'nav.hospitals': 'Rumah Sakit',
@@ -429,7 +429,7 @@ const I18N_ASIA = {
     'seo.keywords': 'rumah sakit china,pasien internasional,berobat ke china,visa,biaya medis,dokter china,中国医院'
   },
   vi: {
-    "nav.news": "Tin tức", "nav.rankings": "Xếp hạng bệnh viện", "nav.specialtyRankings": "Xếp hạng chuyên khoa", "nav.search": "Tìm kiếm",
+    "nav.news": "Tin tức", "nav.rankings": "Xếp hạng bệnh viện", "nav.specialtyRankings": "Xếp hạng chuyên khoa", "nav.search": "Tìm kiếm", "nav.prices": "Bảng Giá Bệnh Viện",
     "nav.process": "Quy trình điều trị tại Trung Quốc", "seo.process.desc": "Quy trình 8 bước trọn gói cho bệnh nhân quốc tế tại Trung Quốc.",
     'nav.home': 'Trang chủ',
     'nav.hospitals': 'Bệnh viện',
@@ -536,7 +536,7 @@ const I18N_ASIA = {
     'seo.keywords': 'bệnh viện trung quốc,bệnh nhân quốc tế,khám chữa bệnh tại trung quốc,visa,chi phí y tế,bác sĩ trung quốc,中国医院'
   },
   hi: {
-    "nav.news": "समाचार", "nav.rankings": "अस्पताल रैंकिंग", "nav.specialtyRankings": "विशेषज्ञता रैंकिंग", "nav.search": "खोजें",
+    "nav.news": "समाचार", "nav.rankings": "अस्पताल रैंकिंग", "nav.specialtyRankings": "विशेषज्ञता रैंकिंग", "nav.search": "खोजें", "nav.prices": "अस्पताल मूल्य संदर्भ",
     "nav.process": "चीन में उपचार की प्रक्रिया", "seo.process.desc": "अंतरराष्ट्रीय रोगियों के लिए चीन में 8-चरणीय प्रक्रिया.",
     'nav.home': 'होम',
     'nav.hospitals': 'अस्पताल',

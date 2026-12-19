@@ -1,7 +1,7 @@
 // European & Middle-Eastern language packs for hospitalchina.org
 const I18N_WEST = {
   ru: {
-    "nav.news": "Новости", "nav.rankings": "Рейтинг больниц", "nav.specialtyRankings": "Рейтинг отделений", "nav.search": "Поиск",
+    "nav.news": "Новости", "nav.rankings": "Рейтинг больниц", "nav.specialtyRankings": "Рейтинг отделений", "nav.search": "Поиск", "nav.prices": "Справочник цен больниц",
     "nav.process": "Процесс лечения в Китае", "seo.process.desc": "8-шаговый процесс лечения в Китае для иностранных пациентов.",
     'nav.home': 'Главная',
     'nav.hospitals': 'Больницы',
@@ -108,7 +108,7 @@ const I18N_WEST = {
     'seo.keywords': 'больницы Китая,международные пациенты,лечение в Китае,виза в Китай,стоимость лечения,врачи Китая,медицинский туризм'
   },
   ar: {
-    "nav.news": "الأخبار", "nav.rankings": "تصنيف المستشفيات", "nav.specialtyRankings": "تصنيف الأقسام", "nav.search": "بحث",
+    "nav.news": "الأخبار", "nav.rankings": "تصنيف المستشفيات", "nav.specialtyRankings": "تصنيف الأقسام", "nav.search": "بحث", "nav.prices": "دليل أسعار المستشفيات",
     "nav.process": "عملية العلاج في الصين", "seo.process.desc": "رحلة علاج من ثماني خطوات للمرضى الدوليين في الصين.",
     'nav.home': 'الرئيسية',
     'nav.hospitals': 'المستشفيات',
@@ -215,7 +215,7 @@ const I18N_WEST = {
     'seo.keywords': 'مستشفيات الصين,مرضى دوليون,العلاج في الصين,تأشيرة الصين,تكاليف طبية,أطباء الصين,السياحة العلاجية'
   },
   es: {
-    "nav.news": "Noticias", "nav.rankings": "Ranking de hospitales", "nav.specialtyRankings": "Ranking de especialidades", "nav.search": "Buscar",
+    "nav.news": "Noticias", "nav.rankings": "Ranking de hospitales", "nav.specialtyRankings": "Ranking de especialidades", "nav.search": "Buscar", "nav.prices": "Guía de Precios Hospitalarios",
     "nav.process": "Proceso de tratamiento en China", "seo.process.desc": "Proceso integral de 8 pasos para pacientes internacionales en China.",
     'nav.home': 'Inicio',
     'nav.hospitals': 'Hospitales',
@@ -322,7 +322,7 @@ const I18N_WEST = {
     'seo.keywords': 'hospitales en China,pacientes internacionales,tratamiento en China,visado China,costes médicos,médicos en China,turismo médico'
   },
   fr: {
-    "nav.news": "Actualités", "nav.rankings": "Classement des hôpitaux", "nav.specialtyRankings": "Classement des spécialités", "nav.search": "Recherche",
+    "nav.news": "Actualités", "nav.rankings": "Classement des hôpitaux", "nav.specialtyRankings": "Classement des spécialités", "nav.search": "Recherche", "nav.prices": "Guide des Tarifs Hospitaliers",
     "nav.process": "Parcours de soins en Chine", "seo.process.desc": "Parcours complet en 8 étapes pour les patients internationaux en Chine.",
     'nav.home': 'Accueil',
     'nav.hospitals': 'Hôpitaux',
@@ -429,7 +429,7 @@ const I18N_WEST = {
     'seo.keywords': 'hôpitaux Chine,patients internationaux,traitement en Chine,visa Chine,coûts médicaux,médecins Chine,tourisme médical'
   },
   de: {
-    "nav.news": "Nachrichten", "nav.rankings": "Krankenhaus-Rangliste", "nav.specialtyRankings": "Fachgebiets-Rangliste", "nav.search": "Suche",
+    "nav.news": "Nachrichten", "nav.rankings": "Krankenhaus-Rangliste", "nav.specialtyRankings": "Fachgebiets-Rangliste", "nav.search": "Suche", "nav.prices": "Kostenübersicht Krankenhäuser",
     "nav.process": "Behandlungsablauf in China", "seo.process.desc": "8-Schritte-Komplettprozess für internationale Patienten in China.",
     'nav.home': 'Startseite',
     'nav.hospitals': 'Krankenhäuser',
@@ -536,7 +536,7 @@ const I18N_WEST = {
     'seo.keywords': 'Krankenhäuser China,internationale Patienten,Behandlung in China,Visum China,Behandlungskosten,Ärzte China,Medizintourismus'
   },
   pt: {
-    "nav.news": "Notícias", "nav.rankings": "Ranking de hospitais", "nav.specialtyRankings": "Ranking de especialidades", "nav.search": "Buscar",
+    "nav.news": "Notícias", "nav.rankings": "Ranking de hospitais", "nav.specialtyRankings": "Ranking de especialidades", "nav.search": "Buscar", "nav.prices": "Guia de Preços Hospitalares",
     "nav.process": "Processo de tratamento na China", "seo.process.desc": "Processo completo em 8 etapas para pacientes internacionais na China.",
     'nav.home': 'Início',
     'nav.hospitals': 'Hospitais',

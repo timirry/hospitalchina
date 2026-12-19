@@ -43,7 +43,14 @@ export async function onRequest(context) {
   let resp;
   if (localized && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
     // Fetch the canonical root HTML asset directly, ignoring the /{lang}/ prefix.
-    const assetUrl = new URL(file, request.url);
+    // Cloudflare Pages issues a 308 for "*.html" URLs (e.g. /process.html ->
+    // /process); a 308 is not resp.ok, which used to fall through to next() and
+    // return the SPA fallback (homepage) for every localized sub-page. Use the
+    // extensionless canonical path so ASSETS returns the real page with 200.
+    let assetPath = file;
+    if (assetPath === '/index.html') assetPath = '/';
+    else if (/\/[^/]+\.html$/.test(assetPath)) assetPath = assetPath.replace(/\.html$/, '');
+    const assetUrl = new URL(assetPath, request.url);
     resp = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
     if (!resp || !resp.ok) resp = await next();
   } else {
