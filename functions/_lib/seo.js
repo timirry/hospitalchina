@@ -2,6 +2,7 @@
 // Ported 1:1 from server.js so Google sees complete meta/hreflang/structured data.
 import { I18N, LANGS } from './i18n-data.js';
 import { readJSON } from './data.js';
+import { specialtyMeta, newsMeta } from './longtail.js';
 
 export const SEO_PAGES = {
   'index.html': 'hero.title', 'hospitals.html': 'hospitals.title',
@@ -50,35 +51,29 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   const info = LANGS.filter(l => l.code === lang)[0] || LANGS[0] || { hreflang: 'en', locale: 'en_US', dir: 'ltr' };
   let pageName = tr(lang, SEO_PAGES[page] || 'nav.home');
   let description = tr(lang, SEO_DESC[page] || 'footer.desc').replace(/<[^>]+>/g, '').slice(0, 180);
+  let detailKeywords = '';
 
   if (page === 'news-detail.html' && query.id) {
     const article = readJSON('news').filter(n => n.id === query.id)[0];
     if (article) {
+      const m = newsMeta(article, lang);
       pageName = (lang === 'zh' ? (article.title || article.titleEn) : (article.titleEn || article.title)) || pageName;
-      description = ((lang === 'zh' ? (article.summary || article.summaryEn) : (article.summaryEn || article.summary)) || description).replace(/<[^>]+>/g, '').slice(0, 180);
+      description = m.description || description;
+      detailKeywords = m.keywords;
     }
   }
   if (page === 'specialty-detail.html' && query.id) {
     const sp = readJSON('specialty-rankings').filter(s => s.id === query.id)[0];
     if (sp) {
-      pageName = lang === 'zh' ? (sp.name + '排名') : ((sp.nameEn || sp.name) + ' Ranking');
-      description = (lang === 'zh' ? (sp.intro || sp.name) : (sp.introEn || sp.nameEn || sp.name)).replace(/<[^>]+>/g, '').slice(0, 180);
+      const m = specialtyMeta(sp, lang);
+      pageName = m.title.split(' | ')[0];
+      description = m.description;
+      detailKeywords = m.keywords;
     }
   }
 
-  let keywords = tr(lang, 'seo.keywords') || 'China hospitals, international patients, medical treatment in China, hospital rankings';
+  let keywords = detailKeywords || (tr(lang, 'seo.keywords') || 'China hospitals, international patients, medical treatment in China, hospital rankings');
   const qs = ((page === 'news-detail.html' || page === 'specialty-detail.html') && query.id) ? ('?id=' + encodeURIComponent(query.id)) : '';
-  if (page === 'news-detail.html' && query.id) {
-    const a = readJSON('news').filter(n => n.id === query.id)[0];
-    if (a && Array.isArray(a.tags) && a.tags.length) keywords = a.tags.join(', ') + ', ' + keywords;
-  }
-  if (page === 'specialty-detail.html' && query.id) {
-    const sp = readJSON('specialty-rankings').filter(s => s.id === query.id)[0];
-    if (sp) {
-      const names = (sp.hospitals || []).slice(0, 5).map(h => lang === 'zh' ? h.name : (h.nameEn || h.name));
-      keywords = [(lang === 'zh' ? sp.name : (sp.nameEn || sp.name)), '医院排名', ...names].join(', ') + ', ' + keywords;
-    }
-  }
   const canonical = lang === 'en'
     ? origin + (page === 'index.html' ? '/' : '/' + page) + qs
     : origin + '/' + lang + (page === 'index.html' ? '/' : '/' + page) + qs;
