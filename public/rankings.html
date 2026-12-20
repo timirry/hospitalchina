@@ -69,7 +69,7 @@
             <span class="text-muted" style="font-size:12px">${h.nameEn||''}</span>
             <div class="card-meta" style="margin-top:6px"><span class="tag tag-green">${ZH?h.city:(h.cityEn||h.city)}</span><span class="tag tag-outline">${h.level||''}</span></div>
           </div>
-          <span class="rating">★ ${h.rating}</span>
+          <span class="rating">★ ${Number(h.rating||0).toFixed(1)}</span>
         </a>`).join('') : `<div class="empty">${t('common.noResults')}</div>`;
     }
 

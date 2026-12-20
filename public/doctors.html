@@ -65,7 +65,7 @@
             <p style="font-size:13px;color:var(--text);margin-bottom:4px">${L(d.specialty, d.specialtyEn)}</p>
             <div class="text-muted" style="font-size:12px">${L('从业经验','Experience')}: ${d.experience} · ${(d.languages||[]).join(', ')}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-              <span class="rating">★ ${d.rating} <span>(${d.reviewCount})</span></span>
+              <span class="rating">★ ${Number(d.rating||0).toFixed(1)} <span>(${d.reviewCount})</span></span>
               <span class="tag tag-warn">${currentLang === 'zh' ? '综合' : 'Score'} ${d.score}</span>
             </div>
             <div class="score-bar"><div class="score-fill" style="width:${d.score}%"></div></div>

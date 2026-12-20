@@ -86,7 +86,7 @@
       document.getElementById('hTags').innerHTML = `
         <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">${typeLabel(h.type)}</span>
         <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">${currentLang === 'zh' ? h.city : h.cityEn}</span>
-        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">★ ${h.rating}</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff">★ ${Number(h.rating||0).toFixed(1)}</span>
         ${(h.certifications || []).map(c => `<span class="tag" style="background:rgba(56,161,105,0.3);color:#fff">${escapeHtml(c)}</span>`).join('')}`;
 
       const photos = h.photos || [];
@@ -128,7 +128,7 @@
             <div style="font-size:12.5px;color:var(--text)">${localText(d.specialty, d.specialtyEn)}</div>
             <div class="photo-note">${d.photoNote || ''}</div>
           </div>
-          <span class="rating">★ ${d.rating}</span>
+          <span class="rating">★ ${Number(d.rating||0).toFixed(1)}</span>
         </div>`;
       }).join('') : `<div class="empty">${t('common.noResults')}</div>`;
       if (hdAll.length > 12) {
