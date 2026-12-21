@@ -185,7 +185,7 @@
             <span class="tag tag-outline">${h.level || ''}</span>
           </div>
           <p class="card-desc">${localField(h, 'intro')}</p>
-          <div class="card-foot"><span class="rating">★ ${Number(h.rating || 4.8).toFixed(1)} <span>(${h.reviewCount || 0})</span></span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
+          <div class="card-foot"><span class="rating">★ ${Number(h.rating || 4.8).toFixed(1)}${h.reviewCount ? ' (' + h.reviewCount + ')' : ''}</span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
         </div>
       </a>`;
     }
@@ -201,7 +201,7 @@
             <div class="text-muted" style="font-size:12px;margin-bottom:8px">${hospital ? localField(hospital, 'name') : ''}</div>
             <div style="font-size:12.5px;color:var(--text)">${currentLang === 'zh' ? (d.specialty || '') : (d.specialtyEn || d.specialty || '')}</div>
             <div class="card-foot" style="margin-top:10px;padding-top:8px">
-              <span class="rating">★ ${Number(d.rating||0).toFixed(1)} <span>(${d.reviewCount})</span></span>
+              <span class="rating">★ ${Number(d.rating||0).toFixed(1)}${d.reviewCount ? ' (' + d.reviewCount + ')' : ''}</span>
               <span class="tag tag-warn">${currentLang === 'zh' ? '综合评分' : 'Score'} ${d.score}</span>
             </div>
           </div>

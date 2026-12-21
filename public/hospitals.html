@@ -48,7 +48,7 @@
             <span class="tag tag-outline">${h.level || ''}</span>
           </div>
           <p class="card-desc">${localField(h,'intro')}</p>
-          <div class="card-foot"><span class="rating">★ ${Number(h.rating||0).toFixed(1)} <span>(${h.reviewCount})</span></span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
+          <div class="card-foot"><span class="rating">★ ${Number(h.rating||0).toFixed(1)}${h.reviewCount ? ' (' + h.reviewCount + ')' : ''}</span><span class="text-muted">${currentLang === 'zh' ? '查看详情 →' : 'View details →'}</span></div>
         </div></a>`;
     }
 
