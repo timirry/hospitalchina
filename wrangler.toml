@@ -27,6 +27,12 @@ NOTIFY_SUBJECT_PREFIX = "[hospitalchina.org]"
 [ai]
 binding = "AI"
 
+# Consultation inquiries storage — table `inquiries` is created automatically on first request.
+[[d1_databases]]
+binding = "DB"
+database_name = "hospitalchina-inquiries"
+database_id = "12db38f1-9da0-4133-a4e9-073e3144f476"
+
 # Secrets (set in Cloudflare dashboard → Settings → Variables and secrets):
 #   DEEPSEEK_API_KEY — optional paid provider; not needed with free Workers AI / local KB.
 #   RESEND_API_KEY   — required for inquiry email notifications (Resend API key).
