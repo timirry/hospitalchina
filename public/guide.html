@@ -48,6 +48,7 @@
             </div>
           </div>
           <div class="form-group"><label data-i18n="consult.message">How can we help?</label><textarea id="cMessage" required></textarea></div>
+          <input type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
           <button class="btn btn-primary btn-lg" type="submit" data-i18n="consult.submit">Submit Request</button>
         </form>
       </div>
@@ -78,16 +79,29 @@
     async function submitConsult(e) {
       e.preventDefault();
       const payload = {
-        name: document.getElementById('cName').value,
-        email: document.getElementById('cEmail').value,
-        country: document.getElementById('cCountry').value,
+        name: document.getElementById('cName').value.trim(),
+        email: document.getElementById('cEmail').value.trim(),
+        country: document.getElementById('cCountry').value.trim(),
         topic: document.getElementById('cTopic').value,
-        content: document.getElementById('cMessage').value,
-        type: 'consultation'
+        content: document.getElementById('cMessage').value.trim(),
+        website: document.getElementById('cWebsite').value
       };
-      await api('/api/reviews', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) });
-      document.getElementById('consultAlert').innerHTML = `<div class="alert alert-success">${currentLang === 'zh' ? '提交成功！我们将在 1–2 个工作日内回复您。' : 'Request submitted! We will reply within 1–2 business days.'}</div>`;
-      e.target.reset();
+      const alertBox = document.getElementById('consultAlert');
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/inquiries', {
+          method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Submission failed');
+        alertBox.innerHTML = `<div class="alert alert-success">${currentLang === 'zh' ? '提交成功！我们将在 1–2 个工作日内回复您。' : 'Request submitted! We will reply within 1–2 business days.'}</div>`;
+        e.target.reset();
+      } catch (err) {
+        alertBox.innerHTML = `<div class="alert alert-error">${escapeHtml(err.message || 'Submission failed')}</div>`;
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     window.onLangChange = renderGuide;

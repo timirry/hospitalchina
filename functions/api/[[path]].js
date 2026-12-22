@@ -4,6 +4,10 @@
 // is read-only. They return a clear 405 instead of a silent failure.
 import { readJSON } from '../_lib/data.js';
 import { handleChat, aiStatus } from '../_lib/ai.js';
+import {
+  validateInquiry, ensureSchema, hashIp, isRateLimited,
+  saveInquiry, sendInquiryNotification
+} from '../_lib/inquiries.js';
 
 const ADMIN_TOKEN = 'chinahospital-admin-2026';
 
@@ -17,6 +21,10 @@ function json(data, status = 200) {
       'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS'
     }
   });
+}
+
+function isAdmin(request) {
+  return request.headers.get('Authorization') === 'Bearer ' + ADMIN_TOKEN;
 }
 
 function filterList(list, q) {
@@ -70,6 +78,76 @@ export async function onRequest(context) {
       doctors: readJSON('doctors').filter(d => d.status === 'published').length,
       reviews: readJSON('reviews').filter(r => r.status === 'approved').length
     });
+  }
+
+  // Consultation inquiries: public submission + admin-only review, stored in D1.
+  if (resource === 'inquiries') {
+    const db = env.DB;
+    if (!db) return json({ error: 'Inquiry service is not configured (D1 binding DB missing).' }, 503);
+    try {
+      await ensureSchema(db);
+    } catch (e) {
+      console.error('Inquiry schema error:', e);
+      return json({ error: 'Inquiry storage unavailable.' }, 503);
+    }
+
+    const waitUntil = (p) => {
+      if (typeof context.waitUntil === 'function') return context.waitUntil(p);
+      if (context.ctx && typeof context.ctx.waitUntil === 'function') return context.ctx.waitUntil(p);
+      return p.catch(err => console.error('Background task failed:', err));
+    };
+
+    if (method === 'POST' && !id) {
+      let body = {};
+      try { body = await request.json(); } catch (e) { return json({ error: 'Invalid JSON body' }, 400); }
+      const checked = validateInquiry(body);
+      if (checked.error) return json({ error: checked.error }, 400);
+
+      const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') || '', env);
+      if (await isRateLimited(db, ipHash)) {
+        return json({ error: 'Too many requests. Please try again in a minute.' }, 429);
+      }
+
+      const inquiryId = 'inq-' + crypto.randomUUID().slice(0, 12);
+      const saved = await saveInquiry(db, checked.data, ipHash, inquiryId);
+      const record = { id: saved.id, created_at: saved.created_at, ...checked.data };
+      waitUntil(sendInquiryNotification(env, db, record));
+      return json({ id: saved.id, status: 'received' }, 201);
+    }
+
+    if (!isAdmin(request)) return json({ error: 'Unauthorized' }, 401);
+
+    if (method === 'GET' && !id) {
+      const limit = Math.min(Math.max(parseInt(query.limit) || 200, 1), 500);
+      const stmt = query.status
+        ? db.prepare('SELECT * FROM inquiries WHERE status = ? ORDER BY created_at DESC LIMIT ?').bind(query.status, limit)
+        : db.prepare('SELECT * FROM inquiries ORDER BY created_at DESC LIMIT ?').bind(limit);
+      const { results } = await stmt.all();
+      return json(results || []);
+    }
+
+    if (method === 'GET' && id) {
+      const row = await db.prepare('SELECT * FROM inquiries WHERE id = ?').bind(id).first();
+      return row ? json(row) : json({ error: 'Not found' }, 404);
+    }
+
+    if (method === 'PUT' && id) {
+      let body = {};
+      try { body = await request.json(); } catch (e) { return json({ error: 'Invalid JSON body' }, 400); }
+      const allowed = ['new', 'replied', 'archived'];
+      if (!allowed.includes(body.status)) return json({ error: 'Invalid status' }, 400);
+      const row = await db.prepare('SELECT * FROM inquiries WHERE id = ?').bind(id).first();
+      if (!row) return json({ error: 'Not found' }, 404);
+      await db.prepare('UPDATE inquiries SET status = ? WHERE id = ?').bind(body.status, id).run();
+      return json({ ...row, status: body.status });
+    }
+
+    if (method === 'DELETE' && id) {
+      await db.prepare('DELETE FROM inquiries WHERE id = ?').bind(id).run();
+      return json({ ok: true });
+    }
+
+    return json({ error: 'Method not allowed' }, 405);
   }
 
   if (resources.includes(resource)) {
