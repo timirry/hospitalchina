@@ -20,6 +20,7 @@ AI_MODE = "workers"
 # the Resend account owner's email — set MAIL_FROM after verifying your domain.
 NOTIFY_TO = "timirry@foxmail.com"
 NOTIFY_SUBJECT_PREFIX = "[hospitalchina.org]"
+MAIL_FROM = "HospitalChina <noreply@mail.hospitalchina.org>"
 
 # Workers AI binding — free tier includes 10,000 Neurons/day, no credit card needed.
 # Also add a binding named "AI" in Cloudflare dashboard → Project → Settings →
