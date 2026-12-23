@@ -17,8 +17,8 @@
       <h1 data-i18n="hero.title">Find the Right Hospital in China</h1>
       <p class="sub" data-i18n="hero.sub">Complete information on Chinese hospitals with international services, specialty departments and leading doctors — plus AI-powered guidance for your medical journey.</p>
       <div class="hero-buttons">
-        <a href="hospitals.html" class="btn btn-accent btn-lg" data-i18n="hero.explore">Explore Hospitals</a>
-        <a href="ai-chat.html" class="btn btn-light btn-lg" data-i18n="hero.ai">Ask AI Assistant</a>
+        <a href="hospitals" class="btn btn-accent btn-lg" data-i18n="hero.explore">Explore Hospitals</a>
+        <a href="ai-chat" class="btn btn-light btn-lg" data-i18n="hero.ai">Ask AI Assistant</a>
       </div>
       <div class="hero-stats">
         <div class="stat-item"><div class="stat-number" id="statHospitals">12+</div><div class="stat-label" data-i18n="hero.s1">Hospitals</div></div>
@@ -46,7 +46,7 @@
     <h2 class="section-title" data-i18n="home.featured">Featured International Hospitals</h2>
     <p class="section-subtitle" data-i18n="home.featuredSub">Leading institutions serving international patients</p>
     <div class="grid grid-3" id="featuredHospitals"><div class="loading" data-i18n="common.loading">Loading...</div></div>
-    <div class="text-center mt-20"><a href="hospitals.html" class="btn btn-outline" data-i18n="home.viewAll">View all hospitals</a></div>
+    <div class="text-center mt-20"><a href="hospitals" class="btn btn-outline" data-i18n="home.viewAll">View all hospitals</a></div>
   </section>
 
   <section class="section-sm" style="background:#eef4fb">
@@ -77,14 +77,14 @@
       <h2 class="section-title" style="color:#fff" id="homeJourneyTitle"></h2>
       <p class="section-subtitle" style="color:rgba(255,255,255,.85)" id="homeJourneySubtitle"></p>
       <div class="journey-mini" id="homeJourneyMini"></div>
-      <div class="text-center mt-20"><a href="process.html" class="btn btn-accent btn-lg" data-i18n="nav.process">Treatment Journey</a></div>
+      <div class="text-center mt-20"><a href="process" class="btn btn-accent btn-lg" data-i18n="nav.process">Treatment Journey</a></div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-head">
       <div><h2 data-i18n="home.topDoctors">Top-Rated Specialists</h2><p class="text-muted" data-i18n="home.topDoctorsSub">Leading experts across key specialties</p></div>
-      <a href="doctors.html" class="btn btn-outline btn-sm" data-i18n="home.viewAll">View all</a>
+      <a href="doctors" class="btn btn-outline btn-sm" data-i18n="home.viewAll">View all</a>
     </div>
     <div class="grid grid-4" id="topDoctors"><div class="loading" data-i18n="common.loading">Loading...</div></div>
   </section>
@@ -106,7 +106,7 @@
     <h2 class="section-title" data-i18n="home.faq">Frequently Asked Questions</h2>
     <p class="section-subtitle" data-i18n="home.faqSub">Quick answers to common questions</p>
     <div class="grid grid-2" id="homeFaqs"></div>
-    <div class="text-center mt-20"><a href="guide.html" class="btn btn-outline" data-i18n="nav.guide">Medical Guide</a></div>
+    <div class="text-center mt-20"><a href="guide" class="btn btn-outline" data-i18n="nav.guide">Medical Guide</a></div>
   </section>
 
   <section class="section-sm" style="background:#eef4fb">
@@ -117,7 +117,7 @@
         <div class="inline-chat-head">
           <div class="bot-avatar" style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:24px">🤖</div>
           <div><h3 data-i18n="chat.title">AI Medical Assistant</h3><p><span class="model-badge">AI</span> · <span data-i18n="chat.online">Online · Answers general questions</span></p></div>
-          <a href="ai-chat.html" class="btn btn-light btn-sm" style="margin-left:auto" data-i18n="home.viewAll">Full Page</a>
+          <a href="ai-chat" class="btn btn-light btn-sm" style="margin-left:auto" data-i18n="home.viewAll">Full Page</a>
         </div>
         <div class="inline-chat-body" id="inlineChatMessages">
           <div class="msg bot"><div class="mini-avatar">🤖</div><div class="bubble" data-i18n="chat.hello"></div></div>
@@ -172,7 +172,7 @@
 
     function hospitalCard(h) {
       const photo = (h.photos && h.photos[0]) ? `<img src="${h.photos[0]}" alt="${localField(h,'name')}" style="width:100%;height:100%;object-fit:cover">` : `${h.emoji || '🏥'}`;
-      return `<a href="hospital-detail.html?id=${h.id}" class="card">
+      return `<a href="hospital-detail?id=${h.id}" class="card">
         <div class="card-banner" style="background:linear-gradient(135deg, ${h.color}, ${h.color}bb);padding:0">${photo}
           <span class="rank-badge" style="background:${h.color}">★</span>
         </div>
@@ -192,7 +192,7 @@
 
     function doctorCard(d, hospital) {
       const photo = d.photo ? `<img src="${d.photo}" alt="${d.name}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--primary-light)">` : `<div class="avatar">${d.name.charAt(0)}</div>`;
-      return `<div class="card">
+      return `<a href="doctor-detail?id=${encodeURIComponent(d.id)}" class="card" style="display:block">
         <div class="doctor-card">
           ${photo}
           <div class="doctor-info">
@@ -206,7 +206,7 @@
             </div>
           </div>
         </div>
-      </div>`;
+      </a>`;
     }
 
     async function loadHome() {

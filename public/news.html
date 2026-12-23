@@ -13,7 +13,7 @@
 
   <section class="detail-header" style="padding:44px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.news">News & Insights</span></div>
+      <div class="breadcrumb"><a href="./">Home</a> / <span data-i18n="nav.news">News & Insights</span></div>
       <h1 id="newsTitle"></h1>
       <p class="en" id="newsSubtitle"></p>
     </div>
@@ -55,7 +55,7 @@
     }
 
     function newsCard(n) {
-      return `<a href="news-detail.html?id=${n.id}" class="card">
+      return `<a href="news-detail?id=${n.id}" class="card">
         <div class="card-body">
           <div class="card-meta"><span class="tag tag-outline">${catLabel(n.category)}</span><span class="text-muted" style="font-size:12px">${n.source} · ${n.date}</span></div>
           <h3 style="font-size:16px;line-height:1.5;margin:10px 0;color:var(--primary)">${L(n.title, n.titleEn)}</h3>

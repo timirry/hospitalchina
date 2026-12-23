@@ -9,7 +9,7 @@
   <div id="headerMount"></div>
   <section class="detail-header" style="padding:40px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.departments">Specialties</span></div>
+      <div class="breadcrumb"><a href="./" data-i18n="nav.home">Home</a> / <span data-i18n="nav.departments">Specialties</span></div>
       <h1 data-i18n="departments.title">Specialty Departments</h1>
       <p class="en" data-i18n="departments.sub">Discover leading clinical departments across Chinese hospitals</p>
     </div>
@@ -42,7 +42,7 @@
           <div>${(d.services || []).map(s => chipText(s)).join('')}</div>
           <div class="card-foot" style="margin-top:12px">
             <span class="text-muted" style="font-size:12px">${currentLang === 'zh' ? '所属医院' : 'Hospital'}</span>
-            <a href="hospital-detail.html?id=${h?.id}" class="btn btn-outline btn-sm">${t('common.viewDetail')}</a>
+            <a href="hospital-detail?id=${h?.id}" class="btn btn-outline btn-sm">${t('common.viewDetail')}</a>
           </div>
         </div>`;
       }).join('') : `<div class="empty" style="grid-column:1/-1">${t('common.noResults')}</div>`;

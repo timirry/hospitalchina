@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Profile - hospitalchina.org</title>
+  <link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="headerMount"></div>
+  <section class="detail-header">
+    <div class="detail-header-inner">
+      <div class="breadcrumb"><a href="./" data-i18n="nav.home">Home</a> / <a href="doctors" data-i18n="nav.doctors">Doctors</a> / <span id="crumbDoctor"></span></div>
+      <h1 id="docName"></h1>
+      <p class="en" id="docTitleEn"></p>
+      <div class="tags" id="docTags"></div>
+    </div>
+  </section>
+
+  <div class="detail-grid">
+    <div>
+      <div class="panel"><h2 data-i18n="detail.about">About the Doctor</h2><p class="intro-text" id="docBio"></p></div>
+      <div class="panel"><h2 id="docSpecTitle">Specialty & Expertise</h2><p class="intro-text" id="docSpecialty"></p><p class="intro-text" id="docSpecialtyDetail"></p></div>
+      <div class="panel" id="docExpPanel"><h2 id="docExpTitle">Experience & Education</h2><p id="docExperience"></p><p id="docEducation" class="intro-text"></p></div>
+      <div class="panel" id="docPosPanel"><h2 id="docPosTitle">Positions & Achievements</h2><ul id="docPositions" style="padding-left:20px;line-height:1.9"></ul><p id="docAchievements" class="intro-text"></p></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2 id="docHospTitle">Hospital & Consultation</h2>
+        <div class="info-list" id="docHospital"></div>
+        <div class="info-list mt-10" id="docConsult"></div>
+        <div style="margin-top:20px;display:grid;gap:10px">
+          <a href="guide#consult" class="btn btn-primary" data-i18n="hero.explore">Request Consultation</a>
+          <button class="btn btn-outline" onclick="toggleChat()" data-i18n="hero.ai">Ask AI Assistant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footerMount"></div><div id="chatMount"></div>
+  <script src="js/i18n.js"></script><script src="js/common.js"></script>
+  <script>
+    function L(zh, en) { return currentLang === 'zh' ? (zh || en || '') : (en || zh || ''); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[c])); }
+
+    async function load() {
+      const id = new URLSearchParams(location.search).get('id');
+      const [d, hospitals] = await Promise.all([
+        api('/api/doctors' + (id ? '/' + encodeURIComponent(id) : '')),
+        api('/api/hospitals?status=published')
+      ]);
+      if (!d || d.error) { document.getElementById('docName').textContent = t('common.noResults'); return; }
+      const h = (hospitals || []).find(x => x.id === d.hospitalId);
+      const zh = currentLang === 'zh';
+
+      document.getElementById('crumbDoctor').textContent = d.name;
+      document.title = d.name + ' | hospitalchina.org';
+      document.getElementById('docName').textContent = d.name;
+      document.getElementById('docTitleEn').textContent = L(d.title, d.titleEn);
+      document.getElementById('docTags').innerHTML =
+        (h ? `<a href="hospital-detail?id=${encodeURIComponent(h.id)}" class="tag tag-green">${esc(localField(h, 'name'))}</a>` : '') +
+        `<span class="tag tag-outline">${esc(L(d.specialty, d.specialtyEn))}</span>` +
+        `<span class="tag tag-warn">${zh ? '综合评分' : 'Score'} ${esc(d.score)}</span>`;
+      document.getElementById('docBio').textContent = L(d.bio, d.bioEn) || L(d.name + ' — ' + (d.specialty || ''), d.nameEn + ' — ' + (d.specialtyEn || ''));
+      document.getElementById('docSpecTitle').textContent = zh ? '专长领域' : 'Specialty & Expertise';
+      document.getElementById('docSpecialty').textContent = L(d.specialty, d.specialtyEn);
+      document.getElementById('docSpecialtyDetail').textContent = L(d.specialtyDetail, d.specialtyDetailEn);
+      document.getElementById('docExpTitle').textContent = zh ? '从业经验与教育背景' : 'Experience & Education';
+      document.getElementById('docExperience').textContent = (zh ? '从业经验：' : 'Experience: ') + (d.experience || '-');
+      document.getElementById('docEducation').textContent = L(d.education, d.educationEn);
+      document.getElementById('docPosTitle').textContent = zh ? '学术任职与成就' : 'Positions & Achievements';
+      document.getElementById('docPositions').innerHTML = (d.positions || []).map(p => `<li>${esc(p)}</li>`).join('');
+      document.getElementById('docAchievements').textContent = L(d.achievements, d.achievementsEn);
+      document.getElementById('docHospTitle').textContent = zh ? '所属医院与预约' : 'Hospital & Consultation';
+      document.getElementById('docHospital').innerHTML = h
+        ? `<div class="info-row"><div class="info-label">${zh ? '医院' : 'Hospital'}</div><div class="info-value"><a href="hospital-detail?id=${encodeURIComponent(h.id)}" style="color:var(--primary)">${esc(localField(h, 'name'))}</a></div></div>
+           <div class="info-row"><div class="info-label">${zh ? '城市' : 'City'}</div><div class="info-value">${esc(localField(h, 'city'))}</div></div>`
+        : '';
+      document.getElementById('docConsult').innerHTML =
+        `<div class="info-row"><div class="info-label">${zh ? '语言' : 'Languages'}</div><div class="info-value">${esc((d.languages || []).join(', '))}</div></div>
+         <div class="info-row"><div class="info-label">${zh ? '预约说明' : 'Consultation'}</div><div class="info-value">${esc(L(d.consultation, d.consultationEn))}</div></div>`;
+    }
+    mountLayout('doctors');
+    load();
+  </script>
+</body>
+</html>

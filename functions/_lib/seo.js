@@ -1,8 +1,12 @@
 // Server-side SEO injection for Cloudflare Pages Functions.
-// Ported 1:1 from server.js so Google sees complete meta/hreflang/structured data.
+// Canonical URLs are extensionless (no .html); ?id= is always preserved on detail pages.
 import { I18N, LANGS } from './i18n-data.js';
 import { readJSON } from './data.js';
 import { specialtyMeta, newsMeta } from './longtail.js';
+import {
+  esc, resolveEntity, detailTitle, detailDescription, detailKeywords,
+  prerenderHome, prerenderDetail, pageStructuredData, faqStructuredData
+} from './ssr-content.js';
 
 export const SEO_PAGES = {
   'index.html': 'hero.title', 'hospitals.html': 'hospitals.title',
@@ -11,7 +15,7 @@ export const SEO_PAGES = {
   'process.html': 'nav.process',
   'news.html': 'nav.news', 'rankings.html': 'nav.rankings', 'specialty-rankings.html': 'nav.specialtyRankings', 'prices.html': 'prices.title', 'search.html': 'nav.search',
   'ai-chat.html': 'chat.title', 'hospital-detail.html': 'detail.about', 'news-detail.html': 'nav.news',
-  'specialty-detail.html': 'nav.specialtyRankings'
+  'specialty-detail.html': 'nav.specialtyRankings', 'doctor-detail.html': 'doctors.title'
 };
 export const SEO_DESC = {
   'index.html': 'hero.sub', 'hospitals.html': 'hospitals.sub',
@@ -20,14 +24,16 @@ export const SEO_DESC = {
   'process.html': 'seo.process.desc',
   'news.html': 'seo.news.desc', 'rankings.html': 'seo.rankings.desc', 'specialty-rankings.html': 'seo.specialtyRankings.desc', 'prices.html': 'seo.prices.desc', 'search.html': 'seo.search.desc',
   'ai-chat.html': 'chat.hello', 'hospital-detail.html': 'footer.desc', 'news-detail.html': 'seo.news.desc',
-  'specialty-detail.html': 'seo.specialtyRankings.desc'
+  'specialty-detail.html': 'seo.specialtyRankings.desc', 'doctor-detail.html': 'doctors.sub'
 };
+
+const DETAIL_PAGES = new Set(['hospital-detail.html', 'news-detail.html', 'specialty-detail.html', 'doctor-detail.html']);
 
 function tr(lang, key) {
   return (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || '';
 }
 function escAttr(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc(s);
 }
 function originOf(request, env) {
   const configured = env.SITE_ORIGIN;
@@ -37,47 +43,52 @@ function originOf(request, env) {
   const proto = request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '');
   return proto + '://' + host;
 }
-function buildAlternateTags(origin, page) {
-  const enPath = page === 'index.html' ? '/' : '/' + page;
-  const tags = LANGS.map(l => {
-    const href = l.code === 'en' ? origin + enPath : origin + '/' + l.code + (page === 'index.html' ? '/' : '/' + page);
-    return `<link rel="alternate" hreflang="${l.hreflang}" href="${href}">`;
-  }).join('\n    ');
-  return tags + `\n    <link rel="alternate" hreflang="x-default" href="${origin + enPath}">`;
+
+export function urlFor(origin, lang, page, qs = '') {
+  const seg = (page === 'index.html' || page === '') ? '' : page.replace(/\.html$/, '');
+  const base = lang === 'en'
+    ? origin + '/' + seg
+    : origin + '/' + lang + (seg ? '/' + seg : '/');
+  return base + qs;
+}
+
+function detailQs(page, query) {
+  return DETAIL_PAGES.has(page) && query && query.id ? '?id=' + encodeURIComponent(query.id) : '';
+}
+
+function buildAlternateTags(origin, page, qs) {
+  // Detail data is authored in zh/en only — limit hreflang cluster to avoid
+  // 12 near-duplicate thin language variants of the same entity.
+  const langs = DETAIL_PAGES.has(page) ? LANGS.filter(l => l.code === 'en' || l.code === 'zh') : LANGS;
+  const tags = langs.map(l => {
+    const href = urlFor(origin, l.code, page, qs);
+    return `<link rel="alternate" hreflang="${l.hreflang}" href="${escAttr(href)}">`;
+  });
+  tags.push(`<link rel="alternate" hreflang="x-default" href="${escAttr(urlFor(origin, 'en', page, qs))}">`);
+  return tags.join('\n    ');
 }
 
 export function injectSEO(html, lang, page, request, env, query = {}) {
   const origin = originOf(request, env);
   const info = LANGS.filter(l => l.code === lang)[0] || LANGS[0] || { hreflang: 'en', locale: 'en_US', dir: 'ltr' };
+  const qs = detailQs(page, query);
+  const entity = resolveEntity(page, query);
+
   let pageName = tr(lang, SEO_PAGES[page] || 'nav.home');
   let description = tr(lang, SEO_DESC[page] || 'footer.desc').replace(/<[^>]+>/g, '').slice(0, 180);
-  let detailKeywords = '';
+  let keywords = tr(lang, 'seo.keywords') || 'China hospitals, international patients, medical treatment in China, hospital rankings';
+  let robots = 'index, follow, max-image-preview:large';
 
-  if (page === 'news-detail.html' && query.id) {
-    const article = readJSON('news').filter(n => n.id === query.id)[0];
-    if (article) {
-      const m = newsMeta(article, lang);
-      pageName = (lang === 'zh' ? (article.title || article.titleEn) : (article.titleEn || article.title)) || pageName;
-      description = m.description || description;
-      detailKeywords = m.keywords;
-    }
-  }
-  if (page === 'specialty-detail.html' && query.id) {
-    const sp = readJSON('specialty-rankings').filter(s => s.id === query.id)[0];
-    if (sp) {
-      const m = specialtyMeta(sp, lang);
-      pageName = m.title.split(' | ')[0];
-      description = m.description;
-      detailKeywords = m.keywords;
-    }
-  }
+  const dynTitle = detailTitle(page, entity, lang);
+  const dynDesc = detailDescription(page, entity, lang);
+  const dynKeywords = detailKeywords(page, entity, lang);
+  if (dynTitle) pageName = dynTitle;
+  if (dynDesc) description = dynDesc;
+  if (dynKeywords) keywords = dynKeywords;
+  if (page === 'doctor-detail.html' && entity && !isIndexableDoctor(entity)) robots = 'noindex, follow';
 
-  let keywords = detailKeywords || (tr(lang, 'seo.keywords') || 'China hospitals, international patients, medical treatment in China, hospital rankings');
-  const qs = ((page === 'news-detail.html' || page === 'specialty-detail.html') && query.id) ? ('?id=' + encodeURIComponent(query.id)) : '';
-  const canonical = lang === 'en'
-    ? origin + (page === 'index.html' ? '/' : '/' + page) + qs
-    : origin + '/' + lang + (page === 'index.html' ? '/' : '/' + page) + qs;
-  const alternates = buildAlternateTags(origin, page);
+  const canonical = urlFor(origin, lang, page, qs);
+  const alternates = buildAlternateTags(origin, page, qs);
 
   const gscMeta = env.GSC_VERIFICATION ? `<meta name="google-site-verification" content="${escAttr(env.GSC_VERIFICATION)}">` : '';
   const gtmId = env.GTM_ID || '';
@@ -87,24 +98,28 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   const orgId = origin + '/#organization';
   const webId = origin + '/#website';
   const orgBr = env.ORG_BR || '';
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'MedicalOrganization', '@id': orgId,
-        name: 'China International Hospital Alliance',
-        alternateName: ['China International Hospital Alliance', '中国国际医院联盟', 'hospitalchina.org'],
-        url: origin + '/', logo: origin + '/assets/logo.svg', image: origin + '/assets/hospital-alliance-logo.png',
-        description: 'An international medical alliance connecting China\'s top hospitals and experts to provide overseas patients with comprehensive, caring, cost-effective one-stop healthcare services.',
-        email: 'timirry@foxmail.com', address: { '@type': 'PostalAddress', addressCountry: 'CN' },
-        areaServed: { '@type': 'Place', name: 'Worldwide' }, sameAs: ['https://wa.me/timirry'],
-        ...(orgBr ? { identifier: { '@type': 'PropertyValue', name: 'Business Registration Number', value: orgBr } } : {})
-      },
-      { '@type': 'WebSite', '@id': webId, url: origin + '/', name: 'China International Hospital Alliance', inLanguage: 'en', publisher: { '@id': orgId } }
-    ]
-  };
+  const graph = [
+    {
+      '@type': 'MedicalOrganization', '@id': orgId,
+      name: 'China International Hospital Alliance',
+      alternateName: ['China International Hospital Alliance', '中国国际医院联盟', 'hospitalchina.org'],
+      url: origin + '/', logo: origin + '/assets/logo.svg', image: origin + '/assets/hospital-alliance-logo.png',
+      description: 'An international medical alliance connecting China\'s top hospitals and experts to provide overseas patients with comprehensive, caring, cost-effective one-stop healthcare services.',
+      email: 'timirry@foxmail.com', address: { '@type': 'PostalAddress', addressCountry: 'CN' },
+      areaServed: { '@type': 'Place', name: 'Worldwide' }, sameAs: ['https://wa.me/timirry'],
+      ...(orgBr ? { identifier: { '@type': 'PropertyValue', name: 'Business Registration Number', value: orgBr } } : {})
+    },
+    { '@type': 'WebSite', '@id': webId, url: origin + '/', name: 'China International Hospital Alliance', inLanguage: 'en', publisher: { '@id': orgId } }
+  ];
+  for (const node of pageStructuredData(page, entity, lang, origin, canonical)) graph.push(node);
+  if (page === 'index.html' || page === 'guide.html' || page === 'process.html') {
+    const faq = faqStructuredData(lang);
+    if (faq) graph.push(faq);
+  }
+  const structuredData = { '@context': 'https://schema.org', '@graph': graph };
+
   const seoHead = `
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="${robots}">
     <meta name="theme-color" content="#0b4a8f">
     ${gscMeta}
     <meta name="description" content="${escAttr(description)}">
@@ -128,7 +143,7 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
 
   let out = html
     .replace(/<html[^>]*>/i, `<html lang="${info.hreflang}" dir="${info.dir}">`)
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escAttr(pageName)} | hospitalchina.org</title>`);
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escAttr(pageName + ' | hospitalchina.org')}</title>`);
   out = out.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, '');
   out = out.replace(/<\/head>/i, seoHead + '\n</head>');
   const i18nTag = '<script src="js/i18n.js"></script>';
@@ -136,48 +151,108 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   // Static assets must be root-absolute: localized pages live under /{lang}/,
   // so a relative "js/i18n.js" would resolve to /{lang}/js/i18n.js (an HTML
   // fallback), breaking CSS and all client-side translations. Navigation links
-  // (e.g. "hospitals.html") stay relative on purpose to preserve the language prefix.
+  // stay relative on purpose to preserve the language prefix.
   out = out.replace(/(src|href)="(css|js|assets)\//g, '$1="/$2/');
+
+  // Pre-render real content in the initial HTML for crawlers.
+  if (page === 'index.html') out = prerenderHome(out, lang);
+  else if (DETAIL_PAGES.has(page)) out = prerenderDetail(out, lang, page, entity);
   return out;
 }
 
 export function serveRobots(request, env) {
   const origin = originOf(request, env);
   return [
-    'User-agent: *', 'Allow: /', 'Disallow: /admin.html', 'Disallow: /api/',
+    'User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /admin.html', 'Disallow: /api/',
     `Sitemap: ${origin}/sitemap.xml`, ''
   ].join('\n');
 }
 
+function isIndexableDoctor(d) {
+  if (!d || d.status !== 'published') return false;
+  const sp = String(d.specialty || '').trim();
+  const spEn = String(d.specialtyEn || '').trim();
+  if (!sp || !spEn || /specialty$/i.test(spEn)) return false;
+  return !!(d.bio || d.bioEn || d.specialtyDetail || d.specialtyDetailEn);
+}
+
+function validLastmod(value) {
+  if (!value || typeof value !== 'string') return '';
+  const m = value.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : '';
+}
+
+function xmlUrl(origin, page, lang, qs, lastmod, priority, changefreq, detail) {
+  const langs = detail ? LANGS.filter(l => l.code === 'en' || l.code === 'zh') : LANGS;
+  const alts = langs.map(l =>
+    `<xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${escAttr(urlFor(origin, l.code, page, qs))}"/>`
+  ).join('');
+  const xdef = `<xhtml:link rel="alternate" hreflang="x-default" href="${escAttr(urlFor(origin, 'en', page, qs))}"/>`;
+  const mod = lastmod ? `<lastmod>${lastmod}</lastmod>` : '';
+  const freq = changefreq ? `<changefreq>${changefreq}</changefreq>` : '';
+  const pri = priority ? `<priority>${priority}</priority>` : '';
+  return `  <url><loc>${escAttr(urlFor(origin, lang, page, qs))}</loc>${mod}${freq}${pri}${alts}${xdef}</url>\n`;
+}
+
+function wrapUrlset(body) {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + '</urlset>\n';
+}
+
+const STATIC_PAGES = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
+const SITEMAP_PARTS = ['static', 'hospitals', 'news', 'specialties', 'doctors'];
+
 export function serveSitemap(request, env) {
   const origin = originOf(request, env);
-  const today = new Date().toISOString().slice(0, 10);
-  const pages = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
-  let out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
-  for (const page of pages) {
-    for (const l of LANGS) {
-      const href = l.code === 'en' ? origin + (page === 'index.html' ? '/' : '/' + page) : origin + '/' + l.code + (page === 'index.html' ? '/' : '/' + page);
-      out += `  <url><loc>${href}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${page === 'index.html' ? '1.0' : '0.8'}</priority>`;
-      for (const alt of LANGS) {
-        const ahref = alt.code === 'en' ? origin + (page === 'index.html' ? '/' : '/' + page) : origin + '/' + alt.code + (page === 'index.html' ? '/' : '/' + page);
-        out += `<xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${ahref}"/>`;
+  const body = SITEMAP_PARTS.map(p =>
+    `  <sitemap><loc>${origin}/sitemap-${p}.xml</loc></sitemap>`
+  ).join('\n');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '\n</sitemapindex>\n';
+}
+
+export function serveSitemapPart(request, env, part) {
+  const origin = originOf(request, env);
+  let body = '';
+  const detailLangs = LANGS.filter(x => x.code === 'en' || x.code === 'zh');
+
+  if (part === 'static') {
+    for (const page of STATIC_PAGES) {
+      for (const l of LANGS) {
+        body += xmlUrl(origin, page, l.code, '', '', page === 'index.html' ? '1.0' : '0.8', 'weekly', false);
       }
-      out += '</url>\n';
     }
+  } else if (part === 'hospitals') {
+    for (const h of readJSON('hospitals').filter(x => x.status === 'published')) {
+      const qs = '?id=' + encodeURIComponent(h.id);
+      const mod = validLastmod(h.updatedAt || h.createdAt);
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'hospital-detail', l.code, qs, mod, '0.8', 'monthly', true);
+      }
+    }
+  } else if (part === 'news') {
+    for (const n of readJSON('news').filter(x => x.status === 'published')) {
+      const qs = '?id=' + encodeURIComponent(n.id);
+      const mod = (n.date || '').match(/^\d{4}-\d{2}/) ? n.date + '-01' : '';
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'news-detail', l.code, qs, mod, '0.7', 'monthly', true);
+      }
+    }
+  } else if (part === 'specialties') {
+    for (const s of readJSON('specialty-rankings').filter(x => x.status === 'published')) {
+      const qs = '?id=' + encodeURIComponent(s.id);
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'specialty-detail', l.code, qs, '', '0.7', 'monthly', true);
+      }
+    }
+  } else if (part === 'doctors') {
+    for (const d of readJSON('doctors').filter(isIndexableDoctor)) {
+      const qs = '?id=' + encodeURIComponent(d.id);
+      const mod = validLastmod(d.updatedAt || d.createdAt);
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'doctor-detail', l.code, qs, mod, '0.6', 'monthly', true);
+      }
+    }
+  } else {
+    return null;
   }
-  const news = readJSON('news').filter(n => n.status === 'published');
-  for (const n of news) {
-    const enUrl = origin + '/news-detail.html?id=' + encodeURIComponent(n.id);
-    const zhUrl = origin + '/zh/news-detail.html?id=' + encodeURIComponent(n.id);
-    const mod = (n.date || '').match(/^\d{4}-\d{2}/) ? n.date + '-01' : today;
-    out += `  <url><loc>${enUrl}</loc><lastmod>${mod}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/></url>\n`;
-  }
-  const specs = readJSON('specialty-rankings').filter(s => s.status === 'published');
-  for (const s of specs) {
-    const enUrl = origin + '/specialty-detail.html?id=' + encodeURIComponent(s.id);
-    const zhUrl = origin + '/zh/specialty-detail.html?id=' + encodeURIComponent(s.id);
-    out += `  <url><loc>${enUrl}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority><xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/></url>\n`;
-  }
-  out += '</urlset>\n';
-  return out;
+  return wrapUrlset(body);
 }

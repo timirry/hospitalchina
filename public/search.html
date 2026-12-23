@@ -13,7 +13,7 @@
 
   <section class="detail-header" style="padding:40px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.search">Search</span></div>
+      <div class="breadcrumb"><a href="./">Home</a> / <span data-i18n="nav.search">Search</span></div>
       <h1 id="searchTitle">Search</h1>
       <p class="en" id="searchSubtitle"></p>
     </div>
@@ -54,7 +54,7 @@
       const hit = obj => JSON.stringify(obj).toLowerCase().includes(q);
 
       const hs = data.hospitals.filter(hit).slice(0,20);
-      if(hs.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'医院':'Hospitals'} (${hs.length})</h2><div class="rank-list">${hs.map(h=>`<a href="hospital-detail.html?id=${h.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${localField(h,'name')}</strong><span class="text-muted" style="font-size:12px">${h.nameEn||''} · ${ZH()?h.city:h.cityEn}</span></div></a>`).join('')}</div></div>`);
+      if(hs.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'医院':'Hospitals'} (${hs.length})</h2><div class="rank-list">${hs.map(h=>`<a href="hospital-detail?id=${h.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${localField(h,'name')}</strong><span class="text-muted" style="font-size:12px">${h.nameEn||''} · ${ZH()?h.city:h.cityEn}</span></div></a>`).join('')}</div></div>`);
 
       const ds = data.doctors.filter(hit).slice(0,20);
       if(ds.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'医生':'Doctors'} (${ds.length})</h2><div class="rank-list">${ds.map(d=>`<div class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${d.name}</strong> <span class="text-muted" style="font-size:12px">${d.titleEn||d.title}</span><span class="text-muted" style="font-size:12px">${L(d.specialty,d.specialtyEn)}</span></div></div>`).join('')}</div></div>`);
@@ -63,10 +63,10 @@
       if(deps.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'科室':'Specialties'} (${deps.length})</h2><div class="rank-list">${deps.map(d=>`<div class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${localField(d,'name')}</strong> <span class="text-muted" style="font-size:12px">${d.nameEn||''}</span></div></div>`).join('')}</div></div>`);
 
       const sps = data.specialties.filter(hit).slice(0,20);
-      if(sps.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'科室排名':'Specialty Rankings'} (${sps.length})</h2><div class="rank-list">${sps.map(s=>`<a href="specialty-detail.html?id=${s.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${ZH()?s.name:(s.nameEn||s.name)}</strong> <span class="text-muted" style="font-size:12px">${(s.hospitals||[]).length} ${ZH()?'家医院排名':'hospitals'} · ${ZH()?s.category:(s.categoryEn||s.category)}</span></div></a>`).join('')}</div></div>`);
+      if(sps.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'科室排名':'Specialty Rankings'} (${sps.length})</h2><div class="rank-list">${sps.map(s=>`<a href="specialty-detail?id=${s.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${ZH()?s.name:(s.nameEn||s.name)}</strong> <span class="text-muted" style="font-size:12px">${(s.hospitals||[]).length} ${ZH()?'家医院排名':'hospitals'} · ${ZH()?s.category:(s.categoryEn||s.category)}</span></div></a>`).join('')}</div></div>`);
 
       const ns = data.news.filter(hit).slice(0,20);
-      if(ns.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'新闻':'News'} (${ns.length})</h2><div class="rank-list">${ns.map(n=>`<a href="news-detail.html?id=${n.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${L(n.title,n.titleEn)}</strong><span class="text-muted" style="font-size:12px">${n.source} · ${n.date}</span></div></a>`).join('')}</div></div>`);
+      if(ns.length) sections.push(`<div class="panel" style="margin-bottom:20px"><h2 style="font-size:18px;color:var(--primary)">${ZH()?'新闻':'News'} (${ns.length})</h2><div class="rank-list">${ns.map(n=>`<a href="news-detail?id=${n.id}" class="rank-item" style="padding:10px 14px"><div class="rank-info"><strong>${L(n.title,n.titleEn)}</strong><span class="text-muted" style="font-size:12px">${n.source} · ${n.date}</span></div></a>`).join('')}</div></div>`);
 
       const total = hs.length+ds.length+deps.length+sps.length+ns.length;
       box.innerHTML = total ? `<p class="text-muted" style="margin-bottom:16px">${ZH()?'找到':'Found'} ${total} ${ZH()?'条相关结果':'results'} · "${q}"</p>` + sections.join('') : `<div class="empty">${t('common.noResults')}</div>`;

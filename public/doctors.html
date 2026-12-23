@@ -18,7 +18,7 @@
   <div id="headerMount"></div>
   <section class="detail-header" style="padding:40px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.doctors">Top Doctors</span></div>
+      <div class="breadcrumb"><a href="./" data-i18n="nav.home">Home</a> / <span data-i18n="nav.doctors">Top Doctors</span></div>
       <h1 data-i18n="doctors.title">Top Doctor Rankings</h1>
       <p class="en" data-i18n="doctors.sub">Composite ranking based on specialty reputation, clinical experience and patient ratings</p>
     </div>
@@ -140,8 +140,9 @@
         <div class="detail-section"><h3>${currentLang === 'zh' ? '学术成就' : 'Achievements'}</h3><p style="font-size:13px;color:var(--text-muted)">${L(d.achievements, d.achievementsEn)}</p></div>
         <div class="alert alert-success" style="font-size:13px">${currentLang === 'zh' ? '预约提示：' : 'Booking: '}${L(d.consultation, d.consultationEn)}</div>
         <div class="modal-actions">
-          <a href="hospital-detail.html?id=${h?.id}" class="btn btn-outline btn-sm">${currentLang === 'zh' ? '查看医院' : 'View Hospital'}</a>
-          <a href="guide.html#consult" class="btn btn-primary btn-sm">${currentLang === 'zh' ? '咨询预约' : 'Request Consultation'}</a>
+          <a href="doctor-detail?id=${encodeURIComponent(d.id)}" class="btn btn-outline btn-sm">${currentLang === 'zh' ? '医生详情页' : 'Full Profile'}</a>
+          <a href="hospital-detail?id=${h?.id}" class="btn btn-outline btn-sm">${currentLang === 'zh' ? '查看医院' : 'View Hospital'}</a>
+          <a href="guide#consult" class="btn btn-primary btn-sm">${currentLang === 'zh' ? '咨询预约' : 'Request Consultation'}</a>
         </div>`;
       document.getElementById('docModal').classList.add('open');
     }

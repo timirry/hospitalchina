@@ -1,7 +1,7 @@
 // Global middleware: inject server-side SEO into every HTML page and serve
 // dynamic sitemap/robots. Static assets pass through untouched.
 import { LANG_CODES } from './_lib/i18n-data.js';
-import { injectSEO, serveRobots, serveSitemap } from './_lib/seo.js';
+import { injectSEO, serveRobots, serveSitemap, serveSitemapPart } from './_lib/seo.js';
 
 const HTML_TYPE = 'text/html';
 
@@ -26,11 +26,20 @@ export async function onRequest(context) {
       headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
     });
   }
-  // Dynamic sitemap.xml
+  // Dynamic sitemap index and sub-sitemaps
   if (pathname === '/sitemap.xml') {
     return new Response(serveSitemap(request, env), {
       headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
     });
+  }
+  const sitemapPart = pathname.match(/^\/sitemap-(static|hospitals|news|specialties|doctors)\.xml$/);
+  if (sitemapPart) {
+    const xml = serveSitemapPart(request, env, sitemapPart[1]);
+    if (xml) {
+      return new Response(xml, {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
+      });
+    }
   }
   // API routes have their own function.
   if (pathname.startsWith('/api/')) return next();

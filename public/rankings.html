@@ -13,7 +13,7 @@
 
   <section class="detail-header" style="padding:44px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav.rankings">Hospital Rankings</span></div>
+      <div class="breadcrumb"><a href="./">Home</a> / <span data-i18n="nav.rankings">Hospital Rankings</span></div>
       <h1 id="rankTitle"></h1>
       <p class="en" id="rankSubtitle"></p>
     </div>
@@ -22,7 +22,7 @@
   <section class="section">
     <div class="alert alert-error" style="max-width:900px;margin:0 auto 24px" id="rankDisclaimer"></div>
     <div style="max-width:900px;margin:0 auto 20px;text-align:center">
-      <a href="specialty-rankings.html" class="btn btn-outline" id="toSpecialtyBtn" data-i18n="nav.specialtyRankings">Specialty Rankings →</a>
+      <a href="specialty-rankings" class="btn btn-outline" id="toSpecialtyBtn" data-i18n="nav.specialtyRankings">Specialty Rankings →</a>
     </div>
     <div class="search-box" style="margin-bottom:24px">
       <input type="text" id="rankSearch" data-i18n-ph="search.placeholder" placeholder="Search hospital, city, specialty..." oninput="renderHospitalRank()">
@@ -62,7 +62,7 @@
       });
       list = list.slice(0, 100);
       document.getElementById('hospitalRankList').innerHTML = list.length ? list.map((h,i)=>`
-        <a href="hospital-detail.html?id=${h.id}" class="rank-item">
+        <a href="hospital-detail?id=${h.id}" class="rank-item">
           <span class="rank-num ${i<3?'top':''}">${i+1}</span>
           <div class="rank-info">
             <strong>${localField(h,'name')}</strong>

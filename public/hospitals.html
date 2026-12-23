@@ -9,7 +9,7 @@
   <div id="headerMount"></div>
   <section class="detail-header" style="padding:40px 20px">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.hospitals">Hospitals</span></div>
+      <div class="breadcrumb"><a href="./" data-i18n="nav.home">Home</a> / <span data-i18n="nav.hospitals">Hospitals</span></div>
       <h1 data-i18n="hospitals.title">International Hospitals in China</h1>
       <p class="en" data-i18n="hospitals.sub">Browse hospitals providing international medical services across China</p>
     </div>
@@ -36,7 +36,7 @@
   <script>
     function card(h) {
       const photo = (h.photos && h.photos[0]) ? `<img src="${h.photos[0]}" alt="${localField(h,'name')}" style="width:100%;height:100%;object-fit:cover">` : `${h.emoji || '🏥'}`;
-      return `<a href="hospital-detail.html?id=${h.id}" class="card">
+      return `<a href="hospital-detail?id=${h.id}" class="card">
         <div class="card-banner" style="background:linear-gradient(135deg,${h.color},${h.color}bb);padding:0">${photo}
           <span class="rank-badge" style="background:${h.color}">★</span></div>
         <div class="card-body">

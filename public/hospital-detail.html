@@ -25,7 +25,7 @@
   <div id="headerMount"></div>
   <section class="detail-header">
     <div class="detail-header-inner">
-      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <a href="hospitals.html" data-i18n="nav.hospitals">Hospitals</a> / <span id="crumbName"></span></div>
+      <div class="breadcrumb"><a href="./" data-i18n="nav.home">Home</a> / <a href="hospitals" data-i18n="nav.hospitals">Hospitals</a> / <span id="crumbName"></span></div>
       <h1 id="hName"></h1>
       <p class="en" id="hNameEn"></p>
       <div class="tags" id="hTags"></div>
@@ -53,7 +53,7 @@
         <div id="tipsPanel" class="alert alert-success mt-20" style="font-size:12.5px;line-height:1.7"></div>
         <div style="margin-top:20px;display:grid;gap:10px">
           <button class="btn btn-primary" onclick="toggleChat()" data-i18n="hero.ai">Ask AI Assistant</button>
-          <a href="guide.html#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>
+          <a href="guide#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>
         </div>
       </div>
       <div class="panel">
@@ -124,7 +124,7 @@
         const photo = d.photo ? `<img class="doctor-photo" src="${d.photo}" alt="${d.name}">` : `<div class="doctor-photo-ph">${d.name.charAt(0)}</div>`;
         return `<div class="doctor-mini">${photo}
           <div style="flex:1;min-width:0">
-            <div><strong>${d.name}</strong> <span class="text-muted" style="font-size:12px">${d.titleEn || d.title}</span></div>
+            <div><a href="doctor-detail?id=${encodeURIComponent(d.id)}" style="color:var(--primary)"><strong>${d.name}</strong></a> <span class="text-muted" style="font-size:12px">${d.titleEn || d.title}</span></div>
             <div style="font-size:12.5px;color:var(--text)">${localText(d.specialty, d.specialtyEn)}</div>
             <div class="photo-note">${d.photoNote || ''}</div>
           </div>
@@ -132,7 +132,7 @@
         </div>`;
       }).join('') : `<div class="empty">${t('common.noResults')}</div>`;
       if (hdAll.length > 12) {
-        document.getElementById('hDoctors').innerHTML += `<div class="text-center mt-10"><a href="doctors.html" class="btn btn-outline btn-sm">${currentLang === 'zh' ? `查看全部 ${hdAll.length} 位医生 →` : `View all ${hdAll.length} doctors →`}</a></div>`;
+        document.getElementById('hDoctors').innerHTML += `<div class="text-center mt-10"><a href="doctors" class="btn btn-outline btn-sm">${currentLang === 'zh' ? `查看全部 ${hdAll.length} 位医生 →` : `View all ${hdAll.length} doctors →`}</a></div>`;
       }
 
       const rs = reviews.filter(r => r.hospitalId === h.id && r.status === 'approved');

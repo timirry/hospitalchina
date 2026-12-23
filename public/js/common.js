@@ -17,7 +17,7 @@ function renderHeader(active) {
   return `
   <header class="site-header">
     <div class="header-inner">
-      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="hospitalchina.org"></a>
+      <a href="./" class="brand"><img src="assets/logo.svg" alt="hospitalchina.org"></a>
       <nav class="main-nav" id="mainNav">${links}</nav>
       <div class="header-actions">
         <div class="lang-switch">
@@ -25,7 +25,7 @@ function renderHeader(active) {
             ${LANGS.map(l => `<option value="${l.code}" ${currentLang === l.code ? 'selected' : ''}>${l.label}</option>`).join('')}
           </select>
         </div>
-        <a href="guide.html#consult" class="btn btn-primary btn-sm" data-i18n="nav.consult">${t('nav.consult')}</a>
+        <a href="guide#consult" class="btn btn-primary btn-sm" data-i18n="nav.consult">${t('nav.consult')}</a>
         <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
       </div>
     </div>
@@ -43,27 +43,27 @@ function renderFooter() {
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.platform">${t('footer.platform')}</h4>
-          <a href="hospitals.html" data-i18n="nav.hospitals">${t('nav.hospitals')}</a>
-          <a href="departments.html" data-i18n="nav.departments">${t('nav.departments')}</a>
-          <a href="doctors.html" data-i18n="nav.doctors">${t('nav.doctors')}</a>
-          <a href="rankings.html" data-i18n="nav.rankings">${t('nav.rankings')}</a>
-          <a href="specialty-rankings.html" data-i18n="nav.specialtyRankings">${t('nav.specialtyRankings')}</a>
+          <a href="hospitals" data-i18n="nav.hospitals">${t('nav.hospitals')}</a>
+          <a href="departments" data-i18n="nav.departments">${t('nav.departments')}</a>
+          <a href="doctors" data-i18n="nav.doctors">${t('nav.doctors')}</a>
+          <a href="rankings" data-i18n="nav.rankings">${t('nav.rankings')}</a>
+          <a href="specialty-rankings" data-i18n="nav.specialtyRankings">${t('nav.specialtyRankings')}</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.resources">${t('footer.resources')}</h4>
-          <a href="news.html" data-i18n="nav.news">${t('nav.news')}</a>
-          <a href="prices.html" data-i18n="nav.prices">${t('nav.prices')}</a>
-          <a href="search.html" data-i18n="nav.search">${t('nav.search')}</a>
-          <a href="process.html" data-i18n="nav.process">${t('nav.process')}</a>
-          <a href="guide.html" data-i18n="nav.guide">${t('nav.guide')}</a>
-          <a href="guide.html#consult">${currentLang === 'zh' ? '咨询申请' : 'Consultation Request'}</a>
-          <a href="ai-chat.html" data-i18n="hero.ai">${t('hero.ai')}</a>
+          <a href="news" data-i18n="nav.news">${t('nav.news')}</a>
+          <a href="prices" data-i18n="nav.prices">${t('nav.prices')}</a>
+          <a href="search" data-i18n="nav.search">${t('nav.search')}</a>
+          <a href="process" data-i18n="nav.process">${t('nav.process')}</a>
+          <a href="guide" data-i18n="nav.guide">${t('nav.guide')}</a>
+          <a href="guide#consult">${currentLang === 'zh' ? '咨询申请' : 'Consultation Request'}</a>
+          <a href="ai-chat" data-i18n="hero.ai">${t('hero.ai')}</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.legal">${t('footer.legal')}</h4>
-          <a href="about.html#disclaimer" data-i18n="footer.disclaimerTitle">${t('footer.disclaimerTitle')}</a>
-          <a href="about.html#privacy" data-i18n="footer.privacy">${t('footer.privacy')}</a>
-          <a href="about.html#terms" data-i18n="footer.terms">${t('footer.terms')}</a>
+          <a href="about#disclaimer" data-i18n="footer.disclaimerTitle">${t('footer.disclaimerTitle')}</a>
+          <a href="about#privacy" data-i18n="footer.privacy">${t('footer.privacy')}</a>
+          <a href="about#terms" data-i18n="footer.terms">${t('footer.terms')}</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.contact">${t('footer.contact')}</h4>
