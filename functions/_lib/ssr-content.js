@@ -136,8 +136,10 @@ function relatedLinksHtml(page, entity, lang) {
   ].join(' ').toLowerCase();
   const rankedHospitals = (entity.hospitals || []).map(x => x.hospitalId || x.id).filter(Boolean);
   if (ownHospital) rankedHospitals.push(ownHospital.id);
+  const ownHospitalId = page === 'hospital-detail.html' ? entity.id : '';
+  const ownDoctorId = page === 'doctor-detail.html' ? entity.id : '';
 
-  const foundH = hospitals.map(h => {
+  const foundH = hospitals.filter(h => h.id !== ownHospitalId).map(h => {
     let score = 0;
     for (const n of [h.name, h.nameEn, h.city, h.cityEn].filter(Boolean)) {
       const s = n.toLowerCase();
@@ -147,7 +149,7 @@ function relatedLinksHtml(page, entity, lang) {
     if (h.featured) score += 0.5;
     return { h, score };
   }).filter(x => x.score > 1).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.h);
-  for (const h of hospitals.filter(x => x.featured && !foundH.includes(x))) {
+  for (const h of hospitals.filter(x => x.featured && x.id !== ownHospitalId && !foundH.includes(x))) {
     if (foundH.length >= 3) break;
     foundH.push(h);
   }
@@ -156,7 +158,7 @@ function relatedLinksHtml(page, entity, lang) {
     localField(entity, 'name', lang), localField(entity, 'nameEn', lang),
     ...(entity.tags || [])
   ].filter(Boolean).map(s => s.toLowerCase());
-  const foundD = doctors.filter(d => d.id !== (page === 'doctor-detail.html' ? entity.id : '')).map(d => {
+  const foundD = doctors.filter(d => d.id !== ownDoctorId).map(d => {
     let score = 0;
     const text = [d.specialty, d.specialtyEn, d.departmentId].filter(Boolean).join(' ').toLowerCase();
     for (const kw of spTokens) if (kw.length >= 2 && text.includes(kw)) score += 3;
@@ -166,7 +168,7 @@ function relatedLinksHtml(page, entity, lang) {
   }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || (b.d.score || 0) - (a.d.score || 0)).slice(0, 3).map(x => x.d);
   for (const d of doctors.slice().sort((a, b) => (b.score || 0) - (a.score || 0))) {
     if (foundD.length >= 3) break;
-    if (d.id !== entity.id && !foundD.includes(d)) foundD.push(d);
+    if (d.id !== ownDoctorId && !foundD.includes(d)) foundD.push(d);
   }
 
   const hLinks = foundH.map(h => `<a href="hospital-detail?id=${esc(h.id)}" class="card" style="display:block"><div class="card-body">
