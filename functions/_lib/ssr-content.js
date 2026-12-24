@@ -121,6 +121,74 @@ function replaceOnce(html, needle, replacement) {
   return html.includes(needle) ? html.replace(needle, replacement) : html;
 }
 
+// Contextual internal links from high-impression news/specialty pages to
+// hospital and doctor detail pages (the pages that drive consultations).
+function relatedLinksHtml(page, entity, lang) {
+  if (!['news-detail.html', 'specialty-detail.html', 'hospital-detail.html', 'doctor-detail.html'].includes(page)) return '';
+  const hospitals = readJSON('hospitals').filter(h => h.status === 'published');
+  const doctors = readJSON('doctors').filter(d => d.status === 'published');
+  const ownHospital = page === 'doctor-detail.html' ? hospitals.find(h => h.id === entity.hospitalId) : null;
+  const corpus = [
+    localField(entity, 'title', lang), localField(entity, 'name', lang),
+    localField(entity, 'nameEn', lang), localField(entity, 'summary', lang),
+    localField(entity, 'intro', lang), localField(ownHospital, 'name', lang),
+    localField(ownHospital, 'nameEn', lang), ...(entity.tags || [])
+  ].join(' ').toLowerCase();
+  const rankedHospitals = (entity.hospitals || []).map(x => x.hospitalId || x.id).filter(Boolean);
+  if (ownHospital) rankedHospitals.push(ownHospital.id);
+
+  const foundH = hospitals.map(h => {
+    let score = 0;
+    for (const n of [h.name, h.nameEn, h.city, h.cityEn].filter(Boolean)) {
+      const s = n.toLowerCase();
+      if (s.length >= 2 && corpus.includes(s)) score += 3;
+    }
+    if (rankedHospitals.includes(h.id)) score += 4;
+    if (h.featured) score += 0.5;
+    return { h, score };
+  }).filter(x => x.score > 1).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.h);
+  for (const h of hospitals.filter(x => x.featured && !foundH.includes(x))) {
+    if (foundH.length >= 3) break;
+    foundH.push(h);
+  }
+
+  const spTokens = [
+    localField(entity, 'name', lang), localField(entity, 'nameEn', lang),
+    ...(entity.tags || [])
+  ].filter(Boolean).map(s => s.toLowerCase());
+  const foundD = doctors.filter(d => d.id !== (page === 'doctor-detail.html' ? entity.id : '')).map(d => {
+    let score = 0;
+    const text = [d.specialty, d.specialtyEn, d.departmentId].filter(Boolean).join(' ').toLowerCase();
+    for (const kw of spTokens) if (kw.length >= 2 && text.includes(kw)) score += 3;
+    if (foundH.some(h => h.id === d.hospitalId)) score += 2;
+    if (rankedHospitals.includes(d.hospitalId)) score += 1;
+    return { d, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || (b.d.score || 0) - (a.d.score || 0)).slice(0, 3).map(x => x.d);
+  for (const d of doctors.slice().sort((a, b) => (b.score || 0) - (a.score || 0))) {
+    if (foundD.length >= 3) break;
+    if (d.id !== entity.id && !foundD.includes(d)) foundD.push(d);
+  }
+
+  const hLinks = foundH.map(h => `<a href="hospital-detail?id=${esc(h.id)}" class="card" style="display:block"><div class="card-body">
+      <span class="tag tag-green">${esc(localField(h, 'city', lang))}</span>
+      <h3 style="font-size:15px;line-height:1.5;margin:8px 0 4px;color:var(--primary)">${esc(localField(h, 'name', lang))}</h3>
+      <p class="text-muted" style="font-size:12px;margin:0">${esc(truncate(localField(h, 'intro', lang), 70))}</p>
+    </div></a>`).join('');
+  const dLinks = foundD.map(d => `<a href="doctor-detail?id=${esc(d.id)}" class="card" style="display:block"><div class="card-body">
+      <span class="tag tag-outline">${esc(truncate(localField(d, 'specialty', lang), 40))}</span>
+      <h3 style="font-size:15px;line-height:1.5;margin:8px 0 4px;color:var(--primary)">${esc(d.name)}</h3>
+      <p class="text-muted" style="font-size:12px;margin:0">${esc(localField(hospitals.find(h => h.id === d.hospitalId), 'name', lang))}</p>
+    </div></a>`).join('');
+  const zh = lang === 'zh';
+  return `<section class="section-sm" style="background:#f1f6fc" id="relatedEntities">
+    <div class="section">
+      <h2 class="section-title">${zh ? '相关医院与专家' : 'Related Hospitals & Specialists'}</h2>
+      <div class="grid grid-3" style="margin-bottom:18px">${hLinks}</div>
+      <div class="grid grid-3">${dLinks}</div>
+    </div>
+  </section>\n  `;
+}
+
 export function prerenderHome(html, lang) {
   const hospitals = readJSON('hospitals').filter(h => h.status === 'published' && h.featured).slice(0, 6);
   const docs = readJSON('doctors').filter(d => d.status === 'published').sort((a, b) => b.score - a.score).slice(0, 4);
@@ -232,6 +300,8 @@ export function prerenderDetail(html, lang, page, entity) {
     out = replaceOnce(out, '<div class="tags" id="docTags"></div>',
       `<div class="tags" id="docTags">${hospital ? `<a href="hospital-detail?id=${encodeURIComponent(hospital.id)}" class="tag tag-green">${esc(localField(hospital, 'name', lang))}</a>` : ''}<span class="tag tag-outline">${esc(sp)}</span><span class="tag tag-warn">Score ${esc(entity.score)}</span></div>`);
   }
+  const links = relatedLinksHtml(page, entity, lang);
+  if (links) out = replaceOnce(out, '<div id="footerMount"></div>', links + '<div id="footerMount"></div>');
   return out;
 }
 
@@ -258,13 +328,19 @@ export function pageStructuredData(page, entity, lang, origin, canonical) {
       availableLanguage: entity.languages || undefined
     });
   } else if (page === 'news-detail.html') {
+    const isoDate = (String(entity.date || '').match(/^(\d{4})(?:-(\d{2}))?/) || [])
+      .slice(1).filter(Boolean).join('-');
+    const published = isoDate ? (isoDate.length === 4 ? isoDate + '-01-01' : isoDate + '-01') : undefined;
     nodes.push({
       '@type': 'Article', '@id': canonical + '#article',
-      headline: title, description: truncate(localField(entity, 'summary', lang), 300),
-      datePublished: entity.date || undefined,
+      headline: title.slice(0, 110), description: truncate(localField(entity, 'summary', lang), 300),
+      image: [entity.image || origin + '/assets/hospital-alliance-logo.png'],
+      datePublished: published, dateModified: published,
       inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+      author: { '@type': 'Organization', name: 'China International Hospital Alliance', url: origin + '/' },
       publisher: { '@id': origin + '/#organization' },
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      articleSection: entity.category || undefined,
       keywords: (entity.tags || []).join(', ') || undefined
     });
   } else if (page === 'doctor-detail.html') {

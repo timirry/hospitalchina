@@ -118,6 +118,10 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   }
   const structuredData = { '@context': 'https://schema.org', '@graph': graph };
 
+  // Chinese detail titles stay compact so mobile SERP snippets are not truncated.
+  const titleSuffix = (lang === 'zh' && DETAIL_PAGES.has(page)) ? '' : ' | hospitalchina.org';
+  const fullTitle = pageName + titleSuffix;
+
   const seoHead = `
     <meta name="robots" content="${robots}">
     <meta name="theme-color" content="#0b4a8f">
@@ -127,12 +131,12 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
     <meta property="og:locale" content="${info.locale}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="China International Hospital Alliance">
-    <meta property="og:title" content="${escAttr(pageName + ' | hospitalchina.org')}">
+    <meta property="og:title" content="${escAttr(fullTitle)}">
     <meta property="og:description" content="${escAttr(description)}">
     <meta property="og:url" content="${escAttr(canonical)}">
     <meta property="og:image" content="${origin}/assets/hospital-alliance-logo.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${escAttr(pageName + ' | hospitalchina.org')}">
+    <meta name="twitter:title" content="${escAttr(fullTitle)}">
     <meta name="twitter:description" content="${escAttr(description)}">
     <meta name="twitter:image" content="${origin}/assets/hospital-alliance-logo.png">
     <link rel="canonical" href="${escAttr(canonical)}">
@@ -143,7 +147,7 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
 
   let out = html
     .replace(/<html[^>]*>/i, `<html lang="${info.hreflang}" dir="${info.dir}">`)
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escAttr(pageName + ' | hospitalchina.org')}</title>`);
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escAttr(fullTitle)}</title>`);
   out = out.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, '');
   out = out.replace(/<\/head>/i, seoHead + '\n</head>');
   const i18nTag = '<script src="js/i18n.js"></script>';

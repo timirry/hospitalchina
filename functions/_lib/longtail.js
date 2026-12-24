@@ -44,10 +44,11 @@ function specialtyMeta(sp, lang) {
       `international patients ${name.toLowerCase()} treatment China`
     ].filter(Boolean);
   } else {
-    title = `${name}医院排名${year}：中国前${count}强 | hospitalchina.org`;
-    description = clean(sp.intro || sp.introEn).slice(0, 150) +
+    // Mobile SERP truncates long titles — lead with the specialty, rank year and #1 hospital.
+    title = topName ? `${name}医院排名${year}：${topName}等前${count}强` : `${name}医院排名${year}：中国前${count}强`;
+    description = clean(sp.intro || sp.introEn).slice(0, 110) +
       ` 依据${year}复旦专科声誉排行榜，对比中国${name}排名前${count}的医院。` +
-      (topName ? ` 榜首：${topName}。` : '');
+      (topName ? ` 榜首：${topName}。` : '') + ' 附国际患者预约与就诊指南。';
     keywords = [
       `${name}医院排名`,
       `中国${name}医院排名${year}`,
@@ -78,9 +79,15 @@ function newsMeta(article, lang) {
        ...tags.map(t => `${t} China`)].filter(Boolean)
     : [base, `${category}中国`, `来华就医新闻`, `国际患者中国医疗`, ...tags].filter(Boolean);
 
+  // Chinese detail titles omit the brand suffix to avoid mobile SERP truncation.
+  const source = clean(article.source || '');
+  const date = clean(article.date || '');
+  const metaLine = en
+    ? (source || date ? ` | Source: ${[source, date].filter(Boolean).join(', ')}` : '') + ' | International patient guide'
+    : (source || date ? ` · 来源：${[source, date].filter(Boolean).join(' ')}` : '') + ' · 国际患者来华就医参考';
   return {
-    title: title + ' | hospitalchina.org',
-    description: summary.slice(0, 180),
+    title: en ? title + ' | hospitalchina.org' : title,
+    description: (summary.slice(0, 130) + metaLine).slice(0, 180),
     keywords: [...new Set(keywords)].join(', ')
   };
 }
