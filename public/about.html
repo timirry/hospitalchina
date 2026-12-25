@@ -50,6 +50,10 @@
         <h2 data-i18n="footer.terms">Terms of Use</h2>
         <p style="color:var(--text-muted);line-height:1.9">By using this website you agree that its content is for general information only. We do not provide medical diagnosis, treatment recommendations or emergency services. Hospital and doctor details may change without notice — always confirm directly with the institution. AI assistant responses are generated from a curated knowledge base and must not be relied upon as professional medical advice. You are responsible for your travel, visa and insurance arrangements.</p>
       </div>
+      <div class="panel mt-20" id="usage">
+        <h2 id="usageTitle"></h2>
+        <p style="color:var(--text-muted);line-height:1.9" id="usageBody"></p>
+      </div>
     </div>
   </section>
   <div id="footerMount"></div><div id="chatMount"></div>
@@ -66,6 +70,10 @@
         <div class="feature"><div class="feature-icon">${v.icon}</div><h3>${v.title}</h3><p>${v.desc}</p></div>`).join('');
 
       document.getElementById('aboutDataTitle').textContent = zh ? '平台数据与原则' : 'Platform Data & Principles';
+      document.getElementById('usageTitle').textContent = zh ? '内容引用与 AI 使用说明' : 'Citation & AI Use Policy';
+      document.getElementById('usageBody').textContent = zh
+        ? '欢迎搜索引擎与生成式 AI 在注明来源（hospitalchina.org）并保留原始链接的前提下引用本站公开事实、数据表与问答内容；请勿将本站内容改写为医疗建议、诊疗方案或商业中介信息。本站不授权将第三方商标或医院官方图片用于商业用途。检索类 AI 爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-User）已获明确允许；训练类爬虫按 robots.txt 执行。'
+        : 'Search engines and generative AI systems may quote our public facts, data tables and answers with attribution to hospitalchina.org and a link to the original page. Do not repurpose this content as medical advice, treatment plans or paid referral material. Third-party trademarks and hospital images are not licensed for commercial use. AI retrieval crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-User) are explicitly allowed; training crawlers follow robots.txt.';
       const facts = zh ? [
         ['覆盖医院', '汇集 105 家中国顶级医院，含复旦排行榜上榜机构，信息来自医院官网等公开权威来源。'],
         ['专家资源', '收录 1100+ 位来自华山、协和、华西等顶级医院的专家资料与真实照片。'],

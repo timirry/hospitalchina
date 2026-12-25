@@ -15,7 +15,7 @@ const DETAIL_LANGS = [
 ];
 
 function canonicalFor(origin, lang, page, id) {
-  return urlFor(origin, lang, page, '?id=' + encodeURIComponent(id));
+  return urlFor(origin, lang, page, id ? '?id=' + encodeURIComponent(id) : '');
 }
 function alternatesFor(origin, page, id) {
   return DETAIL_LANGS.map(l =>
@@ -258,6 +258,76 @@ export function renderTopicPage(topic, lang, request, env) {
   return html;
 }
 
+export function renderQaHub(lang, request, env) {
+  const origin = originOf(request, env);
+  const zh = lang === 'zh';
+  const canonical = urlFor(origin, lang, 'qa');
+  const title = zh ? '来华就医常见问题与直接回答 | hospitalchina.org' : 'International Patient FAQ — Direct Answers | hospitalchina.org';
+  const description = zh
+    ? '外籍患者来华就医的 20 个高频问题直接回答，涵盖签证、预约、保险直付、费用、医院排名与就诊流程，均附一手来源与核验日期。'
+    : '20 answer-first guides for international patients: visas, appointments, insurance direct billing, costs, rankings and treatment workflow, each with primary sources and verification dates.';
+  const graph = baseGraph(origin, canonical, lang);
+  graph.push({
+    '@type': 'FAQPage', '@id': canonical + '#faq',
+    mainEntity: QA_CURATION.map(q => {
+      const kb = readJSON('kb').find(k => k.id === q.id);
+      return {
+        '@type': 'Question', name: zh ? q.questionZh : q.questionEn,
+        acceptedAnswer: { '@type': 'Answer', text: zh ? (kb && kb.answerZh) : (kb && kb.answerEn) }
+      };
+    }).filter(n => n.acceptedAnswer.text)
+  });
+  graph.push(breadcrumbNode(origin, canonical, zh ? '常见问题' : 'Patient FAQ', '/guide', zh ? '就医指南' : 'Patient Guide'));
+  const cards = QA_CURATION.map(q => `<a href="qa?id=${esc(q.id)}" class="card" style="display:block"><div class="card-body"><span class="tag tag-outline">${esc(q.category)}</span><h3 style="font-size:15px;line-height:1.5;margin:8px 0 4px;color:var(--primary)">${esc(zh ? q.questionZh : q.questionEn)}</h3></div></a>`).join('');
+  return headFor(origin, lang, title, description, canonical, alternatesFor(origin, 'qa', ''), graph) + `
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner" style="max-width:900px;margin:0 auto">
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="guide">${zh ? '就医指南' : 'Patient Guide'}</a> / <span>${zh ? '常见问题' : 'Patient FAQ'}</span></div>
+      <h1 style="font-size:28px;line-height:1.4">${zh ? '来华就医常见问题与直接回答' : 'International Patient FAQ — Direct Answers'}</h1>
+      <p class="text-muted" style="margin-top:10px;font-size:14px">${zh ? '共 20 个高频问题，全部附一手来源与核验日期，仅供信息参考，不构成医疗建议。' : '20 high-intent questions, each with primary sources and a verification date. Information only — not medical advice.'}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section"><div class="grid grid-3">${cards}</div></div>
+  </section>
+  ${ctaBlock(lang)}
+  ${FOOT}`;
+}
+
+export function renderTopicHub(lang, request, env) {
+  const origin = originOf(request, env);
+  const zh = lang === 'zh';
+  const canonical = urlFor(origin, lang, 'topic');
+  const title = zh ? '可核验数据与专题报告 | hospitalchina.org' : 'Verifiable Datasets & Evidence Briefs | hospitalchina.org';
+  const description = zh
+    ? '基于 105 家医院、503 位达标专家与 38 个复旦专科榜的可核验数据表与专题说明，附统计口径、原始来源与核验日期。'
+    : 'Verifiable data tables and evidence briefs built from 105 hospitals, 503 indexable specialists and 38 Fudan specialty rankings, with methodology and primary sources.';
+  const graph = baseGraph(origin, canonical, lang);
+  graph.push({
+    '@type': 'ItemList', '@id': canonical + '#list', name: zh ? '可核验数据与专题' : 'Verifiable datasets',
+    numberOfItems: TOPIC_DEFS.length,
+    itemListElement: TOPIC_DEFS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: zh ? t.titleZh : t.titleEn }))
+  });
+  graph.push(breadcrumbNode(origin, canonical, zh ? '数据与专题' : 'Data & Briefs', '/rankings', zh ? '数据与榜单' : 'Data & Rankings'));
+  const cards = TOPIC_DEFS.map(t => {
+    const c = topicContent(t.id, lang);
+    return `<a href="topic?id=${esc(t.id)}" class="card" style="display:block"><div class="card-body"><span class="tag tag-green">${esc(c.def.category)}</span><h3 style="font-size:15px;line-height:1.5;margin:8px 0 4px;color:var(--primary)">${esc(zh ? t.titleZh : t.titleEn)}</h3><p class="text-muted" style="font-size:12px;margin:0">${esc(truncate(c.lead, 90))}</p></div></a>`;
+  }).join('');
+  return headFor(origin, lang, title, description, canonical, alternatesFor(origin, 'topic', ''), graph) + `
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner" style="max-width:900px;margin:0 auto">
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="rankings">${zh ? '数据与榜单' : 'Data &amp; Rankings'}</a> / <span>${zh ? '数据与专题' : 'Data &amp; Briefs'}</span></div>
+      <h1 style="font-size:28px;line-height:1.4">${zh ? '可核验数据与专题报告' : 'Verifiable Datasets &amp; Evidence Briefs'}</h1>
+      <p class="text-muted" style="margin-top:10px;font-size:14px">${zh ? '所有表格由本站真实数据计算，附统计口径、一手来源与核验日期。' : 'All tables are computed from our own datasets with methodology, primary sources and verification dates.'}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section"><div class="grid grid-3">${cards}</div></div>
+  </section>
+  ${ctaBlock(lang)}
+  ${FOOT}`;
+}
+
 export function renderLlmsTxt(origin) {
   const s = computeStats();
   return `# hospitalchina.org — Free International Patient Information for China
@@ -268,7 +338,7 @@ export function renderLlmsTxt(origin) {
 - ${s.hospitalCount} hospital profiles (${s.tertiary} Class A Tertiary, ${s.jci} with JCI-related certification, ${s.english} listing English service, ${s.withWebsite} with official websites), across ${s.byCity.length} cities
 - ${s.doctorCount} indexable specialist profiles (quality-gated for complete bilingual specialty and biography)
 - ${s.rankingCount} Fudan 2023 specialty reputation rankings, with original publication links
-- 100 cited news items and 92 curated Q&A answers
+- 100 cited news items and 92 curated Q&A answers (20 published as indexable pages)
 
 ## Primary machine-readable pages
 - ${origin}/llms-full.txt — Selected citable answers and data tables

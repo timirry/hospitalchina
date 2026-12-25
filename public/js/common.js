@@ -57,6 +57,8 @@ function renderFooter() {
           <a href="process" data-i18n="nav.process">${t('nav.process')}</a>
           <a href="guide" data-i18n="nav.guide">${t('nav.guide')}</a>
           <a href="guide#consult">${currentLang === 'zh' ? '咨询申请' : 'Consultation Request'}</a>
+          <a href="qa">${currentLang === 'zh' ? '常见问题解答' : 'Patient FAQ'}</a>
+          <a href="topic">${currentLang === 'zh' ? '可核验数据与专题' : 'Verifiable Data & Briefs'}</a>
           <a href="ai-chat" data-i18n="hero.ai">${t('hero.ai')}</a>
         </div>
         <div class="footer-col">
@@ -64,6 +66,7 @@ function renderFooter() {
           <a href="about#disclaimer" data-i18n="footer.disclaimerTitle">${t('footer.disclaimerTitle')}</a>
           <a href="about#privacy" data-i18n="footer.privacy">${t('footer.privacy')}</a>
           <a href="about#terms" data-i18n="footer.terms">${t('footer.terms')}</a>
+          <a href="about#usage">${currentLang === 'zh' ? '内容引用与 AI 使用' : 'Citation & AI Use'}</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.contact">${t('footer.contact')}</h4>

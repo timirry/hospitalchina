@@ -2,7 +2,7 @@
 // dynamic sitemap/robots. Static assets pass through untouched.
 import { LANG_CODES } from './_lib/i18n-data.js';
 import { injectSEO, serveRobots, serveSitemap, serveSitemapPart, originOf } from './_lib/seo.js';
-import { renderQaPage, renderTopicPage, renderLlmsTxt, renderLlmsFull } from './_lib/geo-pages.js';
+import { renderQaPage, renderTopicPage, renderQaHub, renderTopicHub, renderLlmsTxt, renderLlmsFull } from './_lib/geo-pages.js';
 import { getQa, getTopic } from './_lib/geo-content.js';
 
 const HTML_TYPE = 'text/html';
@@ -58,9 +58,11 @@ export async function onRequest(context) {
   // GEO answer pages are server-rendered in full (no static shell needed).
   if (file === '/qa' || file === '/topic') {
     const id = url.searchParams.get('id') || '';
-    const html = file === '/qa'
-      ? (getQa(id) ? renderQaPage(getQa(id), lang, request, env) : null)
-      : (getTopic(id) ? renderTopicPage(getTopic(id), lang, request, env) : null);
+    const html = !id
+      ? (file === '/qa' ? renderQaHub(lang, request, env) : renderTopicHub(lang, request, env))
+      : (file === '/qa'
+        ? (getQa(id) ? renderQaPage(getQa(id), lang, request, env) : null)
+        : (getTopic(id) ? renderTopicPage(getTopic(id), lang, request, env) : null));
     if (html) {
       return new Response(html, {
         headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' }

@@ -211,7 +211,7 @@ function wrapUrlset(body) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + body + '</urlset>\n';
 }
 
-const STATIC_PAGES = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
+const STATIC_PAGES = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html', 'qa.html', 'topic.html'];
 const SITEMAP_PARTS = ['static', 'hospitals', 'news', 'specialties', 'doctors', 'qa', 'topics'];
 
 function newsLastmod(value) {
