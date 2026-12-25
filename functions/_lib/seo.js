@@ -86,6 +86,14 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
   if (dynTitle) pageName = dynTitle;
   if (dynDesc) description = dynDesc;
   if (dynKeywords) keywords = dynKeywords;
+  if (page === 'ai-chat.html') {
+    pageName = lang === 'zh'
+      ? '中国医院与来华就医 AI 助手'
+      : 'AI Medical Assistant for China Hospitals & International Patients';
+    description = lang === 'zh'
+      ? '免费查询 105 家中国医院、503 位达标专家、专科排名、签证、保险与预约流程；内容来自本站可核验知识库，不提供疾病诊断或付费咨询。'
+      : 'Ask about 105 Chinese hospitals, 503 verified specialists, visas, insurance and appointment steps. Free, sourced from our curated dataset, no medical diagnosis.';
+  }
   if (page === 'doctor-detail.html' && entity && !isIndexableDoctor(entity)) robots = 'noindex, follow';
 
   const canonical = urlFor(origin, lang, page, qs);

@@ -44,7 +44,9 @@ export const TOPIC_DEFS = [
   { id: 'top-doctors', titleEn: 'Leading Specialists in China: Methodology and Verified Directory', titleZh: '中国重点专家目录：收录标准与可核验数据', category: 'Dataset', sourceLabel: 'hospitalchina.org doctors.json (indexable records only)', sourceUrl: '/doctors', verifiedAt: VERIFIED_AT },
   { id: 'visa-entry', titleEn: 'Visa & Entry Rules for Medical Travel to China: Primary Sources', titleZh: '来华就医签证与入境政策：一手来源汇编', category: 'Policy', sourceLabel: 'National Immigration Administration, Ministry of Foreign Affairs, China Economic Net', sourceUrl: NIA_SOURCE, verifiedAt: VERIFIED_AT },
   { id: 'appointment-process', titleEn: 'How International Patients Book and Attend Appointments in China', titleZh: '外籍患者在华预约与就诊流程说明', category: 'Guide', sourceLabel: 'Hospital official websites + hospitalchina.org process guide', sourceUrl: '/process', verifiedAt: VERIFIED_AT },
-  { id: 'accreditation-quality', titleEn: 'Verifying Chinese Hospital Credentials: Class A Tertiary, JCI and Official Sites', titleZh: '如何核验中国医院资质：三甲、JCI 与官方网站', category: 'Guide', sourceLabel: 'Hospital official designations and accreditation records', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT }
+  { id: 'accreditation-quality', titleEn: 'Verifying Chinese Hospital Credentials: Class A Tertiary, JCI and Official Sites', titleZh: '如何核验中国医院资质：三甲、JCI 与官方网站', category: 'Guide', sourceLabel: 'Hospital official designations and accreditation records', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'beijing-international-hospitals', titleEn: 'Best Hospitals in Beijing for International Patients: 22 Verified Profiles', titleZh: '北京适合外籍患者的医院：22 家可核验资料对照', category: 'City Guide', sourceLabel: '22 Beijing hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'international-patient-hospitals', titleEn: 'China Hospitals for Foreigners: How to Choose & Where to Start', titleZh: '外国患者如何选择中国医院：类型、资质与就诊路径', category: 'Guide', sourceLabel: '105 hospital official profiles + Fudan rankings', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT }
 ];
 
 // Top 20 high-intent news items for MVP full-body enrichment.
@@ -101,6 +103,7 @@ export function topicContent(id, lang) {
   const def = getTopic(id);
   if (!def) return null;
   let leadZh = '', leadEn = '', rows = [], headersZh = [], headersEn = [], notesZh = '', notesEn = '';
+  let titleZh = '', titleEn = '', descZh = '', descEn = '', extraZh = '', extraEn = '';
 
   if (id === 'hospital-network') {
     leadZh = `本站收录 ${s.hospitalCount} 家已发布医院资料，其中 ${s.tertiary} 家为三级甲等、${s.english} 家列明英语服务、${s.withWebsite} 家附官方网址，覆盖 ${s.byCity.length} 个城市。`;
@@ -134,6 +137,18 @@ export function topicContent(id, lang) {
     });
     notesZh = '来源：复旦大学医院管理研究所，2024-11-16 发布；声誉值是专家投票量化结果，不等于患者评分或疗效保证。';
     notesEn = 'Source: Fudan University Hospital Management Institute, released 2024-11-16. Reputation scores reflect peer voting, not patient ratings or outcomes.';
+    titleZh = '复旦版2023中国医院专科声誉排行榜：38个专科数据与方法说明';
+    titleEn = 'How Chinese Hospitals Are Ranked: Fudan 2023 Specialty Reputation Data';
+    descZh = '说明复旦大学医院管理研究所同行专家声誉投票方法、2023 年榜单范围与局限性，并提供 38 个专科的原始数据、榜首医院与一手发布链接；声誉值不等于患者评分或疗效保证。';
+    descEn = 'How is the Fudan China Hospital Ranking compiled? Peer-expert reputation voting, 38 specialties, original publication links and limitations — reputation scores are not patient ratings or outcome guarantees.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">榜单如何产生，国际患者应如何解读</h2>
+      <p style="line-height:1.9;margin:0 0 10px">复旦版《中国医院专科声誉排行榜》由复旦大学医院管理研究所组织全国同行专家声誉投票形成，本站收录的是 2023 年度版本（2024-11-16 发布），每一个专科均保留原始发布链接与统计年份。声誉值反映同行专家对学科声誉的评价，并非患者满意度、治疗成功率或官方行政评级。</p>
+      <p style="line-height:1.9;margin:0 0 10px">对国际患者的实用建议：先按疾病所属专科查榜单确定候选医院，再逐一核验医院官网、国际部联系方式、服务语言与商业保险直付范围；诊疗决策以执业医师意见为准。</p>
+      <p style="line-height:1.9;margin:0">可信度核验：本页所有榜首医院均可跳转至 <a href="hospitals" style="color:var(--primary)">医院名录</a> 查看官方网站与联系方式，榜单数据来源见下方一手链接。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">How the ranking is compiled and how to read it</h2>
+      <p style="line-height:1.9;margin:0 0 10px">The Fudan China Hospital Specialty Reputation Ranking is produced by the Fudan University Hospital Management Institute through peer-expert reputation voting. Our dataset uses the 2023 edition (released 2024-11-16), with an original publication link and year for every specialty. Reputation scores reflect peer judgment — not patient satisfaction, success rates or a government accreditation.</p>
+      <p style="line-height:1.9;margin:0 0 10px">For international patients: start with the relevant specialty to shortlist hospitals, then verify each hospital's official website, international department contact, languages and direct-billing insurers. Clinical decisions belong to a qualified physician.</p>
+      <p style="line-height:1.9;margin:0">Verification: every No.1 hospital links to our <a href="hospitals" style="color:var(--primary)">hospital directory</a> with official contacts; the primary source is listed below.</p>`;
   } else if (id === 'top-doctors') {
     const docs = readJSON('doctors').filter(d => d.status === 'published');
     const pass = docs.filter(isIndexableDoctor);
@@ -181,9 +196,46 @@ export function topicContent(id, lang) {
     ];
     notesZh = '资质与认证可能随年度复评变化，请以发证机构与医院官网最新公告为准；本站不提供诊疗建议。';
     notesEn = 'Accreditation can change on re-review; confirm with the issuing body and hospital website. No medical advice is provided.';
+  } else if (id === 'beijing-international-hospitals') {
+    const bj = s.hospitals.filter(h => h.city === '北京');
+    const bjEnglish = bj.filter(h => (h.languages || []).some(l => /English/i.test(l))).length;
+    const bjIns = [...new Set(bj.flatMap(h => h.insurance || []))];
+    leadZh = `本站收录北京 ${bj.length} 家医院资料，其中 ${bjEnglish} 家列明英语服务、${bj.filter(h => /三甲|Class A Tertiary/i.test(h.level || '')).length} 家为三级甲等，覆盖 ${bjIns.length} 个国际商业保险品牌；以下按官方资料列出可核验信息，供外籍患者筛选。`;
+    leadEn = `Our directory covers ${bj.length} hospitals in Beijing, ${bjEnglish} listing English-language services and ${bj.filter(h => /三甲|Class A Tertiary/i.test(h.level || '')).length} Class A Tertiary institutions, with ${bjIns.length} international insurers listed. Compare verified official details below.`;
+    headersZh = ['医院', '等级', '英语', '国际保险', '官网']; headersEn = ['Hospital', 'Level', 'English', 'International insurers', 'Official website'];
+    rows = bj.map(h => [
+      zh ? h.name : (h.nameEn || h.name),
+      h.level || '',
+      (h.languages || []).some(l => /English/i.test(l)) ? (zh ? '有' : 'Yes') : (zh ? '需核实' : 'Verify'),
+      (h.insurance || []).join(', ') || (zh ? '需核实' : 'Verify'),
+      h.website || ''
+    ]);
+    notesZh = '统计口径：data/hospitals.json 中 city=北京 的已发布记录；服务语言、直付保险与预约方式可能变动，请以医院官网及保险公司最新确认结果为准。';
+    notesEn = 'Method: published records with city=Beijing in data/hospitals.json. Languages, direct billing and booking channels may change — confirm with the hospital and insurer.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">在北京就医的实用提示</h2><p style="line-height:1.9;margin:0">先按专科确定候选医院（可参考 <a href="specialty-rankings" style="color:var(--primary)">科室排名</a>），再核对医院官网的国际部电话、服务语言与保险直付范围；签证与入境规则以 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a> 为准。本页免费提供信息，不构成诊疗建议。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Practical notes for treatment in Beijing</h2><p style="line-height:1.9;margin:0">Shortlist by specialty first (see <a href="specialty-rankings" style="color:var(--primary)">specialty rankings</a>), then verify international department contacts, languages and direct billing on the hospital's official site. For entry rules see our <a href="qa?id=k001" style="color:var(--primary)">visa Q&amp;A</a>. Free information only — not medical advice.</p>`;
+  } else if (id === 'international-patient-hospitals') {
+    const byTypeZh = { public: '公立三甲医院', international: '外资/国际医院', private: '私立医院' };
+    const byTypeEn = { public: 'Public Tertiary', international: 'International Hospital', private: 'Private Hospital' };
+    leadZh = `中国医院主要分为公立三甲、外资国际医院与私立医院三类。本站收录 ${s.hospitalCount} 家医院，其中 ${s.byType.filter(([k]) => k === 'public').reduce((a, [, v]) => a + v, 0)} 家为公立医院、${s.english} 家列明英语服务、${s.byInsurance.length} 个国际保险品牌被列明支持；选型应结合专科实力、语言、保险与预算。`;
+    leadEn = `Hospitals in China fall mainly into public tertiary, international/foreign-invested and private categories. Our ${s.hospitalCount} profiles include ${s.byType.filter(([k]) => k === 'public').reduce((a, [, v]) => a + v, 0)} public hospitals, ${s.english} listing English service and ${s.byInsurance.length} international insurers. Choose by specialty strength, language, insurance and budget.`;
+    headersZh = ['医院类型', '收录数量', '主要特点', '适合场景']; headersEn = ['Hospital type', 'Profiles', 'Key characteristics', 'Best fit'];
+    rows = s.byType.map(([k, v]) => [
+      zh ? (byTypeZh[k] || k) : (byTypeEn[k] || k), String(v),
+      zh ? (k === 'public' ? '专科实力强、覆盖广；国际部需单独预约' : k === 'international' ? '多语言与保险直付较成熟、环境私密' : '服务灵活、预约相对便捷') : (k === 'public' ? 'Broad specialty depth; international dept booked separately' : k === 'international' ? 'Multilingual and direct billing, private setting' : 'Flexible scheduling and private service'),
+      zh ? (k === 'public' ? '复杂疾病、专科诊疗' : '语言/保险优先、体检与产科等') : (k === 'public' ? 'Complex conditions, specialty care' : 'Language/insurance priority, checkups, maternity')
+    ]);
+    notesZh = '统计口径：data/hospitals.json 中 status=published 的 type 字段；具体服务与直付范围以医院官网与承保方确认为准。';
+    notesEn = 'Method: type field of published records in data/hospitals.json. Confirm services and direct billing with the hospital and insurer.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">四步筛选路径</h2><p style="line-height:1.9;margin:0">① 按疾病查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a> 确定候选医院；② 在 <a href="hospitals" style="color:var(--primary)">医院名录</a> 核对等级、官网、服务语言与保险；③ 参考 <a href="topic?id=visa-entry" style="color:var(--primary)">签证政策</a> 与 <a href="qa?id=k016" style="color:var(--primary)">病历准备清单</a>；④ 通过医院官方渠道预约。本站免费且非中介，不提供诊疗建议。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Four-step selection path</h2><p style="line-height:1.9;margin:0">① Shortlist by specialty using the <a href="specialty-rankings" style="color:var(--primary)">Fudan rankings</a>; ② verify grade, official website, languages and insurers in our <a href="hospitals" style="color:var(--primary)">hospital directory</a>; ③ review <a href="topic?id=visa-entry" style="color:var(--primary)">visa rules</a> and the <a href="qa?id=k016" style="color:var(--primary)">document checklist</a>; ④ book via the hospital's official channel. Free and independent — not medical advice.</p>`;
   }
 
-  return { def, lead: zh ? leadZh : leadEn, headers: zh ? headersZh : headersEn, rows, notes: zh ? notesZh : notesEn };
+  return { def, lead: zh ? leadZh : leadEn, headers: zh ? headersZh : headersEn, rows,
+    notes: zh ? notesZh : notesEn,
+    title: zh ? (titleZh || def.titleZh) : (titleEn || def.titleEn),
+    description: zh ? (descZh || leadZh) : (descEn || leadEn),
+    extra: zh ? (extraZh || '') : (extraEn || '') };
 }
 
 // Grounded news body: facts come only from the article's own summary and this
@@ -215,5 +267,8 @@ export function newsBody(item, lang) {
   const provenance = zh
     ? `<h2>来源与核验</h2><p>原始报道：${item.source || '未注明'}（${item.date || ''}）· <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a><br>内容依据上述公开报道整理，核验日期 ${VERIFIED_AT}。仅供信息参考，不构成医疗建议。</p>`
     : `<h2>Source &amp; verification</h2><p>Original report: ${item.source || 'unspecified'} (${item.date || ''}) · <a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a><br>Compiled from the cited public report, verified ${VERIFIED_AT}. For information only — not medical advice.</p>`;
-  return { html: facts + provenance, plain: summary + '\n' + (zh ? contextZh : contextEn) };
+  const cta = zh
+    ? `<p style="margin-top:14px"><a href="guide" style="color:var(--primary)">免费获取医院与就诊信息 →</a></p>`
+    : `<p style="margin-top:14px"><a href="guide" style="color:var(--primary)">Free hospital &amp; treatment information →</a></p>`;
+  return { html: facts + provenance + cta, plain: summary + '\n' + (zh ? contextZh : contextEn) };
 }

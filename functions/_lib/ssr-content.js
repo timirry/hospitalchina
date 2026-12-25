@@ -62,6 +62,7 @@ export function detailTitle(page, entity, lang) {
   if (!entity) return null;
   if (page === 'hospital-detail.html') {
     const name = localField(entity, 'name', lang);
+    if (entity.id === 'h-003' && lang === 'zh') return '瑞金医院国际部：预约方式、语言服务与保险直付';
     return lang === 'zh'
       ? `${name} - 医院介绍、国际部与预约指南`
       : `${name} | International Patient Guide & Hospital Profile`;
@@ -83,6 +84,9 @@ export function detailTitle(page, entity, lang) {
 export function detailDescription(page, entity, lang) {
   if (!entity) return null;
   if (page === 'hospital-detail.html') {
+    if (entity.id === 'h-003' && lang === 'zh') {
+      return truncate(`上海交通大学医学院附属瑞金医院国际医疗部提供独立门诊与住院服务，支持 Aetna、Cigna、Bupa、AXA 直付，可接待英语与法语区患者，并设国际患者办公室协助预约、翻译与费用咨询。官网 ${entity.website || ''}，电话 ${entity.phone || ''}。`, 175);
+    }
     return truncate(localField(entity, 'intro', lang), 175);
   }
   if (page === 'news-detail.html') {
@@ -272,6 +276,11 @@ export function prerenderDetail(html, lang, page, entity) {
     out = replaceOnce(out, '<p class="intro-text" id="hIntro"></p>', `<p class="intro-text" id="hIntro">${esc(truncate(localField(entity, 'intro', lang), 900))}</p>`);
     out = replaceOnce(out, '<div class="tags" id="hTags"></div>',
       `<div class="tags" id="hTags"><span class="tag">${esc(typeLabel(entity.type, lang))}</span><span class="tag tag-green">${esc(localField(entity, 'city', lang))}</span><span class="tag tag-outline">${esc(entity.level || '')}</span></div>`);
+    out = replaceOnce(out, '<h3 id="intlDetailTitle">International Patient Services</h3>',
+      `<h3 id="intlDetailTitle">${esc(lang === 'zh' ? '国际患者服务' : 'International Patient Services')}</h3>`);
+    const intl = localField(entity, 'internationalDetail', lang);
+    if (intl) out = replaceOnce(out, '<p id="hIntlDetail" class="intro-text"></p>',
+      `<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>`);
   } else if (page === 'news-detail.html') {
     const title = localField(entity, 'title', lang);
     const cat = catLabel(entity.category, lang);

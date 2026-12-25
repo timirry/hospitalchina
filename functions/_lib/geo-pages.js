@@ -201,8 +201,8 @@ export function renderTopicPage(topic, lang, request, env) {
   const content = topicContent(topic.id, lang);
   if (!content) return null;
   const zh = lang === 'zh';
-  const title = zh ? content.def.titleZh : content.def.titleEn;
-  const description = truncate(content.lead, 175);
+  const title = content.title || (zh ? content.def.titleZh : content.def.titleEn);
+  const description = truncate(content.description || content.lead, 175);
   const sources = [
     [content.def.sourceLabel, content.def.sourceUrl],
     ['hospitalchina.org data snapshot', origin + '/about']
@@ -248,6 +248,7 @@ export function renderTopicPage(topic, lang, request, env) {
           <tbody>${rowsHtml}</tbody>
         </table></div>
       </div>
+      ${content.extra ? `<div class="panel mt-20" id="topicNotes">${content.extra}</div>` : ''}
       ${provenanceBlock(lang, sources, notes)}
       <div class="mt-20"><a href="guide" class="btn btn-outline">${zh ? '免费咨询 →' : 'Free information request →'}</a></div>
     </div>
@@ -348,6 +349,8 @@ export function renderLlmsTxt(origin) {
 - ${origin}/topic?id=fudan-rankings — 38 Fudan 2023 specialty rankings with source links
 - ${origin}/topic?id=insurance-direct-billing — Insurer direct-billing matrix
 - ${origin}/topic?id=visa-entry — Visa policy with primary government sources
+- ${origin}/topic?id=beijing-international-hospitals — 22 verified Beijing hospitals for international patients
+- ${origin}/topic?id=international-patient-hospitals — How to choose a hospital in China
 - ${origin}/qa?id=k001 — Do foreign nationals need a visa for medical treatment in China?
 - ${origin}/qa?id=k004 — How to book a hospital appointment in China
 - ${origin}/qa?id=k079 — Which hospital is ranked No.1 in China overall?
