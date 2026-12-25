@@ -2,6 +2,7 @@
 // Makes real content visible to crawlers in the initial HTML response.
 import { readJSON } from './data.js';
 import { newsMeta, specialtyMeta } from './longtail.js';
+import { newsBody, isMvpNews, VERIFIED_AT } from './geo-content.js';
 
 export function esc(s) {
   return String(s == null ? '' : s)
@@ -33,7 +34,7 @@ function catLabel(c, lang) {
   return lang === 'zh' ? (c || '') : (map[c] || c || '');
 }
 
-function truncate(s, n = 180) {
+export function truncate(s, n = 180) {
   const t = String(s || '').replace(/\s+/g, ' ').trim();
   return t.length > n ? t.slice(0, n - 1) + '…' : t;
 }
@@ -279,8 +280,10 @@ export function prerenderDetail(html, lang, page, entity) {
     out = replaceOnce(out, '<span id="crumbCat"></span>', `<span id="crumbCat">${esc(cat)}</span>`);
     out = replaceOnce(out, '<p class="en" id="articleMeta" style="margin-top:12px"></p>',
       `<p class="en" id="articleMeta" style="margin-top:12px">${esc([entity.source, entity.date, cat].filter(Boolean).join(' · '))}</p>`);
-    out = replaceOnce(out, '<div class="panel" id="articleBody"></div>',
-      `<div class="panel" id="articleBody"><p style="font-size:15.5px;line-height:2;color:var(--text)">${esc(localField(entity, 'summary', lang))}</p><p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-top:16px">${esc(lang === 'zh' ? (entity.summaryEn || '') : (entity.summary || ''))}</p></div>`);
+    const bodyHtml = isMvpNews(entity.id)
+      ? `<div class="panel" id="articleBody" style="line-height:1.9">${newsBody(entity, lang).html}</div>`
+      : `<div class="panel" id="articleBody"><p style="font-size:15.5px;line-height:2;color:var(--text)">${esc(localField(entity, 'summary', lang))}</p><p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-top:16px">${esc(lang === 'zh' ? (entity.summaryEn || '') : (entity.summary || ''))}</p></div>`;
+    out = replaceOnce(out, '<div class="panel" id="articleBody"></div>', bodyHtml);
   } else if (page === 'specialty-detail.html') {
     const name = localField(entity, 'name', lang);
     out = replaceOnce(out, '<h1 id="specialtyTitle" style="font-size:28px;line-height:1.4"></h1>',
@@ -354,6 +357,20 @@ export function pageStructuredData(page, entity, lang, origin, canonical) {
       jobTitle: localField(entity, 'title', lang) || undefined,
       knowsLanguage: entity.languages || undefined,
       worksFor: hospital ? { '@type': 'Hospital', name: localField(hospital, 'name', lang), url: origin + '/hospital-detail?id=' + encodeURIComponent(hospital.id) } : undefined
+    });
+  }
+
+  if (['hospital-detail.html', 'news-detail.html', 'doctor-detail.html', 'specialty-detail.html'].includes(page)) {
+    const reviewDate = page === 'news-detail.html' && entity.date
+      ? (String(entity.date).match(/^\d{4}-\d{2}/) ? String(entity.date).replace(/^(\d{4}-\d{2})$/, '$1-01') : VERIFIED_AT)
+      : VERIFIED_AT;
+    nodes.push({
+      '@type': 'MedicalWebPage', '@id': canonical + '#medicalpage',
+      url: canonical, inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+      lastReviewed: VERIFIED_AT,
+      dateModified: reviewDate,
+      medicalAudience: { '@type': 'PatientAudience', audienceType: 'International patients' },
+      ...(entity.sourceUrl ? { citation: entity.sourceUrl } : {})
     });
   }
 

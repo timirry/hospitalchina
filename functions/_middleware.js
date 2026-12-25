@@ -1,7 +1,9 @@
 // Global middleware: inject server-side SEO into every HTML page and serve
 // dynamic sitemap/robots. Static assets pass through untouched.
 import { LANG_CODES } from './_lib/i18n-data.js';
-import { injectSEO, serveRobots, serveSitemap, serveSitemapPart } from './_lib/seo.js';
+import { injectSEO, serveRobots, serveSitemap, serveSitemapPart, originOf } from './_lib/seo.js';
+import { renderQaPage, renderTopicPage, renderLlmsTxt, renderLlmsFull } from './_lib/geo-pages.js';
+import { getQa, getTopic } from './_lib/geo-content.js';
 
 const HTML_TYPE = 'text/html';
 
@@ -32,7 +34,7 @@ export async function onRequest(context) {
       headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
     });
   }
-  const sitemapPart = pathname.match(/^\/sitemap-(static|hospitals|news|specialties|doctors)\.xml$/);
+  const sitemapPart = pathname.match(/^\/sitemap-(static|hospitals|news|specialties|doctors|qa|topics)\.xml$/);
   if (sitemapPart) {
     const xml = serveSitemapPart(request, env, sitemapPart[1]);
     if (xml) {
@@ -41,10 +43,30 @@ export async function onRequest(context) {
       });
     }
   }
+  // Machine-readable LLM entry points (plain text, never SPA HTML fallback).
+  if (pathname === '/llms.txt' || pathname === '/llms-full.txt') {
+    const origin = originOf(request, env);
+    const body = pathname === '/llms.txt' ? renderLlmsTxt(origin) : renderLlmsFull(origin);
+    return new Response(body, {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
+    });
+  }
   // API routes have their own function.
   if (pathname.startsWith('/api/')) return next();
 
   const { lang, file, localized } = stripLangPrefix(pathname);
+  // GEO answer pages are server-rendered in full (no static shell needed).
+  if (file === '/qa' || file === '/topic') {
+    const id = url.searchParams.get('id') || '';
+    const html = file === '/qa'
+      ? (getQa(id) ? renderQaPage(getQa(id), lang, request, env) : null)
+      : (getTopic(id) ? renderTopicPage(getTopic(id), lang, request, env) : null);
+    if (html) {
+      return new Response(html, {
+        headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=0, must-revalidate' }
+      });
+    }
+  }
   const ext = (file.split('.').pop() || '').toLowerCase();
   const isHtmlPath = ext === 'html' || file === '/' || !ext || !pathname.includes('.');
   if (!isHtmlPath) return next();

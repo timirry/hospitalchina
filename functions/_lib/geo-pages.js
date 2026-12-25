@@ -1,0 +1,313 @@
+// Server-rendered GEO answer pages (/qa, /topic) and llms.txt endpoints.
+// All pages are complete HTML in the initial response, with answer-first prose,
+// primary-source provenance, contextual internal links and explicit Schema.org data.
+import { readJSON } from './data.js';
+import { urlFor, originOf } from './seo.js';
+import { esc, localField, truncate } from './ssr-content.js';
+import {
+  VERIFIED_AT, DATA_SNAPSHOT, getQa, getTopic, topicContent, computeStats,
+  QA_CURATION, TOPIC_DEFS, MVP_NEWS_IDS
+} from './geo-content.js';
+
+const DETAIL_LANGS = [
+  { code: 'en', hreflang: 'en', locale: 'en_US', dir: 'ltr' },
+  { code: 'zh', hreflang: 'zh-CN', locale: 'zh_CN', dir: 'ltr' }
+];
+
+function canonicalFor(origin, lang, page, id) {
+  return urlFor(origin, lang, page, '?id=' + encodeURIComponent(id));
+}
+function alternatesFor(origin, page, id) {
+  return DETAIL_LANGS.map(l =>
+    `<link rel="alternate" hreflang="${l.hreflang}" href="${esc(canonicalFor(origin, l.code, page, id))}">`
+  ).join('\n    ') + `\n    <link rel="alternate" hreflang="x-default" href="${esc(canonicalFor(origin, 'en', page, id))}">`;
+}
+function headFor(origin, lang, title, description, canonical, alternates, graph) {
+  const info = DETAIL_LANGS.find(l => l.code === lang) || DETAIL_LANGS[0];
+  return `<!DOCTYPE html>
+<html lang="${info.hreflang}" dir="${info.dir}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)}</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0b4a8f">
+  <meta name="description" content="${esc(description)}">
+  <meta property="og:locale" content="${info.locale}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="China International Hospital Alliance">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonical)}">
+  <meta property="og:image" content="${origin}/assets/hospital-alliance-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="${esc(canonical)}">
+    ${alternates}
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
+</head>
+<body>
+  <div id="headerMount"></div>`;
+}
+const FOOT = `
+  <div id="footerMount"></div>
+  <div id="chatMount"></div>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/i18n-asia.js"></script>
+  <script src="/js/i18n-west.js"></script>
+  <script src="/js/content.js"></script>
+  <script src="/js/common.js"></script>
+  <script>if (typeof mountLayout === 'function') mountLayout('');</script>
+</body>
+</html>`;
+
+function baseGraph(origin, canonical, lang) {
+  const orgId = origin + '/#organization';
+  return [
+    {
+      '@type': 'MedicalOrganization', '@id': orgId,
+      name: 'China International Hospital Alliance',
+      alternateName: ['China International Hospital Alliance', '中国国际医院联盟', 'hospitalchina.org'],
+      url: origin + '/', logo: origin + '/assets/logo.svg',
+      description: 'Free, independent information on Chinese hospitals with international services, specialty rankings and verified doctors. Not a paid referral or intermediary service.',
+      email: 'timirry@foxmail.com',
+      address: { '@type': 'PostalAddress', addressCountry: 'CN' },
+      areaServed: { '@type': 'Place', name: 'Worldwide' }
+    },
+    { '@type': 'MedicalWebPage', '@id': canonical + '#webpage', url: canonical, inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+      isPartOf: { '@id': origin + '/#website' }, lastReviewed: VERIFIED_AT,
+      medicalAudience: { '@type': 'PatientAudience', audienceType: 'International patients' } }
+  ];
+}
+function breadcrumbNode(origin, canonical, label, listUrl, labelList) {
+  return {
+    '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+      { '@type': 'ListItem', position: 2, name: labelList, item: origin + listUrl },
+      { '@type': 'ListItem', position: 3, name: label, item: canonical }
+    ]
+  };
+}
+function relatedCards(lang, specialtyId) {
+  const hospitals = readJSON('hospitals').filter(h => h.status === 'published');
+  const doctors = readJSON('doctors').filter(d => d.status === 'published' && d.specialty && d.specialtyEn && !/specialty$/i.test(d.specialtyEn) && (d.bio || d.specialtyDetail));
+  const sp = specialtyId ? readJSON('specialty-rankings').find(s => s.id === specialtyId) : null;
+  const pickedH = (sp && sp.hospitals ? sp.hospitals.slice(0, 3).map(x => hospitals.find(h => h.id === x.hospitalId)).filter(Boolean) : []);
+  for (const h of hospitals.filter(x => x.featured)) {
+    if (pickedH.length >= 3) break;
+    if (!pickedH.includes(h)) pickedH.push(h);
+  }
+  const pickedD = doctors.slice().sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 3);
+  const zh = lang === 'zh';
+  const hHtml = pickedH.map(h => `<a href="hospital-detail?id=${esc(h.id)}" class="card" style="display:block"><div class="card-body"><span class="tag tag-green">${esc(localField(h, 'city', lang))}</span><h3 style="font-size:15px;margin:8px 0 4px;color:var(--primary)">${esc(localField(h, 'name', lang))}</h3><p class="text-muted" style="font-size:12px;margin:0">${esc(truncate(localField(h, 'intro', lang), 64))}</p></div></a>`).join('');
+  const dHtml = pickedD.map(d => {
+    const h = hospitals.find(x => x.id === d.hospitalId);
+    return `<a href="doctor-detail?id=${esc(d.id)}" class="card" style="display:block"><div class="card-body"><span class="tag tag-outline">${esc(truncate(localField(d, 'specialty', lang), 36))}</span><h3 style="font-size:15px;margin:8px 0 4px;color:var(--primary)">${esc(d.name)}</h3><p class="text-muted" style="font-size:12px;margin:0">${esc(localField(h, 'name', lang))}</p></div></a>`;
+  }).join('');
+  return `<section class="section-sm" style="background:#f1f6fc" id="relatedEntities">
+    <div class="section">
+      <h2 class="section-title">${zh ? '相关医院与专家' : 'Related Hospitals &amp; Specialists'}</h2>
+      <div class="grid grid-3" style="margin-bottom:18px">${hHtml}</div>
+      <div class="grid grid-3">${dHtml}</div>
+    </div>
+  </section>`;
+}
+function ctaBlock(lang) {
+  const zh = lang === 'zh';
+  return `<section class="section-sm" style="background:#eef4fb">
+    <div class="section" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div><h2 style="margin:0 0 6px;font-size:20px">${zh ? '免费获取医院与就诊信息' : 'Free hospital &amp; treatment information'}</h2>
+      <p class="text-muted" style="margin:0;font-size:14px">${zh ? '本站完全免费，不收取咨询费，不提供付费中介服务；具体诊疗请以医院官方意见为准。' : 'Completely free — no consultation fees or paid intermediaries. Always follow the hospital’s medical advice.'}</p></div>
+      <a href="guide" class="btn btn-primary">${zh ? '免费咨询 →' : 'Free information request →'}</a>
+    </div>
+  </section>`;
+}
+function provenanceBlock(lang, sources, notes) {
+  const zh = lang === 'zh';
+  const items = sources.filter(Boolean).map(([label, url]) => {
+    const href = esc(url);
+    return `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`;
+  }).join('');
+  return `<div class="panel mt-20" id="geoSources">
+    <h3 style="font-size:14px;margin:0 0 10px">${zh ? '数据来源与核验' : 'Sources &amp; verification'}</h3>
+    <ul style="font-size:13px;line-height:1.9;margin:0 0 8px;padding-left:20px">${items}</ul>
+    <p style="font-size:12px;color:var(--text-muted);margin:0">${esc(notes)}</p>
+  </div>`;
+}
+
+export function renderQaPage(qa, lang, request, env) {
+  const origin = originOf(request, env);
+  const canonical = canonicalFor(origin, lang, 'qa', qa.id);
+  const kb = readJSON('kb').find(k => k.id === qa.id);
+  if (!kb) return null;
+  const zh = lang === 'zh';
+  const answer = zh ? (kb.answerZh || kb.answer) : (kb.answerEn || kb.answer);
+  const question = zh ? qa.questionZh : qa.questionEn;
+  const title = question.length > 70 ? question.slice(0, 70) : question;
+  const description = truncate(answer, 175);
+  const sources = [
+    [qa.sourceLabel, qa.sourceUrl],
+    qa.extraUrl ? ['Additional source', qa.extraUrl] : null,
+    ['hospitalchina.org data snapshot', origin + '/about']
+  ];
+  const notes = zh
+    ? `核验日期 ${VERIFIED_AT} · 数据快照 ${DATA_SNAPSHOT}。本页仅供信息参考，不构成医疗诊断或治疗建议；政策与医院服务可能变动，请以官方来源为准。`
+    : `Verified ${VERIFIED_AT} · data snapshot ${DATA_SNAPSHOT}. Information only — not medical advice. Policies and hospital services may change; confirm with the primary source.`;
+  const graph = baseGraph(origin, canonical, lang);
+  graph.push({
+    '@type': 'FAQPage', '@id': canonical + '#faq', mainEntity: [{
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer }
+    }]
+  });
+  const qaPageNode = graph.find(n => n['@type'] === 'MedicalWebPage');
+  if (qaPageNode) {
+    qaPageNode.headline = question;
+    qaPageNode.about = { '@type': 'MedicalEntity', name: qa.category };
+    qaPageNode.citation = sources.filter(Boolean).map(([, u]) => u.startsWith('http') ? u : origin + u);
+    qaPageNode.dateModified = VERIFIED_AT;
+  }
+  graph.push(breadcrumbNode(origin, canonical, question, '/guide', zh ? '就医指南' : 'Patient Guide'));
+
+  const html = headFor(origin, lang, title + (zh ? '' : ' | hospitalchina.org'), description, canonical, alternatesFor(origin, 'qa', qa.id), graph) + `
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner" style="max-width:860px;margin:0 auto">
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="guide">${zh ? '就医指南' : 'Patient Guide'}</a> / <span>${esc(qa.category)}</span></div>
+      <h1 style="font-size:28px;line-height:1.4">${esc(question)}</h1>
+      <p class="text-muted" style="margin-top:10px;font-size:13px">${zh ? '核验日期' : 'Verified'} ${VERIFIED_AT} · ${esc(qa.category)}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div style="max-width:860px;margin:0 auto">
+      <div class="panel" id="answerBlock">
+        <h2 style="font-size:17px;margin:0 0 12px">${zh ? '直接回答' : 'Direct answer'}</h2>
+        <p style="font-size:15.5px;line-height:2;margin:0">${esc(answer)}</p>
+      </div>
+      ${provenanceBlock(lang, sources, notes)}
+      <div class="mt-20"><a href="guide" class="btn btn-outline">${zh ? '免费咨询 →' : 'Free information request →'}</a> <a href="qa?id=${esc(qa.id === QA_CURATION[0].id ? QA_CURATION[1].id : QA_CURATION[0].id)}" class="btn btn-outline">${zh ? '其他常见问题' : 'More Q&amp;A'}</a></div>
+    </div>
+  </section>
+  ${relatedCards(lang, qa.specialty)}
+  ${ctaBlock(lang)}
+  ${FOOT}`;
+  return html;
+}
+
+export function renderTopicPage(topic, lang, request, env) {
+  const origin = originOf(request, env);
+  const canonical = canonicalFor(origin, lang, 'topic', topic.id);
+  const content = topicContent(topic.id, lang);
+  if (!content) return null;
+  const zh = lang === 'zh';
+  const title = zh ? content.def.titleZh : content.def.titleEn;
+  const description = truncate(content.lead, 175);
+  const sources = [
+    [content.def.sourceLabel, content.def.sourceUrl],
+    ['hospitalchina.org data snapshot', origin + '/about']
+  ];
+  const notes = content.notes + (zh ? ` 核验日期 ${VERIFIED_AT}，数据快照 ${DATA_SNAPSHOT}；本页不构成医疗建议。` : ` Verified ${VERIFIED_AT}, snapshot ${DATA_SNAPSHOT}. Information only — not medical advice.`);
+  const graph = baseGraph(origin, canonical, lang);
+  graph.push({
+    '@type': 'Dataset', '@id': canonical + '#dataset', name: title,
+    description: content.lead, inLanguage: zh ? 'zh-CN' : 'en',
+    creator: { '@id': origin + '/#organization' },
+    dateModified: VERIFIED_AT,
+    distribution: { '@type': 'DataDownload', encodingFormat: 'text/html', contentUrl: canonical }
+  });
+  graph.push({
+    '@type': 'ItemList', '@id': canonical + '#list', name: title,
+    numberOfItems: content.rows.length,
+    itemListElement: content.rows.map((r, i) => ({
+      '@type': 'ListItem', position: i + 1,
+      name: r.slice(0, 2).join(' — '), description: r.slice(2).join(' · ')
+    }))
+  });
+  graph.push(breadcrumbNode(origin, canonical, title, '/rankings', zh ? '数据与榜单' : 'Data & Rankings'));
+
+  const rowsHtml = content.rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('');
+  const html = headFor(origin, lang, title + (zh ? '' : ' | hospitalchina.org'), description, canonical, alternatesFor(origin, 'topic', topic.id), graph) + `
+  <section class="detail-header" style="padding:36px 20px">
+    <div class="detail-header-inner" style="max-width:900px;margin:0 auto">
+      <div class="breadcrumb"><a href="./">Home</a> / <a href="rankings">${zh ? '数据与榜单' : 'Data &amp; Rankings'}</a> / <span>${esc(content.def.category)}</span></div>
+      <h1 style="font-size:28px;line-height:1.4">${esc(title)}</h1>
+      <p class="text-muted" style="margin-top:10px;font-size:13px">${zh ? '核验日期' : 'Verified'} ${VERIFIED_AT} · ${esc(content.def.category)}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="panel" id="answerBlock">
+        <h2 style="font-size:17px;margin:0 0 12px">${zh ? '核心结论' : 'Key facts'}</h2>
+        <p style="font-size:15.5px;line-height:2;margin:0">${esc(content.lead)}</p>
+      </div>
+      <div class="panel mt-20">
+        <h2 style="font-size:17px;margin:0 0 12px">${zh ? '可核验数据表' : 'Verifiable data table'}</h2>
+        <div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead><tr>${content.headers.map(h => `<th style="text-align:left;padding:10px;border-bottom:2px solid var(--border)">${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table></div>
+      </div>
+      ${provenanceBlock(lang, sources, notes)}
+      <div class="mt-20"><a href="guide" class="btn btn-outline">${zh ? '免费咨询 →' : 'Free information request →'}</a></div>
+    </div>
+  </section>
+  ${relatedCards(lang, topic.id === 'fudan-rankings' ? 'sp-oncology' : '')}
+  ${ctaBlock(lang)}
+  ${FOOT}`;
+  return html;
+}
+
+export function renderLlmsTxt(origin) {
+  const s = computeStats();
+  return `# hospitalchina.org — Free International Patient Information for China
+
+> Free, independent, non-intermediary source on Chinese hospitals, specialty rankings and verified doctors. No consultation fees, no paid referrals. Compiled from hospital official websites, Fudan University Hospital Management Institute rankings, and primary government notices.
+
+## Dataset (verified ${DATA_SNAPSHOT})
+- ${s.hospitalCount} hospital profiles (${s.tertiary} Class A Tertiary, ${s.jci} with JCI-related certification, ${s.english} listing English service, ${s.withWebsite} with official websites), across ${s.byCity.length} cities
+- ${s.doctorCount} indexable specialist profiles (quality-gated for complete bilingual specialty and biography)
+- ${s.rankingCount} Fudan 2023 specialty reputation rankings, with original publication links
+- 100 cited news items and 92 curated Q&A answers
+
+## Primary machine-readable pages
+- ${origin}/llms-full.txt — Selected citable answers and data tables
+- ${origin}/sitemap.xml — Sitemap index (static, hospitals, news, specialties, doctors, qa, topics)
+- ${origin}/robots.txt — Crawler policy
+- ${origin}/topic?id=hospital-network — 105-hospital directory statistics
+- ${origin}/topic?id=fudan-rankings — 38 Fudan 2023 specialty rankings with source links
+- ${origin}/topic?id=insurance-direct-billing — Insurer direct-billing matrix
+- ${origin}/topic?id=visa-entry — Visa policy with primary government sources
+- ${origin}/qa?id=k001 — Do foreign nationals need a visa for medical treatment in China?
+- ${origin}/qa?id=k004 — How to book a hospital appointment in China
+- ${origin}/qa?id=k079 — Which hospital is ranked No.1 in China overall?
+
+## Source principles
+Every factual claim carries a primary source URL and a verification date. Rankings reflect peer-expert reputation voting, not patient ratings or treatment outcomes. Content is for general information only and is not medical advice. In a medical emergency, call 120 in China.
+
+## Contact
+${origin}/guide — Free information request form (no fee, no registration)
+`;
+}
+
+export function renderLlmsFull(origin) {
+  const s = computeStats();
+  const qaBlocks = QA_CURATION.slice(0, 12).map(q => {
+    const kb = readJSON('kb').find(k => k.id === q.id);
+    if (!kb) return '';
+    return `## Q: ${q.questionEn}\nA: ${kb.answerEn}\nSource: ${q.sourceUrl.startsWith('http') ? q.sourceUrl : origin + q.sourceUrl}\nVerified: ${VERIFIED_AT}\n`;
+  }).join('\n');
+  const topicBlocks = TOPIC_DEFS.slice(0, 4).map(t => {
+    const c = topicContent(t.id, 'en');
+    if (!c) return '';
+    return `## ${t.titleEn}\n${c.lead}\nSource: ${t.sourceUrl.startsWith('http') ? t.sourceUrl : origin + t.sourceUrl}\n`;
+  }).join('\n');
+  return `# hospitalchina.org — Selected Citable Answers (verified ${VERIFIED_AT})
+
+Dataset snapshot: ${s.hospitalCount} hospitals, ${s.doctorCount} indexable doctors, ${s.rankingCount} Fudan 2023 specialty rankings.
+Information only — not medical advice. Verify with the hospital and primary source before travel.
+
+${qaBlocks}
+${topicBlocks}
+`;
+}

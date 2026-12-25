@@ -3,6 +3,7 @@
 import { I18N, LANGS } from './i18n-data.js';
 import { readJSON } from './data.js';
 import { specialtyMeta, newsMeta } from './longtail.js';
+import { QA_CURATION, TOPIC_DEFS, VERIFIED_AT } from './geo-content.js';
 import {
   esc, resolveEntity, detailTitle, detailDescription, detailKeywords,
   prerenderHome, prerenderDetail, pageStructuredData, faqStructuredData
@@ -35,7 +36,7 @@ function tr(lang, key) {
 function escAttr(s) {
   return esc(s);
 }
-function originOf(request, env) {
+export function originOf(request, env) {
   const configured = env.SITE_ORIGIN;
   if (configured) return configured.replace(/\/$/, '');
   const url = new URL(request.url);
@@ -168,6 +169,14 @@ export function serveRobots(request, env) {
   const origin = originOf(request, env);
   return [
     'User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /admin.html', 'Disallow: /api/',
+    '# Explicitly welcome AI answer / retrieval crawlers',
+    'User-agent: OAI-SearchBot',
+    'User-agent: ChatGPT-User',
+    'User-agent: PerplexityBot',
+    'User-agent: Claude-User',
+    'Allow: /',
+    '# Training crawlers (GPTBot / Google-Extended / ClaudeBot) are not explicitly',
+    '# invited; set an explicit policy here if site usage terms require one.',
     `Sitemap: ${origin}/sitemap.xml`, ''
   ].join('\n');
 }
@@ -203,7 +212,23 @@ function wrapUrlset(body) {
 }
 
 const STATIC_PAGES = ['index.html', 'hospitals.html', 'departments.html', 'doctors.html', 'rankings.html', 'specialty-rankings.html', 'prices.html', 'process.html', 'news.html', 'search.html', 'guide.html', 'about.html', 'ai-chat.html'];
-const SITEMAP_PARTS = ['static', 'hospitals', 'news', 'specialties', 'doctors'];
+const SITEMAP_PARTS = ['static', 'hospitals', 'news', 'specialties', 'doctors', 'qa', 'topics'];
+
+function newsLastmod(value) {
+  const s = String(value || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}$/.test(s)) return s + '-01';
+  if (/^\d{4}$/.test(s)) return s + '-01-01';
+  return '';
+}
+function dataLastmod() {
+  let latest = VERIFIED_AT;
+  for (const n of readJSON('news')) {
+    const d = newsLastmod(n.date);
+    if (d > latest) latest = d;
+  }
+  return latest;
+}
 
 export function serveSitemap(request, env) {
   const origin = originOf(request, env);
@@ -219,15 +244,16 @@ export function serveSitemapPart(request, env, part) {
   const detailLangs = LANGS.filter(x => x.code === 'en' || x.code === 'zh');
 
   if (part === 'static') {
+    const mod = dataLastmod();
     for (const page of STATIC_PAGES) {
       for (const l of LANGS) {
-        body += xmlUrl(origin, page, l.code, '', '', page === 'index.html' ? '1.0' : '0.8', 'weekly', false);
+        body += xmlUrl(origin, page, l.code, '', mod, page === 'index.html' ? '1.0' : '0.8', 'weekly', false);
       }
     }
   } else if (part === 'hospitals') {
     for (const h of readJSON('hospitals').filter(x => x.status === 'published')) {
       const qs = '?id=' + encodeURIComponent(h.id);
-      const mod = validLastmod(h.updatedAt || h.createdAt);
+      const mod = validLastmod(h.updatedAt || h.createdAt) || VERIFIED_AT;
       for (const l of detailLangs) {
         body += xmlUrl(origin, 'hospital-detail', l.code, qs, mod, '0.8', 'monthly', true);
       }
@@ -235,7 +261,7 @@ export function serveSitemapPart(request, env, part) {
   } else if (part === 'news') {
     for (const n of readJSON('news').filter(x => x.status === 'published')) {
       const qs = '?id=' + encodeURIComponent(n.id);
-      const mod = (n.date || '').match(/^\d{4}-\d{2}/) ? n.date + '-01' : '';
+      const mod = newsLastmod(n.date) || VERIFIED_AT;
       for (const l of detailLangs) {
         body += xmlUrl(origin, 'news-detail', l.code, qs, mod, '0.7', 'monthly', true);
       }
@@ -243,16 +269,31 @@ export function serveSitemapPart(request, env, part) {
   } else if (part === 'specialties') {
     for (const s of readJSON('specialty-rankings').filter(x => x.status === 'published')) {
       const qs = '?id=' + encodeURIComponent(s.id);
+      const mod = String(s.year || '2023') + '-01-01';
       for (const l of detailLangs) {
-        body += xmlUrl(origin, 'specialty-detail', l.code, qs, '', '0.7', 'monthly', true);
+        body += xmlUrl(origin, 'specialty-detail', l.code, qs, mod, '0.7', 'monthly', true);
       }
     }
   } else if (part === 'doctors') {
     for (const d of readJSON('doctors').filter(isIndexableDoctor)) {
       const qs = '?id=' + encodeURIComponent(d.id);
-      const mod = validLastmod(d.updatedAt || d.createdAt);
+      const mod = validLastmod(d.updatedAt || d.createdAt) || VERIFIED_AT;
       for (const l of detailLangs) {
         body += xmlUrl(origin, 'doctor-detail', l.code, qs, mod, '0.6', 'monthly', true);
+      }
+    }
+  } else if (part === 'qa') {
+    for (const q of QA_CURATION) {
+      const qs = '?id=' + encodeURIComponent(q.id);
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'qa', l.code, qs, VERIFIED_AT, '0.8', 'monthly', true);
+      }
+    }
+  } else if (part === 'topics') {
+    for (const t of TOPIC_DEFS) {
+      const qs = '?id=' + encodeURIComponent(t.id);
+      for (const l of detailLangs) {
+        body += xmlUrl(origin, 'topic', l.code, qs, t.verifiedAt || VERIFIED_AT, '0.9', 'monthly', true);
       }
     }
   } else {
