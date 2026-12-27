@@ -94,6 +94,12 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
       ? '免费查询 105 家中国医院、503 位达标专家、专科排名、签证、保险与预约流程；内容来自本站可核验知识库，不提供疾病诊断或付费咨询。'
       : 'Ask about 105 Chinese hospitals, 503 verified specialists, visas, insurance and appointment steps. Free, sourced from our curated dataset, no medical diagnosis.';
   }
+  if (page === 'hospitals.html') {
+    pageName = lang === 'zh' ? '中国医院名录：105 家可核验资料与排名' : '105 Verified Chinese Hospitals for International Patients';
+    description = lang === 'zh'
+      ? '收录 105 家中国医院的等级、官网、服务语言、国际保险与联系方式，附复旦专科排名，免费且非中介。'
+      : 'Explore 105 Chinese hospitals with official websites, Class A Tertiary status, English services and international insurance data — free and independent.';
+  }
   if (page === 'doctor-detail.html' && entity && !isIndexableDoctor(entity)) robots = 'noindex, follow';
 
   const canonical = urlFor(origin, lang, page, qs);

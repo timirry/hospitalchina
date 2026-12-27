@@ -137,6 +137,30 @@ function provenanceBlock(lang, sources, notes) {
   </div>`;
 }
 
+function qaExtra(id, lang) {
+  const zh = lang === 'zh';
+  const h1 = readJSON('hospitals').find(h => h.id === 'h-001');
+  if (id === 'k001' || id === 'k002') {
+    return zh
+      ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">2026 政策要点与一手来源</h3>
+          <p style="line-height:1.9;margin:0 0 8px">中国网 2026-09 报道指出，目前来华就医尚缺独立医疗签证，多为 S2 签证、最长 180 天，跨境医疗直接结算刚起步，不足三成国际保险可直结；国家移民管理局 2025-06 解读将过境免签延长至 240 小时，外交部 2024-11 公告对部分国家公民实行 30 天单方面免签。</p>
+          <p style="line-height:1.9;margin:0">政策会变动，办证材料与停留期限请以中国驻当地使领馆公告及医院国际部邀请函为准；签证安排见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>，保险直付见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险对照表</a>。</p></div>`
+      : `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">2026 policy notes &amp; primary sources</h3>
+          <p style="line-height:1.9;margin:0 0 8px">A China.org.cn report (2026-09) notes there is no standalone medical visa yet: treatment trips usually use the S2 visa (up to 180 days), and direct cross-border insurance settlement is still emerging, with under 30% of international insurance directly settleable. The NIA extended transit visa-free stay to 240 hours in 2025, and the MFA announced 30-day unilateral visa-free entry for eligible nationalities in 2024.</p>
+          <p style="line-height:1.9;margin:0">Rules change — confirm documents and permitted stay with your local Chinese embassy and the hospital's international office. See our <a href="topic?id=visa-entry" style="color:var(--primary)">primary-source brief</a> and <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a>.</p></div>`;
+  }
+  if (id === 'k019' && h1) {
+    return zh
+      ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">北京协和医院官方渠道与预约提示</h3>
+          <p style="line-height:1.9;margin:0 0 8px">官方网址 <a href="${esc(h1.website)}" target="_blank" rel="noopener noreferrer">${esc(h1.website)}</a> · 电话 ${esc(h1.phone || '')} · 国际患者邮箱 ${esc(h1.email || '')}。${esc(h1.internationalDetail || '')}</p>
+          <p style="line-height:1.9;margin:0">预约请通过医院官方渠道办理，就诊前核对科室、语言服务与保险直付范围；完整资料见 <a href="hospital-detail?id=h-001" style="color:var(--primary)">北京协和医院详情页</a>。</p></div>`
+      : `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">PUMCH official contacts &amp; booking</h3>
+          <p style="line-height:1.9;margin:0 0 8px">Official website <a href="${esc(h1.website)}" target="_blank" rel="noopener noreferrer">${esc(h1.website)}</a> · Phone ${esc(h1.phone || '')} · International email ${esc(h1.email || '')}. ${esc(h1.internationalDetailEn || '')}</p>
+          <p style="line-height:1.9;margin:0">Book via the hospital's official channels and confirm department, language support and insurance before travel. Full profile: <a href="hospital-detail?id=h-001" style="color:var(--primary)">PUMCH hospital detail</a>.</p></div>`;
+  }
+  return '';
+}
+
 export function renderQaPage(qa, lang, request, env) {
   const origin = originOf(request, env);
   const canonical = canonicalFor(origin, lang, 'qa', qa.id);
@@ -145,8 +169,19 @@ export function renderQaPage(qa, lang, request, env) {
   const zh = lang === 'zh';
   const answer = zh ? (kb.answerZh || kb.answer) : (kb.answerEn || kb.answer);
   const question = zh ? qa.questionZh : qa.questionEn;
-  const title = question.length > 70 ? question.slice(0, 70) : question;
-  const description = truncate(answer, 175);
+  let title = question.length > 70 ? question.slice(0, 70) : question;
+  let description = truncate(answer, 175);
+  if (qa.id === 'k002') {
+    title = zh ? 'S2医疗签证申请条件与材料（2026）' : 'S2 Medical Visa for China: Requirements & 2026 Rules';
+    description = zh
+      ? '中国 S2 医疗签证适用于来华治疗超过 30 天的人士，通常需医院邀请函、翻译病历与资金或保险证明；结合 2026 年政策报道与官方来源说明办理要点。'
+      : 'China S2 medical visa for treatment over 30 days: hospital invitation letter, translated records and proof of funds, with 2026 policy sources and consulate verification notes.';
+  } else if (qa.id === 'k019') {
+    title = zh ? '北京协和医院国际部与外籍患者预约方式' : 'PUMCH for International Patients: Appointments & Contacts';
+    description = zh
+      ? '北京协和医院（PUMCH）官方网址、电话与国际患者邮箱，以及国际医疗服务、预约渠道与就诊前核验提示。'
+      : 'Peking Union Medical College Hospital (PUMCH): official website, phone, international patient email, services and booking guidance.';
+  }
   const sources = [
     [qa.sourceLabel, qa.sourceUrl],
     qa.extraUrl ? ['Additional source', qa.extraUrl] : null,
@@ -185,6 +220,7 @@ export function renderQaPage(qa, lang, request, env) {
         <h2 style="font-size:17px;margin:0 0 12px">${zh ? '直接回答' : 'Direct answer'}</h2>
         <p style="font-size:15.5px;line-height:2;margin:0">${esc(answer)}</p>
       </div>
+      ${qaExtra(qa.id, lang)}
       ${provenanceBlock(lang, sources, notes)}
       <div class="mt-20"><a href="guide" class="btn btn-outline">${zh ? '免费咨询 →' : 'Free information request →'}</a> <a href="qa?id=${esc(qa.id === QA_CURATION[0].id ? QA_CURATION[1].id : QA_CURATION[0].id)}" class="btn btn-outline">${zh ? '其他常见问题' : 'More Q&amp;A'}</a></div>
     </div>

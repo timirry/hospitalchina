@@ -6,6 +6,12 @@ import { readJSON } from './data.js';
 export const VERIFIED_AT = '2026-12-25';
 export const DATA_SNAPSHOT = '2026-12-25';
 
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
 export const NIA_SOURCE = 'https://s.nia.gov.cn/mps/zcjd/202506/t20250550_1010.html';
 export const MFA_SOURCE = 'https://www.fmprc.gov.cn/wjbzwfwpt/kzx/tzgg/202411/t20241130_11535783.html';
 export const CE_SOURCE = 'https://www.ce.cn/xwzx/gnsz/gdxw/202601/t20260121_2716106.shtml';
@@ -46,7 +52,10 @@ export const TOPIC_DEFS = [
   { id: 'appointment-process', titleEn: 'How International Patients Book and Attend Appointments in China', titleZh: '外籍患者在华预约与就诊流程说明', category: 'Guide', sourceLabel: 'Hospital official websites + hospitalchina.org process guide', sourceUrl: '/process', verifiedAt: VERIFIED_AT },
   { id: 'accreditation-quality', titleEn: 'Verifying Chinese Hospital Credentials: Class A Tertiary, JCI and Official Sites', titleZh: '如何核验中国医院资质：三甲、JCI 与官方网站', category: 'Guide', sourceLabel: 'Hospital official designations and accreditation records', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
   { id: 'beijing-international-hospitals', titleEn: 'Best Hospitals in Beijing for International Patients: 22 Verified Profiles', titleZh: '北京适合外籍患者的医院：22 家可核验资料对照', category: 'City Guide', sourceLabel: '22 Beijing hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
-  { id: 'international-patient-hospitals', titleEn: 'China Hospitals for Foreigners: How to Choose & Where to Start', titleZh: '外国患者如何选择中国医院：类型、资质与就诊路径', category: 'Guide', sourceLabel: '105 hospital official profiles + Fudan rankings', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT }
+  { id: 'international-patient-hospitals', titleEn: 'China Hospitals for Foreigners: How to Choose & Where to Start', titleZh: '外国患者如何选择中国医院：类型、资质与就诊路径', category: 'Guide', sourceLabel: '105 hospital official profiles + Fudan rankings', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'shanghai-international-hospitals', titleEn: 'Best Hospitals in Shanghai for International Patients: 21 Verified Profiles', titleZh: '上海适合外籍患者的医院：21 家可核验资料对照', category: 'City Guide', sourceLabel: '21 Shanghai hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'cancer-hospitals-china', titleEn: 'Best Cancer Hospitals in China: Fudan 2023 Ranking & Profiles', titleZh: '中国肿瘤医院排名前十：复旦2023榜单与医院资料', category: 'Specialty Guide', sourceLabel: 'Fudan 2023 Specialty Reputation Ranking (Oncology) + hospital profiles', sourceUrl: FUDAN_BASE + '41', verifiedAt: VERIFIED_AT },
+  { id: 'shanghai-international-medical-tourism', titleEn: 'Shanghai International Medical Tourism Pilot: Verified Public Hospitals', titleZh: '上海高水平公立医院国际医疗旅游试点：可核验信息', category: 'Policy & Access', sourceLabel: 'China News Service (2026-01) + hospital official profiles', sourceUrl: CHINANEWS_SOURCE, verifiedAt: VERIFIED_AT }
 ];
 
 // Top 20 high-intent news items for MVP full-body enrichment.
@@ -119,6 +128,22 @@ export function topicContent(id, lang) {
     rows = s.byInsurance.slice(0, 12).map(([k, v]) => [k, String(v)]);
     notesZh = '统计口径：医院公开资料中列明的直付/合作保险，非保险公司理赔承诺；实际赔付以保单条款为准。';
     notesEn = 'Method: insurers listed in public hospital profiles, not a claims guarantee. Policy terms govern coverage.';
+    titleZh = '国际商业保险在中国医院直付对照表：Aetna、Cigna、Bupa 等';
+    titleEn = 'Direct Billing in China: Aetna, Cigna, Bupa & Allianz Hospital List';
+    descZh = '按保险公司列出中国医院公开资料中支持直付的家数与具体医院，并说明直付与事后理赔的区别、核验方式；实际赔付以保单条款为准。';
+    descEn = 'Which Chinese hospitals list Aetna, Cigna, Bupa, Allianz, AXA and MSH direct billing? Verified counts, named hospitals and a pre-travel checklist.';
+    const byInsurer = {};
+    for (const h of s.hospitals) for (const ins of h.insurance || []) (byInsurer[ins] = byInsurer[ins] || []).push(h);
+    const insurerRows = s.byInsurance.slice(0, 6).map(([ins]) => {
+      const list = (byInsurer[ins] || []).slice(0, 8).map(h =>
+        `<a href="hospital-detail?id=${esc(h.id)}" style="color:var(--primary)">${esc(zh ? h.name : (h.nameEn || h.name))}</a>`
+      ).join('、');
+      return `<p style="line-height:1.9;margin:0 0 8px"><strong>${esc(ins)}（${(byInsurer[ins] || []).length} 家）</strong>：${list}</p>`;
+    }).join('');
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">按保险机构查看医院名单</h2>${insurerRows}
+      <p style="line-height:1.9;margin:10px 0 0">直付（Direct Billing）指医院与保险公司直接结算，通常只需支付自付部分；事后理赔（Reimbursement）需先全额垫付再凭发票与病历申请报销。出发前请向医院国际部与承保方同时确认网络状态、免赔额与理赔范围。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Hospitals by insurer</h2>${insurerRows}
+      <p style="line-height:1.9;margin:10px 0 0">Direct billing means the hospital settles directly with your insurer and you pay only the uncovered portion; reimbursement requires upfront payment and a claim with invoices and records. Confirm network status, deductibles and coverage with both hospital and insurer before travel.</p>`;
   } else if (id === 'language-access') {
     leadZh = `${s.english} 家医院列明提供英语服务，占收录医院的 ${Math.round(s.english / s.hospitalCount * 100)}%；共记录 ${s.byLanguage.length} 种服务语言。口译与陪诊安排需提前向医院确认。`;
     leadEn = `${s.english} of ${s.hospitalCount} hospitals list English-language services (${Math.round(s.english / s.hospitalCount * 100)}%), with ${s.byLanguage.length} service languages recorded. Confirm interpreter availability in advance.`;
@@ -229,6 +254,48 @@ export function topicContent(id, lang) {
     notesEn = 'Method: type field of published records in data/hospitals.json. Confirm services and direct billing with the hospital and insurer.';
     extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">四步筛选路径</h2><p style="line-height:1.9;margin:0">① 按疾病查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a> 确定候选医院；② 在 <a href="hospitals" style="color:var(--primary)">医院名录</a> 核对等级、官网、服务语言与保险；③ 参考 <a href="topic?id=visa-entry" style="color:var(--primary)">签证政策</a> 与 <a href="qa?id=k016" style="color:var(--primary)">病历准备清单</a>；④ 通过医院官方渠道预约。本站免费且非中介，不提供诊疗建议。</p>`;
     extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Four-step selection path</h2><p style="line-height:1.9;margin:0">① Shortlist by specialty using the <a href="specialty-rankings" style="color:var(--primary)">Fudan rankings</a>; ② verify grade, official website, languages and insurers in our <a href="hospitals" style="color:var(--primary)">hospital directory</a>; ③ review <a href="topic?id=visa-entry" style="color:var(--primary)">visa rules</a> and the <a href="qa?id=k016" style="color:var(--primary)">document checklist</a>; ④ book via the hospital's official channel. Free and independent — not medical advice.</p>`;
+  } else if (id === 'shanghai-international-hospitals') {
+    const sh = s.hospitals.filter(h => h.city === '上海');
+    const shIns = [...new Set(sh.flatMap(h => h.insurance || []))];
+    leadZh = `本站收录上海 ${sh.length} 家医院资料，其中 ${sh.filter(h => (h.languages || []).some(l => /English/i.test(l))).length} 家列明英语服务、${sh.filter(h => /三甲|Class A Tertiary/i.test(h.level || '')).length} 家为三级甲等，覆盖 ${shIns.length} 个国际商业保险品牌。`;
+    leadEn = `Our directory covers ${sh.length} hospitals in Shanghai, ${sh.filter(h => (h.languages || []).some(l => /English/i.test(l))).length} listing English-language services and ${sh.filter(h => /三甲|Class A Tertiary/i.test(h.level || '')).length} Class A Tertiary institutions, with ${shIns.length} international insurers listed.`;
+    headersZh = ['医院', '等级', '英语', '国际保险', '官网']; headersEn = ['Hospital', 'Level', 'English', 'International insurers', 'Official website'];
+    rows = sh.map(h => [
+      zh ? h.name : (h.nameEn || h.name), h.level || '',
+      (h.languages || []).some(l => /English/i.test(l)) ? (zh ? '有' : 'Yes') : (zh ? '需核实' : 'Verify'),
+      (h.insurance || []).join(', ') || (zh ? '需核实' : 'Verify'), h.website || ''
+    ]);
+    notesZh = '统计口径：data/hospitals.json 中 city=上海 的已发布记录；具体服务语言、直付保险与预约方式以医院官网及承保方确认为准。';
+    notesEn = 'Method: published records with city=Shanghai in data/hospitals.json. Verify languages, direct billing and booking with the hospital and insurer.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">上海就医补充参考</h2><p style="line-height:1.9;margin:0">关于上海高水平公立医院国际医疗旅游试点，见 <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">试点政策与医院说明</a>；签证与入境规则见 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a>。本站免费提供信息，不构成诊疗建议。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Additional Shanghai notes</h2><p style="line-height:1.9;margin:0">For Shanghai's international medical tourism pilot see <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">our policy brief</a>; for entry rules see <a href="qa?id=k001" style="color:var(--primary)">our visa Q&amp;A</a>. Free information only — not medical advice.</p>`;
+  } else if (id === 'cancer-hospitals-china') {
+    const sp = readJSON('specialty-rankings').find(x => x.id === 'sp-oncology');
+    const list = (sp && sp.hospitals) || [];
+    leadZh = `依据复旦版《2023年度中国医院专科声誉排行榜》肿瘤科前 ${list.length} 强，榜首为中国医学科学院肿瘤医院；本站收录的榜单医院可直接查看官网、语言服务与国际保险信息，声誉值反映同行专家评价，不等于疗效保证。`;
+    leadEn = `The Fudan 2023 Specialty Reputation Ranking lists ${list.length} leading oncology hospitals in China, led by Cancer Hospital of the Chinese Academy of Medical Sciences. Reputation scores reflect peer voting, not outcome guarantees.`;
+    headersZh = ['排名', '医院', '声誉值', '本站资料']; headersEn = ['Rank', 'Hospital', 'Reputation score', 'Profile'];
+    rows = list.map(h => {
+      const prof = s.hospitals.find(x => x.id === h.hospitalId);
+      return [String(h.rank), zh ? h.name : (h.nameEn || h.name), h.score != null ? String(h.score) : '',
+        prof ? (zh ? '有资料' : 'Available') : (zh ? '榜单收录' : 'Ranking only')];
+    });
+    notesZh = '榜单来源：复旦大学医院管理研究所 2023 年度专科声誉排行榜（2024-11-16 发布）；治疗选择请以执业医师意见为准。';
+    notesEn = 'Ranking source: Fudan University Hospital Management Institute 2023 edition (released 2024-11-16). Clinical decisions belong to a qualified physician.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">如何使用肿瘤科榜单</h2><p style="line-height:1.9;margin:0">先按肿瘤类型与所在城市筛选候选医院，再在 <a href="hospitals" style="color:var(--primary)">医院名录</a> 核验国际部、官方电话、服务语言与保险直付；完整 38 个专科见 <a href="topic?id=fudan-rankings" style="color:var(--primary)">复旦榜方法说明</a>。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">How to use the oncology ranking</h2><p style="line-height:1.9;margin:0">Shortlist by cancer type and city, then verify international department contacts, languages and direct billing in our <a href="hospitals" style="color:var(--primary)">hospital directory</a>. See our <a href="topic?id=fudan-rankings" style="color:var(--primary)">ranking methodology</a> for all 38 specialties.</p>`;
+  } else if (id === 'shanghai-international-medical-tourism') {
+    const named = ['h-003', 'h-019', 'h-018', 'h-002']; // 仅报道明确点名的瑞金、中山、仁济、华山，不推测完整13家名单
+    const picked = named.map(id => s.hospitals.find(h => h.id === id)).filter(Boolean);
+    leadZh = `中国新闻网报道，上海启动高水平公立医院国际医疗旅游试点，首批 13 家三甲医院入选，报道明确点名瑞金、中山、仁济、华山等机构。本站据此列出可核验的医院资料，完整 13 家名单以原始报道为准。`;
+    leadEn = `China News Service reports that Shanghai launched a pilot for high-level public hospital international medical tourism, with 13 Class A Tertiary hospitals in the first batch. The report explicitly names Ruijin, Zhongshan, Renji and Huashan; refer to the original notice for the full list.`;
+    headersZh = ['报道点名医院', '城市', '级别', '本站资料']; headersEn = ['Named in report', 'City', 'Level', 'Profile'];
+    rows = picked.map(h => [zh ? h.name : (h.nameEn || h.name), zh ? h.city : (h.cityEn || h.city), h.level || '',
+      `<a href="hospital-detail?id=${esc(h.id)}" style="color:var(--primary)">${zh ? '查看详情 →' : 'View profile →'}</a>`]);
+    notesZh = '来源：中国新闻网（2026-01）报道，仅整理报道明确提及的机构，未推测其余入选名单；试点政策与医院资质以官方公告为准。';
+    notesEn = 'Source: China News Service (2026-01). Only explicitly named hospitals are listed; the remaining pilot institutions are not inferred. Verify with official notices.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">上海国际患者医院对照</h2><p style="line-height:1.9;margin:0">上海 21 家收录医院的语言服务、国际保险与官网见 <a href="topic?id=shanghai-international-hospitals" style="color:var(--primary)">上海医院对照表</a>；签证政策见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Compare Shanghai hospitals</h2><p style="line-height:1.9;margin:0">Languages, insurers and official websites for 21 Shanghai hospitals are in our <a href="topic?id=shanghai-international-hospitals" style="color:var(--primary)">Shanghai directory</a>; see also our <a href="topic?id=visa-entry" style="color:var(--primary)">visa source brief</a>.</p>`;
   }
 
   return { def, lead: zh ? leadZh : leadEn, headers: zh ? headersZh : headersEn, rows,
