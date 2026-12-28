@@ -18,6 +18,7 @@ export const CE_SOURCE = 'https://www.ce.cn/xwzx/gnsz/gdxw/202601/t20260121_2716
 export const CHINANET_SOURCE = 'https://big5.china.com.cn/gate/big5/business.china.com.cn/2026-09/09/content_43488705.shtml';
 export const CHINANEWS_SOURCE = 'https://www.chinanews.com.cn/sh/2026/01-29/10561299.shtml';
 export const FUDAN_BASE = 'https://rank.cn-healthcare.com/fudan/specialty-reputation/year/2023/sid/';
+export const FUDAN_GENERAL_2024 = 'https://rank.cn-healthcare.com/fudan/national-general/year/2024';
 
 export const QA_CURATION = [
   { id: 'k001', questionEn: 'Do foreign nationals need a visa for medical treatment in China?', questionZh: '外国人来华就医需要签证吗？', category: 'Visa & Entry', sourceLabel: 'National Immigration Administration / Ministry of Foreign Affairs', sourceUrl: NIA_SOURCE, extraUrl: MFA_SOURCE, specialty: '' },
@@ -111,6 +112,19 @@ function isIndexableDoctor(d) {
   return !!(d.bio || d.bioEn || d.specialtyDetail || d.specialtyDetailEn);
 }
 
+function cityHubLinks(currentId, zh) {
+  const cities = [
+    ['beijing-international-hospitals', '北京', 'Beijing'],
+    ['shanghai-international-hospitals', '上海', 'Shanghai'],
+    ['guangzhou-international-hospitals', '广州', 'Guangzhou'],
+    ['chengdu-international-hospitals', '成都', 'Chengdu']
+  ];
+  const links = cities.filter(([cid]) => cid !== currentId)
+    .map(([cid, czh, cen]) => `<a href="topic?id=${cid}" style="color:var(--primary);margin-right:14px">${esc(zh ? czh : cen)} →</a>`).join('');
+  return `<h2 style="font-size:17px;margin:22px 0 10px">${zh ? '其他城市医院对照' : 'Compare other cities'}</h2>
+    <p style="line-height:1.9;margin:0">${links}<a href="topic?id=visa-entry" style="color:var(--primary);margin-right:14px">${zh ? '签证与入境' : 'Visa &amp; entry'} →</a><a href="guide" style="color:var(--primary)">${zh ? '免费咨询' : 'Free enquiry'} →</a></p>`;
+}
+
 // Topic-specific, data-derived tables (never hardcoded numbers).
 export function topicContent(id, lang) {
   const zh = lang === 'zh';
@@ -146,10 +160,20 @@ export function topicContent(id, lang) {
       ).join('、');
       return `<p style="line-height:1.9;margin:0 0 8px"><strong>${esc(ins)}（${(byInsurer[ins] || []).length} 家）</strong>：${list}</p>`;
     }).join('');
+    const directHospitals = s.hospitals.filter(h => (h.insurance || []).length > 0);
+    const directLinks = directHospitals.map(h =>
+      `<a href="guide?hospital=${esc(h.id)}#consult" style="color:var(--primary);display:inline-block;margin:0 12px 6px 0">${esc(zh ? h.name : (h.nameEn || h.name))} →</a>`
+    ).join('');
     extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">按保险机构查看医院名单</h2>${insurerRows}
-      <p style="line-height:1.9;margin:10px 0 0">直付（Direct Billing）指医院与保险公司直接结算，通常只需支付自付部分；事后理赔（Reimbursement）需先全额垫付再凭发票与病历申请报销。出发前请向医院国际部与承保方同时确认网络状态、免赔额与理赔范围。</p>`;
+      <p style="line-height:1.9;margin:10px 0 0">直付（Direct Billing）指医院与保险公司直接结算，通常只需支付自付部分；事后理赔（Reimbursement）需先全额垫付再凭发票与病历申请报销。出发前请向医院国际部与承保方同时确认网络状态、免赔额与理赔范围。</p>
+      <h2 style="font-size:17px;margin:22px 0 10px">${directHospitals.length} 家列明国际保险的医院：站内免费咨询入口</h2>
+      <p style="line-height:1.9;margin:0">${directLinks}</p>
+      <p style="line-height:1.9;margin:10px 0 0">提交咨询后由我们在本站内协助整理预核保信息与就诊问题，无需跳转其他平台。下方提供预核保邮件模板与理赔材料清单；常见问题见 <a href="qa?id=k005" style="color:var(--primary)">直付问答</a> 与 <a href="qa?id=k061" style="color:var(--primary)">理赔材料问答</a>。</p>`;
     extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Hospitals by insurer</h2>${insurerRows}
-      <p style="line-height:1.9;margin:10px 0 0">Direct billing means the hospital settles directly with your insurer and you pay only the uncovered portion; reimbursement requires upfront payment and a claim with invoices and records. Confirm network status, deductibles and coverage with both hospital and insurer before travel.</p>`;
+      <p style="line-height:1.9;margin:10px 0 0">Direct billing means the hospital settles directly with your insurer and you pay only the uncovered portion; reimbursement requires upfront payment and a claim with invoices and records. Confirm network status, deductibles and coverage with both hospital and insurer before travel.</p>
+      <h2 style="font-size:17px;margin:22px 0 10px">${directHospitals.length} hospitals listing international insurers: in-platform enquiry</h2>
+      <p style="line-height:1.9;margin:0">${directLinks}</p>
+      <p style="line-height:1.9;margin:10px 0 0">Submit an enquiry here to organize pre-verification details in-platform — no external platform required. A pre-verification email template and reimbursement checklist follow; see also <a href="qa?id=k005" style="color:var(--primary)">direct-billing Q&amp;A</a> and <a href="qa?id=k061" style="color:var(--primary)">reimbursement documents Q&amp;A</a>.</p>`;
   } else if (id === 'language-access') {
     leadZh = `${s.english} 家医院列明提供英语服务，占收录医院的 ${Math.round(s.english / s.hospitalCount * 100)}%；共记录 ${s.byLanguage.length} 种服务语言。口译与陪诊安排需提前向医院确认。`;
     leadEn = `${s.english} of ${s.hospitalCount} hospitals list English-language services (${Math.round(s.english / s.hospitalCount * 100)}%), with ${s.byLanguage.length} service languages recorded. Confirm interpreter availability in advance.`;
@@ -168,18 +192,28 @@ export function topicContent(id, lang) {
     });
     notesZh = '来源：复旦大学医院管理研究所，2024-11-16 发布；声誉值是专家投票量化结果，不等于患者评分或疗效保证。';
     notesEn = 'Source: Fudan University Hospital Management Institute, released 2024-11-16. Reputation scores reflect peer voting, not patient ratings or outcomes.';
-    titleZh = '复旦版2023中国医院专科声誉排行榜：38个专科数据与方法说明';
-    titleEn = 'How Chinese Hospitals Are Ranked: Fudan 2023 Specialty Reputation Data';
-    descZh = '说明复旦大学医院管理研究所同行专家声誉投票方法、2023 年榜单范围与局限性，并提供 38 个专科的原始数据、榜首医院与一手发布链接；声誉值不等于患者评分或疗效保证。';
-    descEn = 'How is the Fudan China Hospital Ranking compiled? Peer-expert reputation voting, 38 specialties, original publication links and limitations — reputation scores are not patient ratings or outcome guarantees.';
-    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">榜单如何产生，国际患者应如何解读</h2>
-      <p style="line-height:1.9;margin:0 0 10px">复旦版《中国医院专科声誉排行榜》由复旦大学医院管理研究所组织全国同行专家声誉投票形成，本站收录的是 2023 年度版本（2024-11-16 发布），每一个专科均保留原始发布链接与统计年份。声誉值反映同行专家对学科声誉的评价，并非患者满意度、治疗成功率或官方行政评级。</p>
-      <p style="line-height:1.9;margin:0 0 10px">对国际患者的实用建议：先按疾病所属专科查榜单确定候选医院，再逐一核验医院官网、国际部联系方式、服务语言与商业保险直付范围；诊疗决策以执业医师意见为准。</p>
-      <p style="line-height:1.9;margin:0">可信度核验：本页所有榜首医院均可跳转至 <a href="hospitals" style="color:var(--primary)">医院名录</a> 查看官方网站与联系方式，榜单数据来源见下方一手链接。</p>`;
-    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">How the ranking is compiled and how to read it</h2>
-      <p style="line-height:1.9;margin:0 0 10px">The Fudan China Hospital Specialty Reputation Ranking is produced by the Fudan University Hospital Management Institute through peer-expert reputation voting. Our dataset uses the 2023 edition (released 2024-11-16), with an original publication link and year for every specialty. Reputation scores reflect peer judgment — not patient satisfaction, success rates or a government accreditation.</p>
-      <p style="line-height:1.9;margin:0 0 10px">For international patients: start with the relevant specialty to shortlist hospitals, then verify each hospital's official website, international department contact, languages and direct-billing insurers. Clinical decisions belong to a qualified physician.</p>
-      <p style="line-height:1.9;margin:0">Verification: every No.1 hospital links to our <a href="hospitals" style="color:var(--primary)">hospital directory</a> with official contacts; the primary source is listed below.</p>`;
+    titleZh = '复旦中国医院排行榜：2024 综合五档与 2023 专科声誉数据';
+    titleEn = 'Fudan China Hospital Rankings: 2024 Tiers & 2023 Specialty Data';
+    descZh = '说明复旦版 2024 中国医院综合排行榜 A++++ 至 A 五档口径（同档不分先后）与 2023 专科声誉榜的区别，提供 38 个专科原始数据、榜首医院、2024 A++++ 档示例医院与一手发布链接；声誉值不等于患者评分或疗效保证。';
+    descEn = 'Understand the Fudan 2024 comprehensive hospital ranking (A++++ to A tiers, no order within a tier) vs. the 2023 specialty reputation ranking: 38 specialties, No.1 hospitals, A++++ examples and primary sources. Reputation scores are not patient ratings or outcome guarantees.';
+    const a4 = s.hospitals.filter(h => /2024 综合 A\+\+\+\+/i.test(h.ranking || ''));
+    const a4List = a4.map(h =>
+      `<a href="hospital-detail?id=${esc(h.id)}" style="color:var(--primary)">${esc(zh ? h.name : (h.nameEn || h.name))}</a>`
+    ).join('、');
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">2024 综合榜与 2023 专科榜：口径不同，请勿混用</h2>
+      <p style="line-height:1.9;margin:0 0 10px">复旦版《2024 年度中国医院综合排行榜》于 2024-11-16 发布，采用 A++++、A+++、A++、A+、A 五个等级，每档 20 家医院；<strong>同一等级不分先后、不设具体名次</strong>，以行政编码和笔画为序。这与按专科列出第 1 至第 10 名的《专科声誉排行榜》是两套不同口径，不能互相替代。原始综合榜见 <a href="${FUDAN_GENERAL_2024}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">复旦大学医院管理研究所综合榜（2024）</a>。</p>
+      <p style="line-height:1.9;margin:0 0 10px">本页数据表取自本站收录的 <strong>2023 年度专科声誉排行榜 ${rankings.length} 个专科</strong>，保留每一项的声誉值与原始发布链接。2024 综合榜 A++++ 档在本站医院资料中标注的示例医院包括：${a4List}；完整五档名单请以上述一手榜单为准。</p>
+      <h2 style="font-size:17px;margin:22px 0 10px">榜单如何产生，国际患者应如何解读</h2>
+      <p style="line-height:1.9;margin:0 0 10px">复旦版榜单由复旦大学医院管理研究所组织全国同行专家声誉投票形成。声誉值反映同行专家对学科声誉的评价，并非患者满意度、治疗成功率或官方行政评级。</p>
+      <p style="line-height:1.9;margin:0 0 10px">对国际患者的实用建议：先按疾病所属专科查 <a href="specialty-rankings" style="color:var(--primary)">科室排名</a> 与 <a href="topic?id=cancer-hospitals-china" style="color:var(--primary)">肿瘤专题</a> 确定候选医院，再逐一核验医院官网、国际部联系方式、服务语言与商业保险直付范围；诊疗决策以执业医师意见为准。</p>
+      <p style="line-height:1.9;margin:0">可信度核验：榜首与示例医院均可跳转至 <a href="hospitals" style="color:var(--primary)">医院名录</a> 查看官方网站与联系方式；常见问题见 <a href="qa?id=k008" style="color:var(--primary)">榜单评选方法</a> 与 <a href="qa?id=k079" style="color:var(--primary)">综合第一名的口径</a>。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">2024 overall ranking vs. 2023 specialty ranking</h2>
+      <p style="line-height:1.9;margin:0 0 10px">The Fudan 2024 China Hospital Comprehensive Ranking (released 2024-11-16) uses five grades — A++++, A+++, A++, A+ and A — with 20 hospitals per grade. <strong>Hospitals in the same grade are not ranked against each other</strong> and are ordered by administrative code and stroke count. This differs from the specialty reputation lists that rank hospitals 1–10 per specialty. Original overall ranking: <a href="${FUDAN_GENERAL_2024}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">Fudan 2024 Comprehensive Ranking</a>.</p>
+      <p style="line-height:1.9;margin:0 0 10px">The table above is our <strong>2023 Specialty Reputation Ranking across ${rankings.length} specialties</strong>, with original source links and scores. Hospitals labeled A++++ in our own records include: ${a4List}. Refer to the primary ranking for all five complete tiers.</p>
+      <h2 style="font-size:17px;margin:22px 0 10px">How the ranking is compiled and how to read it</h2>
+      <p style="line-height:1.9;margin:0 0 10px">Fudan rankings are produced through peer-expert reputation voting. Scores reflect peer judgment — not patient satisfaction, success rates or government accreditation.</p>
+      <p style="line-height:1.9;margin:0 0 10px">For international patients: start with the relevant specialty in <a href="specialty-rankings" style="color:var(--primary)">specialty rankings</a> or our <a href="topic?id=cancer-hospitals-china" style="color:var(--primary)">oncology brief</a>, then verify each hospital's official website, international department contact, languages and direct-billing insurers. Clinical decisions belong to a qualified physician.</p>
+      <p style="line-height:1.9;margin:0">Verification: every listed hospital links to our <a href="hospitals" style="color:var(--primary)">hospital directory</a>; see also <a href="qa?id=k008" style="color:var(--primary)">how the ranking works</a> and <a href="qa?id=k079" style="color:var(--primary)">the No.1 question</a>.</p>`;
   } else if (id === 'top-doctors') {
     const docs = readJSON('doctors').filter(d => d.status === 'published');
     const pass = docs.filter(isIndexableDoctor);
@@ -243,8 +277,8 @@ export function topicContent(id, lang) {
     ]);
     notesZh = '统计口径：data/hospitals.json 中 city=北京 的已发布记录；服务语言、直付保险与预约方式可能变动，请以医院官网及保险公司最新确认结果为准。';
     notesEn = 'Method: published records with city=Beijing in data/hospitals.json. Languages, direct billing and booking channels may change — confirm with the hospital and insurer.';
-    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">在北京就医的实用提示</h2><p style="line-height:1.9;margin:0">先按专科确定候选医院（可参考 <a href="specialty-rankings" style="color:var(--primary)">科室排名</a>），再核对医院官网的国际部电话、服务语言与保险直付范围；签证与入境规则以 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a> 为准。本页免费提供信息，不构成诊疗建议。</p>`;
-    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Practical notes for treatment in Beijing</h2><p style="line-height:1.9;margin:0">Shortlist by specialty first (see <a href="specialty-rankings" style="color:var(--primary)">specialty rankings</a>), then verify international department contacts, languages and direct billing on the hospital's official site. For entry rules see our <a href="qa?id=k001" style="color:var(--primary)">visa Q&amp;A</a>. Free information only — not medical advice.</p>`;
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">在北京就医的实用提示</h2><p style="line-height:1.9;margin:0">先按专科确定候选医院（可参考 <a href="specialty-rankings" style="color:var(--primary)">科室排名</a>），再核对医院官网的国际部电话、服务语言与保险直付范围；签证与入境规则以 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a> 为准。本页免费提供信息，不构成诊疗建议。</p>` + cityHubLinks(id, true);
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Practical notes for treatment in Beijing</h2><p style="line-height:1.9;margin:0">Shortlist by specialty first (see <a href="specialty-rankings" style="color:var(--primary)">specialty rankings</a>), then verify international department contacts, languages and direct billing on the hospital's official site. For entry rules see our <a href="qa?id=k001" style="color:var(--primary)">visa Q&amp;A</a>. Free information only — not medical advice.</p>` + cityHubLinks(id, false);
   } else if (id === 'international-patient-hospitals') {
     const byTypeZh = { public: '公立三甲医院', international: '外资/国际医院', private: '私立医院' };
     const byTypeEn = { public: 'Public Tertiary', international: 'International Hospital', private: 'Private Hospital' };
@@ -273,8 +307,8 @@ export function topicContent(id, lang) {
     ]);
     notesZh = '统计口径：data/hospitals.json 中 city=上海 的已发布记录；具体服务语言、直付保险与预约方式以医院官网及承保方确认为准。';
     notesEn = 'Method: published records with city=Shanghai in data/hospitals.json. Verify languages, direct billing and booking with the hospital and insurer.';
-    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">上海就医补充参考</h2><p style="line-height:1.9;margin:0">关于上海高水平公立医院国际医疗旅游试点，见 <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">试点政策与医院说明</a>；签证与入境规则见 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a>。本站免费提供信息，不构成诊疗建议。</p>`;
-    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Additional Shanghai notes</h2><p style="line-height:1.9;margin:0">For Shanghai's international medical tourism pilot see <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">our policy brief</a>; for entry rules see <a href="qa?id=k001" style="color:var(--primary)">our visa Q&amp;A</a>. Free information only — not medical advice.</p>`;
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">上海就医补充参考</h2><p style="line-height:1.9;margin:0">关于上海高水平公立医院国际医疗旅游试点，见 <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">试点政策与医院说明</a>；签证与入境规则见 <a href="qa?id=k001" style="color:var(--primary)">官方政策问答</a>。本站免费提供信息，不构成诊疗建议。</p>` + cityHubLinks(id, true);
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Additional Shanghai notes</h2><p style="line-height:1.9;margin:0">For Shanghai's international medical tourism pilot see <a href="topic?id=shanghai-international-medical-tourism" style="color:var(--primary)">our policy brief</a>; for entry rules see <a href="qa?id=k001" style="color:var(--primary)">our visa Q&amp;A</a>. Free information only — not medical advice.</p>` + cityHubLinks(id, false);
   } else if (id === 'cancer-hospitals-china') {
     const sp = readJSON('specialty-rankings').find(x => x.id === 'sp-oncology');
     const list = (sp && sp.hospitals) || [];
@@ -318,8 +352,8 @@ export function topicContent(id, lang) {
     ]);
     notesZh = `统计口径：data/hospitals.json 中 city=${city} 的已发布记录；服务语言、直付保险与预约方式以医院官网及承保方确认为准。`;
     notesEn = `Method: published records with city=${cityEn} in data/hospitals.json. Verify languages, direct billing and booking with the hospital and insurer.`;
-    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">${city}就医补充参考</h2><p style="line-height:1.9;margin:0">可按专科查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a>，签证与入境规则见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>。本站免费提供信息，不构成诊疗建议。</p>`;
-    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">${cityEn} treatment notes</h2><p style="line-height:1.9;margin:0">Shortlist by specialty using the <a href="specialty-rankings" style="color:var(--primary)">Fudan rankings</a>; see our <a href="topic?id=visa-entry" style="color:var(--primary)">visa source brief</a> for entry rules. Free information only — not medical advice.</p>`;
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">${city}就医补充参考</h2><p style="line-height:1.9;margin:0">可按专科查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a>，签证与入境规则见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>。本站免费提供信息，不构成诊疗建议。</p>` + cityHubLinks(id, true);
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">${cityEn} treatment notes</h2><p style="line-height:1.9;margin:0">Shortlist by specialty using the <a href="specialty-rankings" style="color:var(--primary)">Fudan rankings</a>; see our <a href="topic?id=visa-entry" style="color:var(--primary)">visa source brief</a> for entry rules. Free information only — not medical advice.</p>` + cityHubLinks(id, false);
   } else if (id === 'treatment-cost-comparison') {
     const news = readJSON('news');
     const ids = ['news-071', 'news-072', 'news-069', 'news-074', 'news-073', 'news-068'];
@@ -330,8 +364,44 @@ export function topicContent(id, lang) {
     rows = picked.map(n => [zh ? n.title : (n.titleEn || n.title), zh ? n.summary : (n.summaryEn || n.summary), n.source || '', n.date || '']);
     notesZh = '以上均为公开报道整理，非医院报价或支付承诺；实际费用以就诊医院书面明细为准。三城影像、化验、门诊与床位官方价目见 /prices。';
     notesEn = 'Compiled from public reports, not hospital quotes or payment guarantees. Actual charges follow the treating hospital’s written estimate; see /prices for official Beijing, Shanghai and Guangzhou item prices.';
-    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">官方价目与付款方式</h2><p style="line-height:1.9;margin:0">本站 <a href="prices" style="color:var(--primary)">官方价目参考</a> 按北京、上海、广州列出影像检查、化验、门诊与住院床位等政府指导价；公立医院国际部门诊参考约 300–1500 元、国际医院约 800–2500 元（见 <a href="qa?id=k038" style="color:var(--primary)">付款方式问答</a>）。国际商保直付范围见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>。</p>`;
-    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Official item prices &amp; payment</h2><p style="line-height:1.9;margin:0">Our <a href="prices" style="color:var(--primary)">official price reference</a> lists government-guided imaging, lab, consultation and bed prices in Beijing, Shanghai and Guangzhou. See <a href="qa?id=k038" style="color:var(--primary)">payment methods</a> and our <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">insurance direct-billing table</a>.</p>`;
+    const threeTierZh = `<h2 style="font-size:17px;margin:22px 0 10px">三档就医渠道与定价机制</h2>
+      <div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.7">
+        <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">对比维度</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">公立医院普通门诊</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">公立医院特需 / 国际医疗部</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">私立 / 国际医院</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">定价依据</td><td style="padding:8px;border-bottom:1px solid var(--border)">政府指导价，按项目逐项计费</td><td style="padding:8px;border-bottom:1px solid var(--border)">市场调节价，规模受监管比例限制</td><td style="padding:8px;border-bottom:1px solid var(--border)">市场调节价，按医院报价</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">门诊费参考</td><td style="padding:8px;border-bottom:1px solid var(--border)">普通门诊 <a href="prices" style="color:var(--primary)">$1–4 / 次</a>（官方价目）</td><td style="padding:8px;border-bottom:1px solid var(--border)">按医院书面报价，需单独预约</td><td style="padding:8px;border-bottom:1px solid var(--border)">按医院书面报价，含预约制服务</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">语言支持</td><td style="padding:8px;border-bottom:1px solid var(--border)">中文为主，部分医生可用英语</td><td style="padding:8px;border-bottom:1px solid var(--border)">通常配备双语员工与预约服务</td><td style="padding:8px;border-bottom:1px solid var(--border)">双语服务较常见</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">商业保险</td><td style="padding:8px;border-bottom:1px solid var(--border)">通常先自付、事后理赔</td><td style="padding:8px;border-bottom:1px solid var(--border)">大型公立医院国际部多签有直付协议</td><td style="padding:8px;border-bottom:1px solid var(--border)">商业保险直付较常见，需核对网络</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">急诊</td><td style="padding:8px;border-bottom:1px solid var(--border)">24 小时急诊科</td><td style="padding:8px;border-bottom:1px solid var(--border)">依托所在医院急诊资源</td><td style="padding:8px;border-bottom:1px solid var(--border)">多为急症门诊，需确认急诊能力</td></tr>
+          <tr><td style="padding:8px">适合场景</td><td style="padding:8px">复杂重症、预算敏感</td><td style="padding:8px">顶级专科 + 语言与保险兼顾</td><td style="padding:8px">语言优先、体检与家庭医疗</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.8;margin:8px 0 0">定价机制依据国家医疗服务价格政策与本站 <a href="prices" style="color:var(--primary)">官方价目参考</a>；特需与国际部、私立医院费用为市场调节价，本站不提供报价，请向医院索取书面明细。</p>`;
+    const threeTierEn = `<h2 style="font-size:17px;margin:22px 0 10px">Three care tiers and how pricing works</h2>
+      <div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.7">
+        <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Dimension</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Public general outpatient</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Public VIP / International Dept.</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Private / International hospital</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Pricing basis</td><td style="padding:8px;border-bottom:1px solid var(--border)">Government-guided item prices</td><td style="padding:8px;border-bottom:1px solid var(--border)">Market-priced, capped by regulation</td><td style="padding:8px;border-bottom:1px solid var(--border)">Market-priced</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Consultation fee</td><td style="padding:8px;border-bottom:1px solid var(--border)"><a href="prices" style="color:var(--primary)">$1–4 / visit</a> (official price lists)</td><td style="padding:8px;border-bottom:1px solid var(--border)">Hospital written quote, separate booking</td><td style="padding:8px;border-bottom:1px solid var(--border)">Hospital written quote, appointment-based</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Language</td><td style="padding:8px;border-bottom:1px solid var(--border)">Mostly Chinese; some English-speaking doctors</td><td style="padding:8px;border-bottom:1px solid var(--border)">Usually bilingual staff and booking</td><td style="padding:8px;border-bottom:1px solid var(--border)">Bilingual service commonly available</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Insurance</td><td style="padding:8px;border-bottom:1px solid var(--border)">Usually pay upfront, claim later</td><td style="padding:8px;border-bottom:1px solid var(--border)">Many major public international departments sign direct-billing agreements</td><td style="padding:8px;border-bottom:1px solid var(--border)">Direct billing common; verify network</td></tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Emergency</td><td style="padding:8px;border-bottom:1px solid var(--border)">24-hour emergency department</td><td style="padding:8px;border-bottom:1px solid var(--border)">Access to host hospital emergency care</td><td style="padding:8px;border-bottom:1px solid var(--border)">Often urgent-care clinic, not full ED</td></tr>
+          <tr><td style="padding:8px">Best fit</td><td style="padding:8px">Complex conditions, budget-sensitive</td><td style="padding:8px">Top specialty plus language &amp; insurance</td><td style="padding:8px">Language priority, checkups, family care</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.8;margin:8px 0 0">Pricing basis follows national medical service price policy and our <a href="prices" style="color:var(--primary)">official price reference</a>. VIP/international and private fees are market-priced; we do not quote prices — request a written estimate from the hospital.</p>`;
+    const sourceCards = picked.map(n => {
+      const u = String(n.sourceUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return `<li style="margin-bottom:6px"><a href="news-detail?id=${esc(n.id)}" style="color:var(--primary)">${esc(zh ? n.title : (n.titleEn || n.title))}</a> — ${esc(n.source || '')}（${esc(n.date || '')}）· <a href="${u}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">${zh ? '原始报道 ↗' : 'Original report ↗'}</a></li>`;
+    }).join('');
+    extraZh = `${threeTierZh}
+      <h2 style="font-size:17px;margin:22px 0 10px">6 条可比费用公开报道（一手来源）</h2>
+      <ul style="font-size:13px;line-height:1.8;margin:0 0 14px;padding-left:20px">${sourceCards}</ul>
+      <h2 style="font-size:17px;margin:22px 0 10px">官方价目与付款方式</h2><p style="line-height:1.9;margin:0">本站 <a href="prices" style="color:var(--primary)">官方价目参考</a> 按北京、上海、广州列出影像检查、化验、门诊与住院床位等政府指导价；每家医院可接受的实际付款方式与商保直付范围不同，见 <a href="qa?id=k038" style="color:var(--primary)">付款方式问答</a> 与 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>。需要按病种整理信息可在 <a href="guide" style="color:var(--primary)">本站免费咨询</a> 提交。</p>`;
+    extraEn = `${threeTierEn}
+      <h2 style="font-size:17px;margin:22px 0 10px">6 public reports with primary sources</h2>
+      <ul style="font-size:13px;line-height:1.8;margin:0 0 14px;padding-left:20px">${sourceCards}</ul>
+      <h2 style="font-size:17px;margin:22px 0 10px">Official item prices &amp; payment</h2><p style="line-height:1.9;margin:0">Our <a href="prices" style="color:var(--primary)">official price reference</a> lists government-guided imaging, lab, consultation and bed prices in Beijing, Shanghai and Guangzhou. Payment methods and direct billing vary by hospital — see <a href="qa?id=k038" style="color:var(--primary)">payment methods</a> and our <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">insurance direct-billing table</a>. Submit a <a href="guide" style="color:var(--primary)">free in-platform enquiry</a> to organize condition-specific questions.</p>`;
   }
 
   return { def, lead: zh ? leadZh : leadEn, headers: zh ? headersZh : headersEn, rows,

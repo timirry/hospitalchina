@@ -273,6 +273,58 @@ export function prerenderHome(html, lang) {
   return out;
 }
 
+export function prerenderRankings(html, lang) {
+  const zh = lang === 'zh';
+  const src = 'https://rank.cn-healthcare.com/fudan/national-general/year/2024';
+  const block = zh
+    ? `<div class="panel" id="rankingMethodBlock" style="max-width:900px;margin:0 auto 22px;line-height:1.9;font-size:13.5px">
+        <h2 style="font-size:17px;margin:0 0 10px">2024 综合榜与 2023 专科榜：口径不同，请勿混用</h2>
+        <p style="margin:0 0 8px">复旦版《2024 年度中国医院综合排行榜》于 2024-11-16 发布，采用 A++++、A+++、A++、A+、A 五档，每档 20 家，<strong>同档不分先后、不设具体名次</strong>。本页医院顺序仅作目录浏览，不代表官方名次。</p>
+        <p style="margin:0 0 8px">本站收录的 38 个专科前 10 强与声誉值来自《2023 年度中国医院专科声誉排行榜》，每个专科均保留原始发布链接与年份；两套榜单口径不同，选院时请先按专科确定候选，再核验医院官网、国际部、语言与保险直付。</p>
+        <p style="margin:0">核验日期 ${VERIFIED_AT} · <a href="topic?id=fudan-rankings" style="color:var(--primary)">数据来源与方法说明 →</a> · <a href="qa?id=k008" style="color:var(--primary)">榜单如何评选</a> · <a href="qa?id=k079" style="color:var(--primary)">综合第一名口径</a> · <a href="${src}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">2024 综合榜一手来源</a></p>
+      </div>`
+    : `<div class="panel" id="rankingMethodBlock" style="max-width:900px;margin:0 auto 22px;line-height:1.9;font-size:13.5px">
+        <h2 style="font-size:17px;margin:0 0 10px">2024 overall tiers vs. 2023 specialty ranking</h2>
+        <p style="margin:0 0 8px">The Fudan 2024 China Hospital Comprehensive Ranking (released 2024-11-16) uses five grades — A++++, A+++, A++, A+, A — with 20 hospitals per grade. <strong>Hospitals within the same grade are not ranked against each other.</strong> The order on this page is for browsing only, not an official rank.</p>
+        <p style="margin:0 0 8px">Our 38 specialty top-10 lists with reputation scores come from the 2023 Specialty Reputation Ranking, each with its original publication link and year. The two lists use different methods: shortlist by specialty first, then verify each hospital's official website, international department, languages and direct-billing insurers.</p>
+        <p style="margin:0">Verified ${VERIFIED_AT} · <a href="topic?id=fudan-rankings" style="color:var(--primary)">Methodology &amp; source data →</a> · <a href="qa?id=k008" style="color:var(--primary)">How rankings work</a> · <a href="qa?id=k079" style="color:var(--primary)">The No.1 question</a> · <a href="${src}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">Primary 2024 overall ranking</a></p>
+      </div>`;
+  return replaceOnce(html, '<div id="rankingMethodBlock"></div>', block);
+}
+
+export function prerenderPrices(html, lang) {
+  const zh = lang === 'zh';
+  const news = readJSON('news');
+  const ids = ['news-071', 'news-072', 'news-069', 'news-074', 'news-073', 'news-068'];
+  const picked = ids.map(i => news.find(n => n.id === i)).filter(Boolean);
+  const cards = picked.map(n => {
+    const u = String(n.sourceUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    return `<li style="margin-bottom:6px"><a href="news-detail?id=${esc(n.id)}" style="color:var(--primary)">${esc(zh ? n.title : (n.titleEn || n.title))}</a> — ${esc(n.source || '')}（${esc(n.date || '')}）· <a href="${u}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">${zh ? '原始报道 ↗' : 'Original ↗'}</a></li>`;
+  }).join('');
+  const block = `<section class="price-block" id="pricesTiers">
+    <div class="price-block-head"><span class="price-block-num">00</span><h2>${zh ? '三档就医渠道与定价机制' : 'Three care tiers &amp; pricing rules'}</h2></div>
+    <div class="price-rule-grid">
+      <div class="price-rule-card"><div class="price-rule-city"><span class="price-rule-dot"></span>${zh ? '公立医院普通门诊' : 'Public general outpatient'}</div><p>${zh ? '政府指导价、按项目逐项计费；下表门诊与检查价目均属此档。中文环境为主，通常先自付后理赔。' : 'Government-guided item prices — the tables below belong to this tier. Mostly Chinese-language, usually pay upfront and claim later.'}</p></div>
+      <div class="price-rule-card"><div class="price-rule-city"><span class="price-rule-dot"></span>${zh ? '公立医院特需 / 国际医疗部' : 'Public VIP / International Dept.'}</div><p>${zh ? '市场调节价，规模受监管比例限制；通常配双语员工与预约服务，大型医院国际部多与商保签约。费用需向医院索取书面报价。' : 'Market-priced with regulated capacity limits; usually bilingual staff and direct-billing agreements. Request a written estimate from the hospital.'}</p></div>
+      <div class="price-rule-card"><div class="price-rule-city"><span class="price-rule-dot"></span>${zh ? '私立 / 国际医院' : 'Private / International hospital'}</div><p>${zh ? '市场调节价，预约制与双语服务较常见，商保直付较多；费用需向医院索取书面报价。' : 'Market-priced, appointment-based with bilingual service and more direct billing. Request a written estimate.'}</p></div>
+    </div>
+    <p style="font-size:12.5px;line-height:1.8;margin:12px 0 0">${zh ? '完整三档对比见' : 'Full comparison:'} <a href="topic?id=treatment-cost-comparison" style="color:var(--primary)">${zh ? '中国医疗费用对照专题' : 'treatment cost comparison'}</a> · ${zh ? '付款方式见' : 'payment methods:'} <a href="qa?id=k038" style="color:var(--primary)">${zh ? '付款方式问答' : 'payment Q&amp;A'}</a></p>
+    <h3 style="font-size:16px;margin:20px 0 8px">${zh ? '可比费用公开报道（一手来源）' : 'Public cost comparisons (primary sources)'}</h3>
+    <ul style="font-size:13px;line-height:1.8;margin:0;padding-left:20px">${cards}</ul>
+  </section>`;
+  return replaceOnce(html, '<div id="pricesTiers"></div>', block);
+}
+
+export function prerenderNews(html, lang) {
+  const zh = lang === 'zh';
+  const published = readJSON('news').filter(n => n.status === 'published').map(n => String(n.date || '').trim()).filter(Boolean).sort();
+  const latest = published[published.length - 1] || VERIFIED_AT;
+  const htmlBlock = zh
+    ? `<p style="margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.85)">最新报道日期 ${esc(latest)} · 核验日期 ${VERIFIED_AT} · 所有报道均附原始来源与发布日期</p>`
+    : `<p style="margin-top:10px;font-size:12.5px;color:rgba(255,255,255,.85)">Latest report date ${esc(latest)} · Verified ${VERIFIED_AT} · Every article carries its original source and publication date</p>`;
+  return replaceOnce(html, '<div id="newsFreshness"></div>', `<div id="newsFreshness">${htmlBlock}</div>`);
+}
+
 export function prerenderDetail(html, lang, page, entity) {
   if (!entity) return html;
   let out = html;
@@ -292,6 +344,21 @@ export function prerenderDetail(html, lang, page, entity) {
       `<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>`);
     const services = (entity.services || []).slice(0, 8).map(s => `<span class="tag tag-outline" style="margin:0 6px 6px 0">${esc(s)}</span>`).join('');
     if (services) out = replaceOnce(out, '<div id="hServices"></div>', `<div id="hServices">${services}</div>`);
+    const chips = (entity.services || []).slice(0, 6).map(s =>
+      `<span class="tag" style="background:rgba(255,255,255,.18);color:#fff;margin:0 6px 6px 0">${esc(s)}</span>`).join('');
+    const langs = (entity.languages || []).slice(0, 5).join('、');
+    const ins = (entity.insurance || []).slice(0, 6).join('、');
+    const quick = lang === 'zh'
+      ? `<div class="panel mt-20" id="firstScreenSummary" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:1.8">
+          <strong>国际患者服务速览</strong> · ${esc(entity.level || '')} · 服务语言：${esc(langs || '需核实')} · 列明商业保险：${esc(ins || '需核实')}
+          <div style="margin-top:8px">${chips}</div>
+          <p style="margin:8px 0 0">${esc(truncate(intl, 200))}</p>
+        </div>`
+      : `<div class="panel mt-20" id="firstScreenSummary" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:1.8">
+          <strong>International patient services at a glance</strong> · ${esc(entity.level || '')} · Languages: ${esc(langs || 'Verify')} · Listed insurers: ${esc(ins || 'Verify')}
+          <div style="margin-top:8px">${chips}</div>
+          <p style="margin:8px 0 0">${esc(truncate(intl, 220))}</p>
+        </div>`;
     const conv = lang === 'zh'
       ? `<div class="alert alert-success mt-20" id="inPlatformConversion" style="font-size:13px;line-height:1.8">
           <strong>免费咨询与预约协助（本站内完成）</strong><br>
@@ -303,8 +370,7 @@ export function prerenderDetail(html, lang, page, entity) {
           hospitalchina.org is an independent third-party information platform, not the official website of ${esc(name)}. Official hospital links are shown for source verification only. All enquiries are handled here — no external platform required.
           <div style="margin-top:10px"><a href="guide?hospital=${esc(entity.id)}#consult" class="btn btn-primary">Enquire about this hospital →</a></div>
         </div>`;
-    out = out.replace(`<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>`,
-      `<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>` + conv);
+    out = replaceOnce(out, '<div id="firstScreenSummary"></div>', quick + conv);
     out = replaceOnce(out, '<a href="guide#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>',
       `<a href="guide?hospital=${esc(entity.id)}#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>`);
   } else if (page === 'news-detail.html') {
@@ -314,10 +380,14 @@ export function prerenderDetail(html, lang, page, entity) {
       `<h1 id="articleTitle" style="font-size:28px;line-height:1.4">${esc(title)}</h1>`);
     out = replaceOnce(out, '<span id="crumbCat"></span>', `<span id="crumbCat">${esc(cat)}</span>`);
     out = replaceOnce(out, '<p class="en" id="articleMeta" style="margin-top:12px"></p>',
-      `<p class="en" id="articleMeta" style="margin-top:12px">${esc([entity.source, entity.date, cat].filter(Boolean).join(' · '))}</p>`);
+      `<p class="en" id="articleMeta" style="margin-top:12px">${esc([entity.source, entity.date, cat, lang === 'zh' ? '核验 ' + VERIFIED_AT : 'Verified ' + VERIFIED_AT].filter(Boolean).join(' · '))}</p>`);
+    const fresh = isMvpNews(entity.id)
+      ? (lang === 'zh' ? `最近更新 ${VERIFIED_AT}（正文核验） · 核验日期 ${VERIFIED_AT}` : `Last updated ${VERIFIED_AT} (body verified) · Verified ${VERIFIED_AT}`)
+      : (lang === 'zh' ? `最近更新 ${entity.date || VERIFIED_AT} · 核验日期 ${VERIFIED_AT}` : `Last updated ${entity.date || VERIFIED_AT} · Verified ${VERIFIED_AT}`);
+    const freshHtml = `<p class="text-muted" style="font-size:12px;line-height:1.8;margin:14px 0 0">${esc(fresh)}</p>`;
     const bodyHtml = isMvpNews(entity.id)
-      ? `<div class="panel" id="articleBody" style="line-height:1.9">${newsBody(entity, lang).html}</div>`
-      : `<div class="panel" id="articleBody"><p style="font-size:15.5px;line-height:2;color:var(--text)">${esc(localField(entity, 'summary', lang))}</p><p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-top:16px">${esc(lang === 'zh' ? (entity.summaryEn || '') : (entity.summary || ''))}</p></div>`;
+      ? `<div class="panel" id="articleBody" style="line-height:1.9">${newsBody(entity, lang).html}${freshHtml}</div>`
+      : `<div class="panel" id="articleBody"><p style="font-size:15.5px;line-height:2;color:var(--text)">${esc(localField(entity, 'summary', lang))}</p><p style="font-size:14px;line-height:1.9;color:var(--text-muted);margin-top:16px">${esc(lang === 'zh' ? (entity.summaryEn || '') : (entity.summary || ''))}</p>${freshHtml}</div>`;
     out = replaceOnce(out, '<div class="panel" id="articleBody"></div>', bodyHtml);
   } else if (page === 'specialty-detail.html') {
     const name = localField(entity, 'name', lang);
@@ -380,7 +450,7 @@ export function pageStructuredData(page, entity, lang, origin, canonical) {
       '@type': 'Article', '@id': canonical + '#article',
       headline: title.slice(0, 110), description: truncate(localField(entity, 'summary', lang), 300),
       image: [entity.image || origin + '/assets/hospital-alliance-logo.png'],
-      datePublished: published, dateModified: published,
+      datePublished: published, dateModified: isMvpNews(entity.id) && VERIFIED_AT > (published || '') ? VERIFIED_AT : published,
       inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
       author: { '@type': 'Organization', name: 'China International Hospital Alliance', url: origin + '/' },
       publisher: { '@id': origin + '/#organization' },

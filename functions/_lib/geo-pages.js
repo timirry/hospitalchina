@@ -137,6 +137,39 @@ function provenanceBlock(lang, sources, notes) {
   </div>`;
 }
 
+function insuranceChecklist(lang) {
+  const zh = lang === 'zh';
+  const template = zh
+    ? `主题：国际患者保险直付预核保咨询（[医院名称] / [计划名称]）
+姓名（与护照一致）：
+国籍 / 护照号后四位：
+拟就诊医院与科室 / 国际部：
+诊断或疑似病情（附英文病历与影像报告）：
+预计就诊日期与门诊 / 住院类型：
+保险公司与保单名称 / 会员号（可隐去敏感号段）：
+请确认：① 该院该科室是否在网络内、能否直付；② 免赔额、赔付比例与年度上限；③ 是否需预授权与押金；④ 需提前提交哪些材料；⑤ 请邮件书面确认。`
+    : `Subject: Direct-billing pre-verification request ([Hospital] / [Plan name])
+Full name (as in passport):
+Nationality / last 4 digits of passport:
+Hospital, department & international office:
+Diagnosis or condition (attach translated records & imaging reports):
+Expected dates and outpatient / inpatient type:
+Insurer, plan name & member ID (sensitive digits may be masked):
+Please confirm: (1) in-network status & direct billing for this department; (2) deductible, coinsurance and annual limits; (3) pre-authorisation or deposit requirements; (4) documents required in advance; (5) written/email confirmation.`;
+  const items = zh
+    ? ['明细发票（逐项列明收费项目）', '详细收据与缴费凭条', '诊断证明（医院盖章）', '处方与检查 / 检验报告', '出院小结或门诊病历（及英文翻译件）', '保险公司要求的预授权与理赔申请表']
+    : ['Itemized invoice listing every charge', 'Detailed receipt and payment slips', 'Diagnosis certificate (hospital-stamped)', 'Prescriptions and lab / imaging reports', 'Discharge summary or outpatient records (with English translation)', 'Pre-authorisation and claim forms required by the insurer'];
+  return `<div class="panel mt-20" id="insuranceChecklist">
+    <h3 style="font-size:15px;margin:0 0 10px">${zh ? '预核保邮件模板与理赔材料清单' : 'Pre-verification email template &amp; reimbursement checklist'}</h3>
+    <p style="font-size:13px;line-height:1.8;margin:0 0 8px">${zh ? '将以下信息同时发给医院国际部与承保方，并索取书面或邮件确认；实际网络状态、免赔额与赔付以保单条款及医院书面答复为准。本站不代收保费、不承诺赔付。' : 'Send the details below to both the hospital international office and your insurer, and request written or email confirmation. Network status, deductibles and coverage are governed by policy terms and the hospital’s written reply. We do not collect premiums or guarantee claims.'}</p>
+    <pre id="preAuthTemplate" style="white-space:pre-wrap;word-break:break-word;background:#f6f8fb;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12.5px;line-height:1.8;margin:0 0 12px">${esc(template)}</pre>
+    <p style="font-size:13px;line-height:1.8;margin:0 0 6px"><strong>${zh ? '事后理赔材料清单' : 'Reimbursement document checklist'}</strong></p>
+    <ol style="font-size:13px;line-height:1.8;margin:0 0 12px;padding-left:20px">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
+    <p style="font-size:12px;color:var(--text-muted);line-height:1.8;margin:0 0 12px">${zh ? '多数保险公司要求英文翻译件，可请医院国际办公室协助开具；完整直付医院名单见' : 'Most insurers require English translations; ask the hospital’s international office for assistance. Full hospital list:'} <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">${zh ? '保险直付对照表' : 'direct-billing table'}</a>${zh ? '，相关问答见' : ' · Related:'} <a href="qa?id=k061" style="color:var(--primary)">${zh ? '理赔材料问答' : 'reimbursement Q&amp;A'}</a>。</p>
+    <a href="guide#consult" class="btn btn-outline">${zh ? '通过本站提交预核保咨询 →' : 'Submit pre-verification enquiry here →'}</a>
+  </div>`;
+}
+
 function qaExtra(id, lang) {
   const zh = lang === 'zh';
   const h1 = readJSON('hospitals').find(h => h.id === 'h-001');
@@ -150,13 +183,47 @@ function qaExtra(id, lang) {
           <p style="line-height:1.9;margin:0">Rules change — confirm documents and permitted stay with your local Chinese embassy and the hospital's international office. See our <a href="topic?id=visa-entry" style="color:var(--primary)">primary-source brief</a> and <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a>.</p></div>`;
   }
   if (id === 'k005') {
-    return zh
+    const steps = zh
       ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">直付前核验三步与政策背景</h3>
           <p style="line-height:1.9;margin:0 0 8px">① 将保单与计划名称发至医院国际部预核保；② 与保险公司确认该院是否在网络内、免赔额与赔付比例；③ 出发前取得书面或邮件确认。中国网 2026-09 报道指出，跨境医疗直接结算刚起步，不足三成国际保险可直接结算，因此预核保尤为必要。</p>
-          <p style="line-height:1.9;margin:0">本站收录 12 家医院公开列明的 6 个国际保险品牌（Aetna、Cigna、Bupa、Allianz、AXA、MSH），逐院名单见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>；如无法直付，理赔材料清单见 <a href="qa?id=k061" style="color:var(--primary)">理赔材料问答</a>。</p></div>`
+          <p style="line-height:1.9;margin:0">本站收录 12 家医院公开列明的 6 个国际保险品牌（Aetna、Cigna、Bupa、Allianz、AXA、MSH），逐院名单与站内咨询入口见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>。</p></div>`
       : `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">Three-step pre-verification &amp; policy context</h3>
           <p style="line-height:1.9;margin:0 0 8px">① Send your policy details to the hospital's international office for pre-verification; ② confirm network status, deductible and coverage with your insurer; ③ obtain written or email confirmation before travel. A China.org.cn report (2026-09) notes direct cross-border settlement is still emerging, with under 30% of international insurance directly settleable.</p>
-          <p style="line-height:1.9;margin:0">Our dataset lists 6 international insurers across 12 hospitals (Aetna, Cigna, Bupa, Allianz, AXA, MSH); see the <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a> and our <a href="qa?id=k061" style="color:var(--primary)">reimbursement documents Q&amp;A</a>.</p></div>`;
+          <p style="line-height:1.9;margin:0">Our dataset lists 6 international insurers across 12 hospitals (Aetna, Cigna, Bupa, Allianz, AXA, MSH); see the <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a> for the hospital list and in-platform enquiry links.</p></div>`;
+    return steps + insuranceChecklist(lang);
+  }
+  if (id === 'k078') {
+    const cityHub = [
+      ['beijing-international-hospitals', '北京', 'Beijing'],
+      ['shanghai-international-hospitals', '上海', 'Shanghai'],
+      ['guangzhou-international-hospitals', '广州', 'Guangzhou'],
+      ['chengdu-international-hospitals', '成都', 'Chengdu']
+    ].map(([tid, czh, cen]) =>
+      `<a href="topic?id=${tid}" style="color:var(--primary);margin-right:14px">${zh ? czh : cen} →</a>`
+    ).join('');
+    return zh
+      ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">三档就医渠道对照（不是简单二选一）</h3>
+          <div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.7">
+            <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">维度</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">公立普通门诊</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">公立特需 / 国际医疗部</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">私立 / 外资国际医院</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">定价</td><td style="padding:8px;border-bottom:1px solid var(--border)">政府指导价，<a href="prices" style="color:var(--primary)">官方价目</a></td><td style="padding:8px;border-bottom:1px solid var(--border)">市场调节价，需书面报价</td><td style="padding:8px;border-bottom:1px solid var(--border)">市场调节价，需书面报价</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">临床与语言</td><td style="padding:8px;border-bottom:1px solid var(--border)">专科实力最强，中文为主</td><td style="padding:8px;border-bottom:1px solid var(--border)">同一批资深专家，通常配双语员工</td><td style="padding:8px;border-bottom:1px solid var(--border)">双语服务与预约制为主，罕见重症多转诊公立</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">保险与急诊</td><td style="padding:8px;border-bottom:1px solid var(--border)">多为事后理赔；24 小时急诊科</td><td style="padding:8px;border-bottom:1px solid var(--border)">大型医院多签商保直付；依托本院急诊</td><td style="padding:8px;border-bottom:1px solid var(--border)">商保直付较常见；多为急症门诊</td></tr>
+            </tbody>
+          </table></div>
+          <p style="line-height:1.9;margin:10px 0 0">选择顺序：先按病情查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a> 确定医院，再按语言与保险需求决定普通门诊或国际部。城市对照：<b>${cityHub}</b>；完整选院路径见 <a href="topic?id=international-patient-hospitals" style="color:var(--primary)">外国患者选院指南</a>，费用见 <a href="topic?id=treatment-cost-comparison" style="color:var(--primary)">三档费用对比</a>。</p>
+        </div>`
+      : `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">Three care tiers — not just a two-way choice</h3>
+          <div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:13px;line-height:1.7">
+            <thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Dimension</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Public general outpatient</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Public VIP / International Dept.</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--border)">Private / International hospital</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Pricing</td><td style="padding:8px;border-bottom:1px solid var(--border)">Government-guided, <a href="prices" style="color:var(--primary)">official prices</a></td><td style="padding:8px;border-bottom:1px solid var(--border)">Market-priced, written quote</td><td style="padding:8px;border-bottom:1px solid var(--border)">Market-priced, written quote</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Care &amp; language</td><td style="padding:8px;border-bottom:1px solid var(--border)">Strongest specialty depth, mainly Chinese</td><td style="padding:8px;border-bottom:1px solid var(--border)">Same senior specialists, usually bilingual staff</td><td style="padding:8px;border-bottom:1px solid var(--border)">Bilingual &amp; appointment-based; complex cases often referred to public hospitals</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid var(--border)">Insurance &amp; emergency</td><td style="padding:8px;border-bottom:1px solid var(--border)">Usually reimbursement; 24-hour ED</td><td style="padding:8px;border-bottom:1px solid var(--border)">Direct billing common at major hospitals; host ED</td><td style="padding:8px;border-bottom:1px solid var(--border)">Direct billing common; urgent-care clinic rather than full ED</td></tr>
+            </tbody>
+          </table></div>
+          <p style="line-height:1.9;margin:10px 0 0">Start with <a href="specialty-rankings" style="color:var(--primary)">specialty reputation rankings</a>, then choose the care tier by language and insurance needs. City guides: <b>${cityHub}</b>; see also <a href="topic?id=international-patient-hospitals" style="color:var(--primary)">how to choose a hospital</a> and <a href="topic?id=treatment-cost-comparison" style="color:var(--primary)">three-tier cost comparison</a>.</p>
+        </div>`;
   }
   if (id === 'k019' && h1) {
     return zh
@@ -294,6 +361,7 @@ export function renderTopicPage(topic, lang, request, env) {
         </table></div>
       </div>
       ${content.extra ? `<div class="panel mt-20" id="topicNotes">${content.extra}</div>` : ''}
+      ${topic.id === 'insurance-direct-billing' ? insuranceChecklist(lang) : ''}
       ${provenanceBlock(lang, sources, notes)}
       <div class="mt-20"><a href="guide" class="btn btn-outline">${zh ? '免费咨询 →' : 'Free information request →'}</a></div>
     </div>

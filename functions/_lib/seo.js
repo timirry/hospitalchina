@@ -3,10 +3,10 @@
 import { I18N, LANGS } from './i18n-data.js';
 import { readJSON } from './data.js';
 import { specialtyMeta, newsMeta } from './longtail.js';
-import { QA_CURATION, TOPIC_DEFS, VERIFIED_AT } from './geo-content.js';
+import { QA_CURATION, TOPIC_DEFS, VERIFIED_AT, isMvpNews } from './geo-content.js';
 import {
   esc, resolveEntity, detailTitle, detailDescription, detailKeywords,
-  prerenderHome, prerenderDetail, pageStructuredData, faqStructuredData
+  prerenderHome, prerenderDetail, prerenderRankings, prerenderPrices, prerenderNews, pageStructuredData, faqStructuredData
 } from './ssr-content.js';
 
 export const SEO_PAGES = {
@@ -175,6 +175,9 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
 
   // Pre-render real content in the initial HTML for crawlers.
   if (page === 'index.html') out = prerenderHome(out, lang);
+  else if (page === 'rankings.html') out = prerenderRankings(out, lang);
+  else if (page === 'prices.html') out = prerenderPrices(out, lang);
+  else if (page === 'news.html') out = prerenderNews(out, lang);
   else if (DETAIL_PAGES.has(page)) out = prerenderDetail(out, lang, page, entity);
   return out;
 }
@@ -275,7 +278,8 @@ export function serveSitemapPart(request, env, part) {
   } else if (part === 'news') {
     for (const n of readJSON('news').filter(x => x.status === 'published')) {
       const qs = '?id=' + encodeURIComponent(n.id);
-      const mod = newsLastmod(n.date) || VERIFIED_AT;
+      const pub = newsLastmod(n.date) || VERIFIED_AT;
+      const mod = isMvpNews(n.id) && VERIFIED_AT > pub ? VERIFIED_AT : pub;
       for (const l of detailLangs) {
         body += xmlUrl(origin, 'news-detail', l.code, qs, mod, '0.7', 'monthly', true);
       }

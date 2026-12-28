@@ -142,8 +142,8 @@
       "排行榜",
       "权威"
     ],
-    "answerEn": "China's most authoritative hospital ranking is the Fudan University Hospital Ranking, published every November, based on specialty reputation (votes from 5,000+ specialists) plus research output. The National Health Commission performance assessment is another reference covering quality, efficiency, development and satisfaction. This website's doctor score combines Fudan specialty reputation, clinical experience and verified patient ratings. Rankings are for reference only — they cannot guarantee individual outcomes and are not medical advice.",
-    "answerZh": "中国最权威的医院排名是复旦版中国医院排行榜，每年11月发布，基于专科声誉（5000多名专家投票）和科研学术。国家卫健委绩效考核是另一参考，涵盖医疗质量、运营效率、持续发展和满意度。本站医生综合评分结合复旦专科声誉、临床经验和已审核患者评价。排名仅供参考——不能保证个体疗效，也不构成医疗建议。",
+    "answerEn": "China's most authoritative hospital ranking is the Fudan University Hospital Ranking, released around November each year. The 2024 overall list uses five grades (A++++ to A), 20 hospitals per grade with no ranking within a grade; specialty lists rank the top 10 per specialty using peer votes from 5,000+ specialists plus research output. The National Health Commission performance assessment is another reference. Our internal doctor score is for directory ordering only, not a patient rating or outcome measure. Rankings are for reference only — not medical advice.",
+    "answerZh": "中国最权威的医院排名是复旦版中国医院排行榜，每年 11 月前后发布。2024 综合榜采用 A++++ 至 A 五档、每档 20 家、同档不分先后；专科声誉榜则按专科列出前 10 名及声誉值，基于 5000 多名同行专家投票与科研学术指标。国家卫健委绩效考核是另一参考。本站医生综合评分仅用于站内目录排序，不是患者评价或疗效评分。排名仅供参考，不能保证个体疗效，也不构成医疗建议。",
     "source": "Fudan Ranking",
     "related": []
   },
@@ -1322,8 +1322,8 @@
       "private hospital",
       "区别"
     ],
-    "answerEn": "International/foreign-invested hospitals (United Family, Jiahui, Parkway) offer Western-style care, English as the working language, direct insurance billing and hotel-like environments. Public hospital international departments combine China's top clinical expertise with international service standards. Choose international hospitals for comfort/language; choose public hospital international departments for access to the country's top specialists and complex cases.",
-    "answerZh": "国际/外资医院（和睦家、嘉会、百汇）提供西式诊疗、英文工作语言、保险直付和酒店式环境。公立医院国际部则结合中国顶尖临床技术与国际化服务。注重舒适和语言可选国际医院；需要顶尖专家和复杂病例诊疗可选公立医院国际部。",
+    "answerEn": "International patients in China can choose among three care tiers: (1) public general outpatient clinics, open to all with a passport and billed item-by-item at government-guided prices, mainly in Chinese and suited to complex conditions and budget-sensitive care; (2) VIP / International Departments inside public tertiary hospitals, offering the same senior specialists in a separate area with booking, bilingual support and private-insurance direct billing at market-regulated prices; (3) private / foreign-invested international hospitals, appointment-based with multilingual service and direct billing, often better for language, checkups and family care. Our 105 hospital profiles list grade, languages and insurers for verification.",
+    "answerZh": "在中国就医可按三档渠道选择：① 公立医院普通门诊，对所有人开放、凭护照挂号，按政府指导价逐项收费，中文环境为主，适合复杂重症与预算敏感患者；② 公立医院特需部 / 国际医疗部，同一医院的资深专家在独立区域接诊，提供预约、双语与国际商保直付，按市场调节价收费，兼顾临床实力与服务；③ 私立 / 外资国际医院，以预约制、多语种和保险直付为主，费用通常为市场价，适合语言优先、体检与家庭医疗。本站 105 家医院资料中已标注等级、服务语言与列明保险，可逐院核验。",
     "source": "General information",
     "related": [
       "h-009",
@@ -1340,8 +1340,8 @@
       "number one",
       "最好医院"
     ],
-    "answerEn": "By Fudan 2024 comprehensive ranking: PUMCH is No.1 overall; West China Hospital No.2. By specialty: Huashan (neurosurgery), Cancer Hospital CAMS (oncology), Jishuitan (orthopedics), Zhongshan Ophthalmic Center (ophthalmology), Ruijin (hematology), Zhongshan First Hospital (organ transplantation) are each No.1 in their field. The best hospital depends on your condition — tell me what you need help with.",
-    "answerZh": "复旦2024综合排名：北京协和医院全国第一，华西医院第二。专科排名：华山（神经外科）、医科院肿瘤医院（肿瘤）、积水潭（骨科）、中山眼科中心（眼科）、瑞金（血液科）、中山一院（器官移植）各为专科第一。最好的医院取决于您的病情——请告诉我您需要哪方面帮助。",
+    "answerEn": "The Fudan 2024 China Hospital Comprehensive Ranking uses five grades (A++++, A+++, A++, A+, A), 20 hospitals per grade with no order within a grade. Peking Union Medical College Hospital, West China Hospital and 18 others are all in the A++++ tier — there is no official No.1 or No.2. In our 2023 Specialty Reputation Ranking, Cancer Hospital CAMS (oncology), Beijing Jishuitan Hospital (orthopedics), Zhongshan Ophthalmic Center (ophthalmology), Huashan Hospital (infectious diseases, dermatology) and Ruijin Hospital (endocrinology) lead their respective specialties. The best hospital depends on your condition — tell us what you need help with.",
+    "answerZh": "复旦版《2024 年度中国医院综合排行榜》采用 A++++、A+++、A++、A+、A 五个等级，每档 20 家、同档不分先后，北京协和医院、四川大学华西医院等 20 家同列 A++++ 档，因此不存在官方的「全国第一、第二」名次。按本站收录的 2023 年度专科声誉榜，中国医学科学院肿瘤医院（肿瘤科）、北京积水潭医院（骨科）、中山大学中山眼科中心（眼科）、复旦大学附属华山医院（感染科、皮肤科）、上海交通大学医学院附属瑞金医院（内分泌科）各为相应专科榜首。最好的医院取决于病情——请告诉我您需要哪方面帮助。",
     "source": "Fudan Ranking",
     "related": []
   },
