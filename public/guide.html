@@ -25,12 +25,13 @@
       <p class="section-subtitle" data-i18n="consult.sub">Our international patient coordinators will reply within 1–2 business days.</p>
       <div class="direct-contact-bar">
         <span data-i18n="contact.free">Free · No registration required</span>
-        <a href="mailto:timirry@foxmail.com">✉ <span data-i18n="contact.email">Consultation Email</span>: timirry@foxmail.com</a>
-        <a href="https://wa.me/timirry" target="_blank" rel="noopener">💬 <span data-i18n="contact.whatsapp">WhatsApp</span>: timirry</a>
+        <a href="#consultForm"><span data-i18n="consult.submit">Submit Request</span> →</a>
       </div>
+      <div id="hospitalContext" class="alert alert-success" style="max-width:700px;margin:0 auto 16px;display:none"></div>
       <div style="max-width:700px;margin:0 auto">
-        <form class="form-card" onsubmit="submitConsult(event)">
+        <form class="form-card" id="consultForm" onsubmit="submitConsult(event)">
           <div id="consultAlert"></div>
+          <input type="hidden" id="cHospital" value="">
           <div class="form-row">
             <div class="form-group"><label data-i18n="consult.name">Full Name</label><input id="cName" required></div>
             <div class="form-group"><label data-i18n="consult.email">Email</label><input id="cEmail" type="email" required></div>
@@ -84,6 +85,7 @@
         country: document.getElementById('cCountry').value.trim(),
         topic: document.getElementById('cTopic').value,
         content: document.getElementById('cMessage').value.trim(),
+        hospital: document.getElementById('cHospital').value.trim(),
         website: document.getElementById('cWebsite').value
       };
       const alertBox = document.getElementById('consultAlert');
@@ -104,9 +106,24 @@
       }
     }
 
+    function initHospitalContext() {
+      const hid = new URLSearchParams(location.search).get('hospital') || '';
+      if (!/^h-\d{3,4}$/.test(hid)) return;
+      document.getElementById('cHospital').value = hid;
+      api('/api/hospitals/' + encodeURIComponent(hid)).then(h => {
+        if (!h || !h.id) return;
+        const box = document.getElementById('hospitalContext');
+        box.style.display = 'block';
+        box.textContent = currentLang === 'zh'
+          ? '您正在咨询：' + (h.name || '') + '（本站为独立第三方信息平台，所有咨询均在本站完成，无需跳转其他平台）'
+          : 'Enquiry about: ' + (h.nameEn || h.name || '') + ' (independent information platform — all enquiries handled here, no external platform)';
+      }).catch(() => {});
+    }
+
     window.onLangChange = renderGuide;
     mountLayout('guide');
     renderGuide();
+    initHospitalContext();
   </script>
 </body>
 </html>

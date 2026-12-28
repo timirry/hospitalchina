@@ -4,6 +4,7 @@
 
 const EMAIL_RE = /^[^\s@<>\r\n,;]+@[^\s@<>\r\n,;]+\.[^\s@<>\r\n,;]+$/;
 const MAX_LEN = { name: 120, email: 200, country: 120, topic: 160, content: 4000 };
+const HOSPITAL_RE = /^h-\d{3,4}$/;
 
 export function validateInquiry(body) {
   if (!body || typeof body !== 'object') return { error: 'Invalid payload' };
@@ -20,6 +21,9 @@ export function validateInquiry(body) {
     out[field] = s;
   }
   if (!EMAIL_RE.test(out.email)) return { error: 'Invalid email address' };
+  const hospital = typeof body.hospital === 'string' ? body.hospital.trim() : '';
+  if (hospital && !HOSPITAL_RE.test(hospital)) return { error: 'Invalid hospital reference' };
+  out.hospital = hospital;
   return { data: out };
 }
 
@@ -37,6 +41,11 @@ export async function ensureSchema(db) {
     notify_status TEXT NOT NULL DEFAULT 'pending',
     notify_error TEXT
   )`).run();
+  try {
+    await db.prepare('ALTER TABLE inquiries ADD COLUMN hospital TEXT').run();
+  } catch (e) {
+    // Column already exists on deployed D1 — safe to ignore.
+  }
 }
 
 export async function hashIp(ip, env) {
@@ -58,9 +67,9 @@ export async function isRateLimited(db, ipHash, seconds = 60, max = 2) {
 export async function saveInquiry(db, data, ipHash, id) {
   const createdAt = new Date().toISOString();
   await db.prepare(
-    `INSERT INTO inquiries (id, name, email, country, topic, content, status, created_at, ip_hash, notify_status)
-     VALUES (?, ?, ?, ?, ?, ?, 'new', ?, ?, 'pending')`
-  ).bind(id, data.name, data.email, data.country, data.topic, data.content, createdAt, ipHash).run();
+    `INSERT INTO inquiries (id, name, email, country, topic, content, hospital, status, created_at, ip_hash, notify_status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, 'pending')`
+  ).bind(id, data.name, data.email, data.country, data.topic, data.content, data.hospital || '', createdAt, ipHash).run();
   return { id, created_at: createdAt };
 }
 
@@ -91,6 +100,7 @@ export function buildInquiryMail(env, inquiry) {
     'Email: ' + inquiry.email,
     'Country / Region: ' + inquiry.country,
     'Topic: ' + inquiry.topic,
+    ...(inquiry.hospital ? ['Hospital ID: ' + inquiry.hospital] : []),
     '',
     'Message:',
     inquiry.content
@@ -102,7 +112,8 @@ export function buildInquiryMail(env, inquiry) {
     ['Name', inquiry.name],
     ['Email', inquiry.email],
     ['Country / Region', inquiry.country],
-    ['Topic', inquiry.topic]
+    ['Topic', inquiry.topic],
+    ...(inquiry.hospital ? [['Hospital', inquiry.hospital]] : [])
   ].map(([k, v]) => `<tr><td style="padding:6px 12px;color:#64748b;font-weight:600">${e(k)}</td><td style="padding:6px 12px">${e(v)}</td></tr>`).join('');
   const html = `<div style="font-family:Arial,sans-serif;max-width:640px;color:#0f172a">
     <h2 style="margin:0 0 12px">New consultation request</h2>

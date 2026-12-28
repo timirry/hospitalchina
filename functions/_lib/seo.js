@@ -121,7 +121,7 @@ export function injectSEO(html, lang, page, request, env, query = {}) {
       url: origin + '/', logo: origin + '/assets/logo.svg', image: origin + '/assets/hospital-alliance-logo.png',
       description: 'An international medical alliance connecting China\'s top hospitals and experts to provide overseas patients with comprehensive, caring, cost-effective one-stop healthcare services.',
       email: 'timirry@foxmail.com', address: { '@type': 'PostalAddress', addressCountry: 'CN' },
-      areaServed: { '@type': 'Place', name: 'Worldwide' }, sameAs: ['https://wa.me/timirry'],
+      areaServed: { '@type': 'Place', name: 'Worldwide' },
       ...(orgBr ? { identifier: { '@type': 'PropertyValue', name: 'Business Registration Number', value: orgBr } } : {})
     },
     { '@type': 'WebSite', '@id': webId, url: origin + '/', name: 'China International Hospital Alliance', inLanguage: 'en', publisher: { '@id': orgId } }

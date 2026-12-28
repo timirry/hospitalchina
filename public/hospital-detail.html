@@ -146,7 +146,7 @@
       const contact = [
         [t('detail.address'), currentLang === 'zh' ? h.address : h.addressEn],
         [t('detail.phone'), h.phone], [t('detail.email'), h.email],
-        [t('detail.website'), `<a href="${h.website}" target="_blank" style="color:var(--primary)">${h.website}</a>`]
+        [t('detail.website'), `<a href="${escapeHtml(h.website)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">${escapeHtml(h.website)}</a> <span style="font-size:11px;color:var(--text-muted)">${currentLang === 'zh' ? '（信息来源核验，非本站转化入口）' : '(source verification only)'}</span>`]
       ];
       document.getElementById('hContact').innerHTML = contact.map(([l,v]) =>
         `<div class="info-row"><div class="info-label">${l}</div><div class="info-value">${v || '-'}</div></div>`).join('');

@@ -39,7 +39,10 @@ export const QA_CURATION = [
   { id: 'k078', questionEn: 'International private hospitals vs. public tertiary hospitals in China', questionZh: '中国外资国际医院与公立三甲医院有什么区别？', category: 'Choosing a Hospital', sourceLabel: '105-hospital dataset (type, level, insurance, languages)', sourceUrl: '/topic?id=hospital-network', extraUrl: '/hospitals', specialty: '' },
   { id: 'k079', questionEn: 'Which hospital is ranked No.1 in China overall?', questionZh: '中国综合排名第一的医院是哪家？', category: 'Rankings', sourceLabel: 'Fudan 2024 China Hospital Ranking (cited in hospital record)', sourceUrl: '/hospital-detail?id=h-001', extraUrl: '/rankings', specialty: '' },
   { id: 'k081', questionEn: 'What is the step-by-step process for an international patient in China?', questionZh: '外籍患者来华就医的完整流程是什么？', category: 'Process', sourceLabel: 'hospitalchina.org process guide + hospital official information', sourceUrl: '/process', extraUrl: '/guide', specialty: '' },
-  { id: 'k084', questionEn: 'How can I verify a Chinese hospital’s accreditation and legitimacy?', questionZh: '如何核实中国医院的资质与认证？', category: 'Trust & Verification', sourceLabel: 'National Class A Tertiary designation + JCI certification records', sourceUrl: '/topic?id=accreditation-quality', extraUrl: '/hospitals', specialty: '' }
+  { id: 'k084', questionEn: 'How can I verify a Chinese hospital’s accreditation and legitimacy?', questionZh: '如何核实中国医院的资质与认证？', category: 'Trust & Verification', sourceLabel: 'National Class A Tertiary designation + JCI certification records', sourceUrl: '/topic?id=accreditation-quality', extraUrl: '/hospitals', specialty: '' },
+  { id: 'k061', questionEn: 'What documents do I need for Chinese medical insurance reimbursement?', questionZh: '中国医疗保险公司理赔需要哪些材料？', category: 'Insurance & Payment', sourceLabel: 'International patient reimbursement guidance', sourceUrl: '/topic?id=insurance-direct-billing', extraUrl: CHINANET_SOURCE, specialty: '' },
+  { id: 'k065', questionEn: 'Can foreign patients use China’s public medical insurance?', questionZh: '外籍患者可以使用中国医保吗？', category: 'Insurance & Payment', sourceLabel: 'Public insurance eligibility rules + hospital official information', sourceUrl: '/topic?id=insurance-direct-billing', extraUrl: '/hospitals', specialty: '' },
+  { id: 'k038', questionEn: 'What payment methods do Chinese hospitals accept?', questionZh: '中国医院支持哪些付款方式？', category: 'Cost', sourceLabel: 'Hospital official information compiled by hospitalchina.org', sourceUrl: '/prices', extraUrl: '/guide', specialty: '' }
 ];
 
 export const TOPIC_DEFS = [
@@ -55,7 +58,10 @@ export const TOPIC_DEFS = [
   { id: 'international-patient-hospitals', titleEn: 'China Hospitals for Foreigners: How to Choose & Where to Start', titleZh: '外国患者如何选择中国医院：类型、资质与就诊路径', category: 'Guide', sourceLabel: '105 hospital official profiles + Fudan rankings', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
   { id: 'shanghai-international-hospitals', titleEn: 'Best Hospitals in Shanghai for International Patients: 21 Verified Profiles', titleZh: '上海适合外籍患者的医院：21 家可核验资料对照', category: 'City Guide', sourceLabel: '21 Shanghai hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
   { id: 'cancer-hospitals-china', titleEn: 'Best Cancer Hospitals in China: Fudan 2023 Ranking & Profiles', titleZh: '中国肿瘤医院排名前十：复旦2023榜单与医院资料', category: 'Specialty Guide', sourceLabel: 'Fudan 2023 Specialty Reputation Ranking (Oncology) + hospital profiles', sourceUrl: FUDAN_BASE + '41', verifiedAt: VERIFIED_AT },
-  { id: 'shanghai-international-medical-tourism', titleEn: 'Shanghai International Medical Tourism Pilot: Verified Public Hospitals', titleZh: '上海高水平公立医院国际医疗旅游试点：可核验信息', category: 'Policy & Access', sourceLabel: 'China News Service (2026-01) + hospital official profiles', sourceUrl: CHINANEWS_SOURCE, verifiedAt: VERIFIED_AT }
+  { id: 'shanghai-international-medical-tourism', titleEn: 'Shanghai International Medical Tourism Pilot: Verified Public Hospitals', titleZh: '上海高水平公立医院国际医疗旅游试点：可核验信息', category: 'Policy & Access', sourceLabel: 'China News Service (2026-01) + hospital official profiles', sourceUrl: CHINANEWS_SOURCE, verifiedAt: VERIFIED_AT },
+  { id: 'guangzhou-international-hospitals', titleEn: 'Best Hospitals in Guangzhou for International Patients: 10 Verified Profiles', titleZh: '广州适合外籍患者的医院：10 家可核验资料对照', category: 'City Guide', sourceLabel: '10 Guangzhou hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'chengdu-international-hospitals', titleEn: 'Best Hospitals in Chengdu for International Patients: 4 Verified Profiles', titleZh: '成都适合外籍患者的医院：4 家可核验资料对照', category: 'City Guide', sourceLabel: '4 Chengdu hospital official profiles compiled by hospitalchina.org', sourceUrl: '/hospitals', verifiedAt: VERIFIED_AT },
+  { id: 'treatment-cost-comparison', titleEn: 'Cost of Medical Treatment in China: Official Price References & International Comparison', titleZh: '中国医疗费用参考：官方价目与国际对比', category: 'Cost Data', sourceLabel: 'Official government price lists + People’s Daily / China Economic News / Xinhua reports', sourceUrl: '/prices', verifiedAt: VERIFIED_AT }
 ];
 
 // Top 20 high-intent news items for MVP full-body enrichment.
@@ -296,6 +302,36 @@ export function topicContent(id, lang) {
     notesEn = 'Source: China News Service (2026-01). Only explicitly named hospitals are listed; the remaining pilot institutions are not inferred. Verify with official notices.';
     extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">上海国际患者医院对照</h2><p style="line-height:1.9;margin:0">上海 21 家收录医院的语言服务、国际保险与官网见 <a href="topic?id=shanghai-international-hospitals" style="color:var(--primary)">上海医院对照表</a>；签证政策见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>。</p>`;
     extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Compare Shanghai hospitals</h2><p style="line-height:1.9;margin:0">Languages, insurers and official websites for 21 Shanghai hospitals are in our <a href="topic?id=shanghai-international-hospitals" style="color:var(--primary)">Shanghai directory</a>; see also our <a href="topic?id=visa-entry" style="color:var(--primary)">visa source brief</a>.</p>`;
+  } else if (id === 'guangzhou-international-hospitals' || id === 'chengdu-international-hospitals') {
+    const city = id.startsWith('guangzhou') ? '广州' : '成都';
+    const cityEn = id.startsWith('guangzhou') ? 'Guangzhou' : 'Chengdu';
+    const list = s.hospitals.filter(h => h.city === city);
+    const eng = list.filter(h => (h.languages || []).some(l => /English/i.test(l))).length;
+    const ins = [...new Set(list.flatMap(h => h.insurance || []))];
+    leadZh = `本站收录${city} ${list.length} 家医院资料，其中 ${eng} 家列明英语服务、覆盖 ${ins.length} 个国际商业保险品牌；以下按官方资料列出可核验信息，供外籍患者筛选。`;
+    leadEn = `Our directory covers ${list.length} hospitals in ${cityEn}, ${eng} listing English-language services and ${ins.length} international insurers. Compare verified official details below.`;
+    headersZh = ['医院', '等级', '英语', '国际保险', '官网']; headersEn = ['Hospital', 'Level', 'English', 'International insurers', 'Official website'];
+    rows = list.map(h => [
+      zh ? h.name : (h.nameEn || h.name), h.level || '',
+      (h.languages || []).some(l => /English/i.test(l)) ? (zh ? '有' : 'Yes') : (zh ? '需核实' : 'Verify'),
+      (h.insurance || []).join(', ') || (zh ? '需核实' : 'Verify'), h.website || ''
+    ]);
+    notesZh = `统计口径：data/hospitals.json 中 city=${city} 的已发布记录；服务语言、直付保险与预约方式以医院官网及承保方确认为准。`;
+    notesEn = `Method: published records with city=${cityEn} in data/hospitals.json. Verify languages, direct billing and booking with the hospital and insurer.`;
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">${city}就医补充参考</h2><p style="line-height:1.9;margin:0">可按专科查 <a href="specialty-rankings" style="color:var(--primary)">复旦专科声誉榜</a>，签证与入境规则见 <a href="topic?id=visa-entry" style="color:var(--primary)">一手来源汇编</a>。本站免费提供信息，不构成诊疗建议。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">${cityEn} treatment notes</h2><p style="line-height:1.9;margin:0">Shortlist by specialty using the <a href="specialty-rankings" style="color:var(--primary)">Fudan rankings</a>; see our <a href="topic?id=visa-entry" style="color:var(--primary)">visa source brief</a> for entry rules. Free information only — not medical advice.</p>`;
+  } else if (id === 'treatment-cost-comparison') {
+    const news = readJSON('news');
+    const ids = ['news-071', 'news-072', 'news-069', 'news-074', 'news-073', 'news-068'];
+    const picked = ids.map(i => news.find(n => n.id === i)).filter(Boolean);
+    leadZh = `中国医疗费用显著低于欧美，但具体金额取决于治疗项目、医院与耗材。以下汇总人民日报、中国经济新闻网、新华网等公开报道中的可比数据，并指向本站官方价目表；本页不是治疗报价，请以医院书面报价为准。`;
+    leadEn = `Treatment in China is generally far less expensive than in Western countries, though exact charges depend on procedure, hospital and materials. Below are verifiable comparisons from People's Daily, China Economic News and Xinhua, plus our official price reference. This is not a treatment quote.`;
+    headersZh = ['主题', '公开报道要点', '来源', '日期']; headersEn = ['Topic', 'Reported comparison', 'Source', 'Date'];
+    rows = picked.map(n => [zh ? n.title : (n.titleEn || n.title), zh ? n.summary : (n.summaryEn || n.summary), n.source || '', n.date || '']);
+    notesZh = '以上均为公开报道整理，非医院报价或支付承诺；实际费用以就诊医院书面明细为准。三城影像、化验、门诊与床位官方价目见 /prices。';
+    notesEn = 'Compiled from public reports, not hospital quotes or payment guarantees. Actual charges follow the treating hospital’s written estimate; see /prices for official Beijing, Shanghai and Guangzhou item prices.';
+    extraZh = `<h2 style="font-size:17px;margin:22px 0 10px">官方价目与付款方式</h2><p style="line-height:1.9;margin:0">本站 <a href="prices" style="color:var(--primary)">官方价目参考</a> 按北京、上海、广州列出影像检查、化验、门诊与住院床位等政府指导价；公立医院国际部门诊参考约 300–1500 元、国际医院约 800–2500 元（见 <a href="qa?id=k038" style="color:var(--primary)">付款方式问答</a>）。国际商保直付范围见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>。</p>`;
+    extraEn = `<h2 style="font-size:17px;margin:22px 0 10px">Official item prices &amp; payment</h2><p style="line-height:1.9;margin:0">Our <a href="prices" style="color:var(--primary)">official price reference</a> lists government-guided imaging, lab, consultation and bed prices in Beijing, Shanghai and Guangzhou. See <a href="qa?id=k038" style="color:var(--primary)">payment methods</a> and our <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">insurance direct-billing table</a>.</p>`;
   }
 
   return { def, lead: zh ? leadZh : leadEn, headers: zh ? headersZh : headersEn, rows,

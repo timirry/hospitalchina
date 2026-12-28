@@ -62,10 +62,14 @@ export function detailTitle(page, entity, lang) {
   if (!entity) return null;
   if (page === 'hospital-detail.html') {
     const name = localField(entity, 'name', lang);
+    const city = localField(entity, 'city', lang);
+    const cityEn = entity.cityEn || '';
     if (entity.id === 'h-003' && lang === 'zh') return '瑞金医院国际部：预约方式、语言服务与保险直付';
+    const dupEn = lang !== 'zh' && readJSON('hospitals').filter(h => h.nameEn === entity.nameEn).length > 1;
+    const enName = dupEn ? `${name} (${entity.name})` : name;
     return lang === 'zh'
-      ? `${name} - 医院介绍、国际部与预约指南`
-      : `${name} | International Patient Guide & Hospital Profile`;
+      ? `${name}（${city}）国际部与预约指南`
+      : `${enName} (${cityEn}): International Services & Patient Guide`;
   }
   if (page === 'news-detail.html') {
     return localField(entity, 'title', lang);
@@ -87,7 +91,12 @@ export function detailDescription(page, entity, lang) {
     if (entity.id === 'h-003' && lang === 'zh') {
       return truncate(`上海交通大学医学院附属瑞金医院国际医疗部提供独立门诊与住院服务，支持 Aetna、Cigna、Bupa、AXA 直付，可接待英语与法语区患者，并设国际患者办公室协助预约、翻译与费用咨询。官网 ${entity.website || ''}，电话 ${entity.phone || ''}。`, 175);
     }
-    return truncate(localField(entity, 'intro', lang), 175);
+    const intro = localField(entity, 'intro', lang);
+    const intl = localField(entity, 'internationalDetail', lang);
+    const ins = (entity.insurance || []).slice(0, 4).join(', ');
+    const level = entity.level || '';
+    return truncate([intro, intl, level && (lang === 'zh' ? `等级：${level}` : `Level: ${level}`),
+      ins && (lang === 'zh' ? `列明国际保险：${ins}` : `Insurers listed: ${ins}`)].filter(Boolean).join(' '), 175);
   }
   if (page === 'news-detail.html') {
     return truncate(newsMeta(entity, lang).description || localField(entity, 'summary', lang), 175);
@@ -281,6 +290,23 @@ export function prerenderDetail(html, lang, page, entity) {
     const intl = localField(entity, 'internationalDetail', lang);
     if (intl) out = replaceOnce(out, '<p id="hIntlDetail" class="intro-text"></p>',
       `<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>`);
+    const services = (entity.services || []).slice(0, 8).map(s => `<span class="tag tag-outline" style="margin:0 6px 6px 0">${esc(s)}</span>`).join('');
+    if (services) out = replaceOnce(out, '<div id="hServices"></div>', `<div id="hServices">${services}</div>`);
+    const conv = lang === 'zh'
+      ? `<div class="alert alert-success mt-20" id="inPlatformConversion" style="font-size:13px;line-height:1.8">
+          <strong>免费咨询与预约协助（本站内完成）</strong><br>
+          本站为独立第三方信息平台，非${esc(name)}官方网站；医院官网与电话仅作信息来源核验。提交咨询后由我们在站内跟进，无需跳转其他平台。
+          <div style="margin-top:10px"><a href="guide?hospital=${esc(entity.id)}#consult" class="btn btn-primary">免费咨询该医院 →</a></div>
+        </div>`
+      : `<div class="alert alert-success mt-20" id="inPlatformConversion" style="font-size:13px;line-height:1.8">
+          <strong>Free in-platform enquiry &amp; booking assistance</strong><br>
+          hospitalchina.org is an independent third-party information platform, not the official website of ${esc(name)}. Official hospital links are shown for source verification only. All enquiries are handled here — no external platform required.
+          <div style="margin-top:10px"><a href="guide?hospital=${esc(entity.id)}#consult" class="btn btn-primary">Enquire about this hospital →</a></div>
+        </div>`;
+    out = out.replace(`<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>`,
+      `<p id="hIntlDetail" class="intro-text">${esc(intl)}</p>` + conv);
+    out = replaceOnce(out, '<a href="guide#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>',
+      `<a href="guide?hospital=${esc(entity.id)}#consult" class="btn btn-outline" data-i18n="hero.explore">Request Consultation</a>`);
   } else if (page === 'news-detail.html') {
     const title = localField(entity, 'title', lang);
     const cat = catLabel(entity.category, lang);
@@ -339,7 +365,12 @@ export function pageStructuredData(page, entity, lang, origin, canonical) {
         addressCountry: 'CN'
       },
       medicalSpecialty: (entity.specialties || []).slice(0, 10),
-      availableLanguage: entity.languages || undefined
+      availableLanguage: entity.languages || undefined,
+      contactPoint: {
+        '@type': 'ContactPoint', contactType: 'international patient information',
+        telephone: entity.phone || undefined, email: entity.email || undefined,
+        url: entity.website || undefined, availableLanguage: entity.languages || undefined
+      }
     });
   } else if (page === 'news-detail.html') {
     const isoDate = (String(entity.date || '').match(/^(\d{4})(?:-(\d{2}))?/) || [])

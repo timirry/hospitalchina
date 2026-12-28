@@ -162,7 +162,7 @@
             <td><strong>${escapeHtml(item.name||'')}</strong></td>
             <td><a href="mailto:${escapeHtml(item.email||'')}">${escapeHtml(item.email||'')}</a></td>
             <td>${escapeHtml(item.country||'')}</td>
-            <td>${escapeHtml(item.topic||'')}</td>
+            <td>${escapeHtml(item.topic||'')}${item.hospital?`<br><span class="tag tag-outline">${escapeHtml(item.hospital)}</span>`:''}</td>
             <td style="max-width:320px;white-space:pre-wrap">${escapeHtml(item.content||'')}</td>
             <td><span class="tag ${item.status==='replied'?'tag-green':'tag-warn'}">${escapeHtml(item.status||'new')}</span></td>
             <td><span class="tag ${item.notify_status==='sent'?'tag-green':'tag-warn'}">${escapeHtml(item.notify_status||'pending')}</span>${item.notify_error?`<br><span class="text-muted" style="font-size:10px">${escapeHtml(item.notify_error)}</span>`:''}</td>

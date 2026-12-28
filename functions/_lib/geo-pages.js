@@ -149,6 +149,15 @@ function qaExtra(id, lang) {
           <p style="line-height:1.9;margin:0 0 8px">A China.org.cn report (2026-09) notes there is no standalone medical visa yet: treatment trips usually use the S2 visa (up to 180 days), and direct cross-border insurance settlement is still emerging, with under 30% of international insurance directly settleable. The NIA extended transit visa-free stay to 240 hours in 2025, and the MFA announced 30-day unilateral visa-free entry for eligible nationalities in 2024.</p>
           <p style="line-height:1.9;margin:0">Rules change — confirm documents and permitted stay with your local Chinese embassy and the hospital's international office. See our <a href="topic?id=visa-entry" style="color:var(--primary)">primary-source brief</a> and <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a>.</p></div>`;
   }
+  if (id === 'k005') {
+    return zh
+      ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">直付前核验三步与政策背景</h3>
+          <p style="line-height:1.9;margin:0 0 8px">① 将保单与计划名称发至医院国际部预核保；② 与保险公司确认该院是否在网络内、免赔额与赔付比例；③ 出发前取得书面或邮件确认。中国网 2026-09 报道指出，跨境医疗直接结算刚起步，不足三成国际保险可直接结算，因此预核保尤为必要。</p>
+          <p style="line-height:1.9;margin:0">本站收录 12 家医院公开列明的 6 个国际保险品牌（Aetna、Cigna、Bupa、Allianz、AXA、MSH），逐院名单见 <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">保险直付对照表</a>；如无法直付，理赔材料清单见 <a href="qa?id=k061" style="color:var(--primary)">理赔材料问答</a>。</p></div>`
+      : `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">Three-step pre-verification &amp; policy context</h3>
+          <p style="line-height:1.9;margin:0 0 8px">① Send your policy details to the hospital's international office for pre-verification; ② confirm network status, deductible and coverage with your insurer; ③ obtain written or email confirmation before travel. A China.org.cn report (2026-09) notes direct cross-border settlement is still emerging, with under 30% of international insurance directly settleable.</p>
+          <p style="line-height:1.9;margin:0">Our dataset lists 6 international insurers across 12 hospitals (Aetna, Cigna, Bupa, Allianz, AXA, MSH); see the <a href="topic?id=insurance-direct-billing" style="color:var(--primary)">direct-billing table</a> and our <a href="qa?id=k061" style="color:var(--primary)">reimbursement documents Q&amp;A</a>.</p></div>`;
+  }
   if (id === 'k019' && h1) {
     return zh
       ? `<div class="panel mt-20" id="qaExtra"><h3 style="font-size:15px;margin:0 0 10px">北京协和医院官方渠道与预约提示</h3>

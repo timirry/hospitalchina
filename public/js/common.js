@@ -70,9 +70,9 @@ function renderFooter() {
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer.contact">${t('footer.contact')}</h4>
-          <a href="mailto:timirry@foxmail.com" title="timirry@foxmail.com">✉ <span data-i18n="contact.email">${t('contact.email')}</span></a>
-          <a href="https://wa.me/timirry" target="_blank" rel="noopener" title="timirry">💬 <span data-i18n="contact.whatsapp">${t('contact.whatsapp')}</span></a>
+          <a href="guide">✉ ${currentLang === 'zh' ? '站内免费咨询' : 'Free in-platform enquiry'}</a>
           <small class="contact-hint" data-i18n="contact.free">${t('contact.free')}</small>
+          <small class="contact-hint">${currentLang === 'zh' ? '所有咨询均在本站完成' : 'All enquiries handled on this site'}</small>
         </div>
       </div>
       <div class="disclaimer">
