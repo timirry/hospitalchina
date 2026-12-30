@@ -17,6 +17,21 @@ export function localField(obj, field, lang) {
     : (obj[field + 'En'] || obj[field] || '');
 }
 
+const ZH_ALIASES = {
+  'h-023': '武汉协和医院',
+  'h-005': '浙大一院',
+  'h-001': 'PUMCH',
+  'h-070': '北京友谊医院',
+  'h-071': '北京朝阳医院',
+  'h-054': '东部战区总医院'
+};
+
+function levelLabel(level, lang) {
+  const s = String(level || '');
+  if (/三级甲等|三甲/.test(s)) return lang === 'zh' ? '三级甲等（三甲）' : 'Class A Tertiary (Grade 3A)';
+  return s || (lang === 'zh' ? '等级待核实' : 'Grade to verify');
+}
+
 function typeLabel(type, lang) {
   const map = {
     public: { en: 'Public Tertiary', zh: '公立三甲' },
@@ -62,14 +77,14 @@ export function detailTitle(page, entity, lang) {
   if (!entity) return null;
   if (page === 'hospital-detail.html') {
     const name = localField(entity, 'name', lang);
-    const city = localField(entity, 'city', lang);
     const cityEn = entity.cityEn || '';
     if (entity.id === 'h-003' && lang === 'zh') return '瑞金医院国际部：预约方式、语言服务与保险直付';
     const dupEn = lang !== 'zh' && readJSON('hospitals').filter(h => h.nameEn === entity.nameEn).length > 1;
     const enName = dupEn ? `${name} (${entity.name})` : name;
+    const isTertiary = /三级甲等|三甲/.test(entity.level || '');
     return lang === 'zh'
-      ? `${name}（${city}）国际部与预约指南`
-      : `${enName} (${cityEn}): International Services & Patient Guide`;
+      ? (isTertiary ? `${name}：三甲等级、官网地址与国际部预约` : `${name}：官网地址、等级与国际部预约`)
+      : `${enName} (${cityEn}): Official Site, Grade & International Patient Guide`;
   }
   if (page === 'news-detail.html') {
     return localField(entity, 'title', lang);
@@ -78,9 +93,13 @@ export function detailTitle(page, entity, lang) {
     return (specialtyMeta(entity, lang).title || '').split(' | ')[0];
   }
   if (page === 'doctor-detail.html') {
-    const name = localField(entity, 'name', lang);
+    const name = lang === 'zh' ? entity.name : (entity.nameEn || entity.name);
     const sp = localField(entity, 'specialty', lang);
-    return lang === 'zh' ? `${name} - ${sp} | 中国医生排名` : `${name} - ${sp} | Top Doctor in China`;
+    const hospital = readJSON('hospitals').find(h => h.id === entity.hospitalId);
+    const hName = localField(hospital, 'name', lang);
+    return lang === 'zh'
+      ? `${name} - ${sp} | ${hName} 专家`
+      : `${String(name).replace(/^Dr\.\s*/i, '')} - ${sp} | ${hName}`;
   }
   return null;
 }
@@ -91,12 +110,15 @@ export function detailDescription(page, entity, lang) {
     if (entity.id === 'h-003' && lang === 'zh') {
       return truncate(`上海交通大学医学院附属瑞金医院国际医疗部提供独立门诊与住院服务，支持 Aetna、Cigna、Bupa、AXA 直付，可接待英语与法语区患者，并设国际患者办公室协助预约、翻译与费用咨询。官网 ${entity.website || ''}，电话 ${entity.phone || ''}。`, 175);
     }
-    const intro = localField(entity, 'intro', lang);
+    const name = localField(entity, 'name', lang);
     const intl = localField(entity, 'internationalDetail', lang);
     const ins = (entity.insurance || []).slice(0, 4).join(', ');
-    const level = entity.level || '';
-    return truncate([intro, intl, level && (lang === 'zh' ? `等级：${level}` : `Level: ${level}`),
-      ins && (lang === 'zh' ? `列明国际保险：${ins}` : `Insurers listed: ${ins}`)].filter(Boolean).join(' '), 175);
+    const city = localField(entity, 'city', lang);
+    const alias = lang === 'zh' ? (ZH_ALIASES[entity.id] || '') : '';
+    const lead = lang === 'zh'
+      ? `${name}${alias ? `（${alias}）` : ''}位于${city || '中国'}，${levelLabel(entity.level, 'zh')}；官方网站 ${entity.website || '见本站核验信息'}${entity.phone ? `，电话 ${entity.phone}` : ''}。本站为独立第三方信息平台，官网与电话仅作来源核验。`
+      : `${name} in ${entity.cityEn || city || 'China'} — ${levelLabel(entity.level, 'en')}; official website ${entity.website || 'see verification info'}${entity.phone ? `, phone ${entity.phone}` : ''}. Independent third-party directory; official links are for source verification only.`;
+    return truncate([lead, intl, ins && (lang === 'zh' ? `列明国际保险：${ins}` : `Insurers listed: ${ins}`)].filter(Boolean).join(' '), 175);
   }
   if (page === 'news-detail.html') {
     return truncate(newsMeta(entity, lang).description || localField(entity, 'summary', lang), 175);
@@ -105,7 +127,7 @@ export function detailDescription(page, entity, lang) {
     return truncate(specialtyMeta(entity, lang).description, 175);
   }
   if (page === 'doctor-detail.html') {
-    const name = localField(entity, 'name', lang);
+    const name = lang === 'zh' ? entity.name : (entity.nameEn || entity.name);
     const sp = localField(entity, 'specialty', lang);
     const hospital = readJSON('hospitals').find(h => h.id === entity.hospitalId);
     const hName = localField(hospital, 'name', lang);
@@ -123,7 +145,9 @@ export function detailKeywords(page, entity, lang) {
   if (page === 'hospital-detail.html') {
     const name = localField(entity, 'name', lang);
     const city = localField(entity, 'city', lang);
-    return lang === 'zh' ? `${name}, ${city}医院, 国际医疗部, 来华就医` : `${name}, ${city} hospital, international patients, China medical treatment`;
+    return lang === 'zh'
+      ? `${name}, ${city}医院, ${/三甲|三级甲等/.test(entity.level || '') ? '三甲, 是否三甲, 官网地址, ' : '官网地址, '}国际医疗部, 来华就医`
+      : `${name}, ${city} hospital, official website, international patients, China medical treatment`;
   }
   if (page === 'doctor-detail.html') {
     return `${localField(entity, 'name', lang)}, ${localField(entity, 'specialty', lang)}, China top doctor`;
@@ -348,14 +372,17 @@ export function prerenderDetail(html, lang, page, entity) {
       `<span class="tag" style="background:rgba(255,255,255,.18);color:#fff;margin:0 6px 6px 0">${esc(s)}</span>`).join('');
     const langs = (entity.languages || []).slice(0, 5).join('、');
     const ins = (entity.insurance || []).slice(0, 6).join('、');
+    const alias = lang === 'zh' ? (ZH_ALIASES[entity.id] || '') : '';
     const quick = lang === 'zh'
       ? `<div class="panel mt-20" id="firstScreenSummary" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:1.8">
-          <strong>国际患者服务速览</strong> · ${esc(entity.level || '')} · 服务语言：${esc(langs || '需核实')} · 列明商业保险：${esc(ins || '需核实')}
+          <strong>等级与官网核验（直接回答）</strong>：${esc(name)}${alias ? `（${esc(alias)}）` : ''} · ${esc(levelLabel(entity.level, 'zh'))} · 官方网站（信息来源核验，非本站转化入口）：${esc(entity.website || '待核实')}${entity.phone ? ` · 电话：${esc(entity.phone)}` : ''}
+          <div style="margin-top:8px"><strong>国际患者服务速览</strong> · 服务语言：${esc(langs || '需核实')} · 列明商业保险：${esc(ins || '需核实')}</div>
           <div style="margin-top:8px">${chips}</div>
           <p style="margin:8px 0 0">${esc(truncate(intl, 200))}</p>
         </div>`
       : `<div class="panel mt-20" id="firstScreenSummary" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;font-size:13px;line-height:1.8">
-          <strong>International patient services at a glance</strong> · ${esc(entity.level || '')} · Languages: ${esc(langs || 'Verify')} · Listed insurers: ${esc(ins || 'Verify')}
+          <strong>Grade &amp; official site verification</strong>: ${esc(name)} · ${esc(levelLabel(entity.level, 'en'))} · Official website (source verification only): ${esc(entity.website || 'To verify')}${entity.phone ? ` · Phone: ${esc(entity.phone)}` : ''}
+          <div style="margin-top:8px"><strong>International patient services at a glance</strong> · Languages: ${esc(langs || 'Verify')} · Listed insurers: ${esc(ins || 'Verify')}</div>
           <div style="margin-top:8px">${chips}</div>
           <p style="margin:8px 0 0">${esc(truncate(intl, 220))}</p>
         </div>`;
@@ -397,7 +424,7 @@ export function prerenderDetail(html, lang, page, entity) {
     out = replaceOnce(out, '<div class="panel" id="spIntro"></div>',
       `<div class="panel" id="spIntro">${esc(localField(entity, 'intro', lang))}</div>`);
   } else if (page === 'doctor-detail.html') {
-    const name = localField(entity, 'name', lang);
+    const name = lang === 'zh' ? entity.name : (entity.nameEn || entity.name);
     const sp = localField(entity, 'specialty', lang);
     const hospital = readJSON('hospitals').find(h => h.id === entity.hospitalId);
     out = replaceOnce(out, '<h1 id="docName"></h1>', `<h1 id="docName">${esc(name)}</h1>`);
@@ -462,7 +489,7 @@ export function pageStructuredData(page, entity, lang, origin, canonical) {
     const hospital = readJSON('hospitals').find(h => h.id === entity.hospitalId);
     nodes.push({
       '@type': 'Physician', '@id': canonical + '#physician',
-      name, url: canonical,
+      name: lang === 'zh' ? entity.name : (entity.nameEn || entity.name), url: canonical,
       medicalSpecialty: localField(entity, 'specialty', lang) || undefined,
       jobTitle: localField(entity, 'title', lang) || undefined,
       knowsLanguage: entity.languages || undefined,

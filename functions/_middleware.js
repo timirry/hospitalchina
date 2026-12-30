@@ -1,7 +1,7 @@
 // Global middleware: inject server-side SEO into every HTML page and serve
 // dynamic sitemap/robots. Static assets pass through untouched.
 import { LANG_CODES } from './_lib/i18n-data.js';
-import { injectSEO, serveRobots, serveSitemap, serveSitemapPart, originOf } from './_lib/seo.js';
+import { injectSEO, serveRobots, serveSitemap, serveSitemapPart, originOf, urlFor } from './_lib/seo.js';
 import { renderQaPage, renderTopicPage, renderQaHub, renderTopicHub, renderLlmsTxt, renderLlmsFull } from './_lib/geo-pages.js';
 import { getQa, getTopic } from './_lib/geo-content.js';
 
@@ -21,6 +21,13 @@ export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
   const pathname = decodeURIComponent(url.pathname);
+
+  // Canonical consolidation: .html variants (including localized /{lang}/*.html)
+  // 308 to extensionless URLs, preserving ?id= and any other query parameters.
+  if (url.pathname.endsWith('.html')) {
+    const target = new URL(url.pathname.slice(0, -5) + url.search, request.url);
+    return Response.redirect(target.toString(), 308);
+  }
 
   // Dynamic robots.txt
   if (pathname === '/robots.txt') {
@@ -55,6 +62,12 @@ export async function onRequest(context) {
   if (pathname.startsWith('/api/')) return next();
 
   const { lang, file, localized } = stripLangPrefix(pathname);
+  // GEO answer pages are authored in en/zh only; canonicalize other language
+  // prefixes to the English page instead of serving thin duplicate variants.
+  if ((file === '/qa' || file === '/topic') && lang !== 'en' && lang !== 'zh') {
+    const target = new URL(urlFor(originOf(request, env), 'en', file.slice(1), url.search), request.url);
+    return Response.redirect(target.toString(), 308);
+  }
   // GEO answer pages are server-rendered in full (no static shell needed).
   if (file === '/qa' || file === '/topic') {
     const id = url.searchParams.get('id') || '';
