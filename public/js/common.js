@@ -1,15 +1,15 @@
 function renderHeader(active) {
   const nav = [
-    ['home', 'index.html', 'nav.home'],
-    ['hospitals', 'hospitals.html', 'nav.hospitals'],
-    ['doctors', 'doctors.html', 'nav.doctors'],
-    ['rankings', 'rankings.html', 'nav.rankings'],
-    ['specialty-rankings', 'specialty-rankings.html', 'nav.specialtyRankings'],
-    ['prices', 'prices.html', 'nav.prices'],
-    ['process', 'process.html', 'nav.process'],
-    ['guide', 'guide.html', 'nav.guide'],
-    ['news', 'news.html', 'nav.news'],
-    ['about', 'about.html', 'nav.about']
+    ['home', './', 'nav.home'],
+    ['hospitals', 'hospitals', 'nav.hospitals'],
+    ['doctors', 'doctors', 'nav.doctors'],
+    ['rankings', 'rankings', 'nav.rankings'],
+    ['specialty-rankings', 'specialty-rankings', 'nav.specialtyRankings'],
+    ['prices', 'prices', 'nav.prices'],
+    ['process', 'process', 'nav.process'],
+    ['guide', 'guide', 'nav.guide'],
+    ['news', 'news', 'nav.news'],
+    ['about', 'about', 'nav.about']
   ];
   const links = nav.map(([key, href, i18n, external]) =>
     `<a href="${href}"${external ? ' target="_blank" rel="noopener"' : ''} class="${active === key ? 'active' : ''}" data-i18n="${i18n}">${t(i18n)}</a>`
